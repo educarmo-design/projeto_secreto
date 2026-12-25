@@ -57,3 +57,7 @@ Alterados: `supabase/functions/extract-metric-photo/index.ts`, `supabase/functio
 - CI: o teste do módulo compartilhado entrou no passo "Leitor de chaves compartilhado".
 
 **Verificação:** `deno test`: extract-metric-photo 140, search-food 18, _shared 9 (3 novos); `flutter test` do serviço de refeição passa; `tsc -b` do painel OK (eslint: os 2 avisos de sempre, em outros arquivos). Deploy de `extract-metric-photo` e `search-food` refeito. **RLS em produção** (transação revertida, sem resíduo): com a linha presente, conta não-admin leu 0 e apagou 0; admin leu 1 e conseguiu apagar. **Não verificado:** um 402 real do Gemini gravando o aviso (não provocável sem zerar o saldo) e o banner renderizado no navegador.
+
+## Mesclagem e producao (decisao 96)
+
+PR #28 **mesclado em `main`** em 2026-12-25 (commit de merge `5c2ed38`), apos autorizacao explicita do fundador. Estado em producao: as Edge Functions `extract-metric-photo` e `search-food` ja estavam publicadas (`supabase functions deploy`, ACTIVE, versoes 53 e 16) com o mesmo codigo que foi mesclado; nao ha migration (a chave `incidente_gemini_402` e dado, criada pelo servidor so num 402). O Painel Web e publicado pelo Cloudflare (Workers Builds) a partir da `main`; o app Flutter so entra em producao quando o fundador recompilar e distribuir.
