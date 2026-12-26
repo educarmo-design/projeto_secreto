@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../domain/whtr.dart';
 import '../models/anamnese_models.dart';
 
 /// N09 (RELATÓRIO 20260811_0007) — Anamnese Nutricional Versionada,
@@ -285,6 +286,41 @@ class AnamneseRepository {
         .cast<Map<String, dynamic>>()
         .map(AnamneseHistoricoItem.fromJson)
         .toList();
+  }
+
+  /// Chave (NÃO o valor) em `configuracoes_sistema` do IMC a partir do qual a
+  /// faixa do WHtR é omitida. `cliente_` = legível por usuário autenticado
+  /// (policy `configuracoes_sistema_select_cliente`).
+  static const chaveConfigWhtrImcLimite = 'cliente_whtr_imc_limite_faixa';
+
+  /// N38 (regra 16) — faixas ativas do WHtR (versão mais recente) + limite de
+  /// IMC, ambos do banco: o app não tem nenhum limiar próprio. Regra 23: se a
+  /// leitura falhar, a exceção PROPAGA (o chamador mostra "faixa
+  /// indisponível" em vez de chutar valores); config ausente/inválida também
+  /// lança [StateError]. Faixas vazias NÃO é erro: o número sai sem faixa.
+  Future<ReferenciaWhtr> buscarReferenciaWhtr() async {
+    final configuracao = await _supabase
+        .from('configuracoes_sistema')
+        .select('valor')
+        .eq('chave', chaveConfigWhtrImcLimite)
+        .maybeSingle();
+    final limite = double.tryParse((configuracao?['valor'] as String?)?.trim() ?? '');
+    if (limite == null || limite <= 0) {
+      throw StateError('Config "$chaveConfigWhtrImcLimite" ausente ou inválida: ${configuracao?['valor']}');
+    }
+
+    final linhas = (await _supabase
+            .from('faixas_whtr')
+            .select('limite_inferior, limite_superior, rotulo, fonte, versao')
+            .eq('ativo', true)
+            .order('versao', ascending: false)
+            .order('limite_inferior', ascending: true) as List)
+        .cast<Map<String, dynamic>>();
+    if (linhas.isEmpty) return ReferenciaWhtr(faixas: const [], imcLimiteFaixa: limite);
+
+    final versaoAtual = linhas.first['versao'];
+    final faixas = linhas.where((l) => l['versao'] == versaoAtual).map(FaixaWhtr.fromJson).toList();
+    return ReferenciaWhtr(faixas: faixas, imcLimiteFaixa: limite);
   }
 
   /// RELATÓRIO 20261016_0005 (item 2 — "Visualização do Histórico de

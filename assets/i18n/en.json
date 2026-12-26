@@ -860,6 +860,10 @@
   },
 
   "anamnese_detalhe": {
+    "whtr_label": "Waist-to-height ratio (WHtR)",
+    "whtr_indisponivel": "The reference range could not be loaded right now.",
+    "whtr_sem_faixa": "{{valor}} (waist ÷ height, measured on {{data}})",
+    "whtr_com_faixa": "{{valor}} — {{faixa}} ({{fonte}}). Waist ÷ height, measured on {{data}}.",
     "title": "Assessment Details",
     "load_error": "Failed to load this assessment's details.",
     "tentar_novamente": "Try again",

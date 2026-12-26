@@ -14,3 +14,6 @@ A 1a tentativa (apagar o lock e rodar `deno check --reload`) manteve o hash anti
 
 ## Verificacao
 Com cache limpo: `deno check` + `deno test` por funcao (7, 140, 3, 8 e 18 testes passam) e `_shared` (9 passam). PR #29 (registro da mesclagem do PR #28) mesclado em `main` por pedido do fundador.
+
+## Mesclagem (decisao 96)
+PR #30 (este fix do deno.lock) mesclado em `main` em 2026-12-25 22:19Z (`61ff6f3`), com o CI da `main` voltando ao verde. Registro feito na retomada do N38 (log 20261225_0002), depois de um reinicio da maquina que interrompeu a sessao.

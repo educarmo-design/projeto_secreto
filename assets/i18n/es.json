@@ -860,6 +860,10 @@
   },
 
   "anamnese_detalhe": {
+    "whtr_label": "Relación cintura-altura (WHtR)",
+    "whtr_indisponivel": "No se pudo cargar el rango de referencia en este momento.",
+    "whtr_sem_faixa": "{{valor}} (cintura ÷ altura, medida el {{data}})",
+    "whtr_com_faixa": "{{valor}} — {{faixa}} ({{fonte}}). Cintura ÷ altura, medida el {{data}}.",
     "title": "Detalles de la Evaluación",
     "load_error": "Error al cargar los detalles de esta evaluación.",
     "tentar_novamente": "Intentar de nuevo",
