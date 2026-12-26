@@ -6,6 +6,7 @@ import 'package:atleta_gamificacao/core/i18n/i18n_manager.dart';
 import 'package:atleta_gamificacao/features/nutricao/data/models/anamnese_models.dart';
 import 'package:atleta_gamificacao/features/nutricao/data/repositories/anamnese_repository.dart';
 import 'package:atleta_gamificacao/features/nutricao/data/repositories/meta_bem_estar_repository.dart';
+import 'package:atleta_gamificacao/features/nutricao/domain/whtr.dart';
 import 'package:atleta_gamificacao/features/nutricao/presentation/pages/anamnese_detalhes_page.dart';
 import 'package:atleta_gamificacao/features/vinculos/data/services/vinculos_service.dart';
 
@@ -477,6 +478,86 @@ void main() {
       expect(find.text('Total do Dia'), findsOneWidget);
       expect(find.text('Sem dados suficientes para calcular o total do dia.'), findsOneWidget);
       expect(find.text('0 kcal'), findsNothing);
+    });
+  });
+
+  // N38 — WHtR (cintura ÷ altura). Referência (faixas/limite de IMC) mockada
+  // como no banco; o app não tem limiar próprio (regra 16).
+  group('WHtR (N38)', () {
+    const referencia = ReferenciaWhtr(
+      imcLimiteFaixa: 35,
+      faixas: [
+        FaixaWhtr(limiteInferior: 0.40, limiteSuperior: 0.50, rotulo: 'Faixa de 0,40 a 0,49', fonte: 'NICE NG7 (2022)'),
+        FaixaWhtr(limiteInferior: 0.50, limiteSuperior: 0.60, rotulo: 'Faixa de 0,50 a 0,59', fonte: 'NICE NG7 (2022)'),
+        FaixaWhtr(limiteInferior: 0.60, limiteSuperior: null, rotulo: 'Faixa a partir de 0,60', fonte: 'NICE NG7 (2022)'),
+      ],
+    );
+
+    AnamneseDetalheModel detalhe({double? cintura, double pesoKg = 80, double alturaCm = 180}) => AnamneseDetalheModel(
+          id: 'anamnese-1',
+          dataPreenchimento: DateTime(2026, 8, 10),
+          statusVigencia: 'ativo',
+          objetivoCodigo: 'perder_peso',
+          pesoKg: pesoKg,
+          alturaCm: alturaCm,
+          problemasSaudeNomes: const [],
+          alergiasNomes: const [],
+          atividades: const [],
+          medicamentos: const [],
+          suplementos: const [],
+          exames: const [],
+          complementares: DadosComplementaresAnamnese(circunferenciaCinturaCm: cintura),
+        );
+
+    testWidgets('com cintura: mostra valor, faixa descritiva, fonte e data da medição', (tester) async {
+      when(() => repository.buscarAnamnesePorId('anamnese-1')).thenAnswer((_) async => detalhe(cintura: 90));
+      when(() => repository.buscarReferenciaWhtr()).thenAnswer((_) async => referencia);
+
+      await tester.pumpWidget(criarApp());
+      await tester.pumpAndSettle();
+
+      expect(find.text('Relação cintura-altura (WHtR)'), findsOneWidget);
+      expect(
+        find.text('0,50 — Faixa de 0,50 a 0,59 (NICE NG7 (2022)). Cintura ÷ altura, medida em 10/08/2026.'),
+        findsOneWidget,
+      );
+      // Parte 5.0: nenhuma linguagem de alerta/risco.
+      expect(find.textContaining('risco', findRichText: true), findsNothing);
+      expect(find.textContaining('atenção', findRichText: true), findsNothing);
+    });
+
+    testWidgets('sem cintura: nada é exibido e a referência nem é buscada', (tester) async {
+      when(() => repository.buscarAnamnesePorId('anamnese-1')).thenAnswer((_) async => detalhe());
+
+      await tester.pumpWidget(criarApp());
+      await tester.pumpAndSettle();
+
+      expect(find.text('Relação cintura-altura (WHtR)'), findsNothing);
+      verifyNever(() => repository.buscarReferenciaWhtr());
+    });
+
+    testWidgets('IMC >= limite: só o número, sem faixa', (tester) async {
+      // 120 kg / 1,80² = 37,0
+      when(() => repository.buscarAnamnesePorId('anamnese-1'))
+          .thenAnswer((_) async => detalhe(cintura: 120, pesoKg: 120));
+      when(() => repository.buscarReferenciaWhtr()).thenAnswer((_) async => referencia);
+
+      await tester.pumpWidget(criarApp());
+      await tester.pumpAndSettle();
+
+      expect(find.text('0,67 (cintura ÷ altura, medida em 10/08/2026)'), findsOneWidget);
+      expect(find.textContaining('Faixa a partir de 0,60'), findsNothing);
+    });
+
+    testWidgets('falha ao ler a referência: aviso visível, sem faixa chutada, tela segue', (tester) async {
+      when(() => repository.buscarAnamnesePorId('anamnese-1')).thenAnswer((_) async => detalhe(cintura: 90));
+      when(() => repository.buscarReferenciaWhtr()).thenThrow(Exception('sem rede'));
+
+      await tester.pumpWidget(criarApp());
+      await tester.pumpAndSettle();
+
+      expect(find.text('Não foi possível carregar a faixa de referência agora.'), findsOneWidget);
+      expect(find.text('80 kg'), findsOneWidget);
     });
   });
 }

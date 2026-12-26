@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/core/supabase';
 import type { Database, ObjetivoCodigo } from '@/core/types/database';
+import { CHAVE_CONFIG_WHTR_IMC_LIMITE, calcularImc, calcularWhtr, type ReferenciaWhtr } from '@/core/whtr';
 
 type Anamnese = Database['public']['Tables']['anamneses']['Row'];
 
@@ -47,6 +48,38 @@ export function AnamneseHistoricoView({ pacienteId, gatilhoRecarga }: AnamneseHi
   const [detalhe, setDetalhe] = useState<DetalheAnamnese | null>(null);
   const [carregandoLista, setCarregandoLista] = useState(true);
   const [carregandoDetalhe, setCarregandoDetalhe] = useState(false);
+
+  // N38 — referência do WHtR (faixas + limite de IMC), do banco (regra 16).
+  // 'erro' = leitura falhou: a tela avisa (regra 23), não chuta faixa.
+  const [referenciaWhtr, setReferenciaWhtr] = useState<ReferenciaWhtr | 'erro' | null>(null);
+
+  useEffect(() => {
+    void carregarReferenciaWhtr();
+  }, []);
+
+  async function carregarReferenciaWhtr() {
+    const [configResult, faixasResult] = await Promise.all([
+      supabase.from('configuracoes_sistema').select('valor').eq('chave', CHAVE_CONFIG_WHTR_IMC_LIMITE).maybeSingle(),
+      supabase
+        .from('faixas_whtr')
+        .select('limite_inferior, limite_superior, rotulo, fonte, versao')
+        .eq('ativo', true)
+        .order('versao', { ascending: false })
+        .order('limite_inferior', { ascending: true }),
+    ]);
+
+    const limite = Number(configResult.data?.valor?.trim());
+    if (configResult.error || faixasResult.error || !Number.isFinite(limite) || limite <= 0) {
+      setReferenciaWhtr('erro');
+      return;
+    }
+    const linhas = faixasResult.data ?? [];
+    const versaoAtual = linhas[0]?.versao;
+    setReferenciaWhtr({
+      imcLimiteFaixa: limite,
+      faixas: linhas.filter((l) => l.versao === versaoAtual),
+    });
+  }
 
   useEffect(() => {
     void carregarLista();
@@ -156,6 +189,10 @@ export function AnamneseHistoricoView({ pacienteId, gatilhoRecarga }: AnamneseHi
                 <Linha label="Altura" valor={selecionada.altura_cm !== null ? `${selecionada.altura_cm} cm` : '—'} />
                 {selecionada.percentual_gordura !== null && <Linha label="% gordura" valor={`${selecionada.percentual_gordura}%`} />}
                 {selecionada.massa_magra_kg !== null && <Linha label="Massa magra" valor={`${selecionada.massa_magra_kg} kg`} />}
+                {selecionada.circunferencia_cintura_cm !== null && (
+                  <Linha label="Circunferência da cintura" valor={`${selecionada.circunferencia_cintura_cm} cm`} />
+                )}
+                <LinhaWhtr anamnese={selecionada} referencia={referenciaWhtr} />
               </Secao>
 
               <Secao titulo="Objetivo">
@@ -227,6 +264,36 @@ export function AnamneseHistoricoView({ pacienteId, gatilhoRecarga }: AnamneseHi
       )}
     </div>
   );
+}
+
+/**
+ * N38 — WHtR (cintura ÷ altura) derivado na leitura, só quando a anamnese tem
+ * cintura (sem cintura: nada é exibido). Texto DESCRITIVO (Parte 5.0: sem
+ * linguagem de alerta/risco) e com a data da medição declarada (regra 29: a
+ * cintura é a desta avaliação, não a de hoje). IMC >= limite da fonte: só o
+ * número, faixa omitida.
+ */
+function LinhaWhtr({ anamnese, referencia }: { anamnese: Anamnese; referencia: ReferenciaWhtr | 'erro' | null }) {
+  if (anamnese.circunferencia_cintura_cm === null) return null;
+  if (referencia === null) return null; // ainda carregando
+  if (referencia === 'erro') {
+    return <Linha label="Relação cintura-altura (WHtR)" valor="Não foi possível carregar a faixa de referência agora." />;
+  }
+
+  const resultado = calcularWhtr(
+    anamnese.circunferencia_cintura_cm,
+    anamnese.altura_cm,
+    calcularImc(anamnese.peso_kg, anamnese.altura_cm),
+    referencia,
+  );
+  if (resultado === null) return null;
+
+  const numero = resultado.valor.toFixed(2).replace('.', ',');
+  const data = new Date(anamnese.data_preenchimento).toLocaleDateString('pt-BR');
+  const texto = resultado.faixa
+    ? `${numero} — ${resultado.faixa.rotulo} (${resultado.faixa.fonte}). Cintura ÷ altura, medida em ${data}.`
+    : `${numero} (cintura ÷ altura, medida em ${data})`;
+  return <Linha label="Relação cintura-altura (WHtR)" valor={texto} />;
 }
 
 function Secao({ titulo, children }: { titulo: string; children: React.ReactNode }) {

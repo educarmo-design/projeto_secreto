@@ -394,6 +394,28 @@ export interface Database {
       };
 
       /**
+       * N38 (20261225100000) — faixas de referência do WHtR (NICE NG7 2022),
+       * por versão. Leitura: authenticated; escrita: só admin (RLS).
+       * Intervalo [limite_inferior, limite_superior); superior null = aberta.
+       */
+      faixas_whtr: {
+        Row: {
+          id: number;
+          limite_inferior: number;
+          limite_superior: number | null;
+          rotulo: string;
+          versao: number;
+          fonte: string;
+          ativo: boolean;
+          criado_em: string;
+        };
+        Insert: Omit<Database['public']['Tables']['faixas_whtr']['Row'], 'id' | 'criado_em' | 'versao' | 'ativo'> &
+          Partial<Pick<Database['public']['Tables']['faixas_whtr']['Row'], 'versao' | 'ativo'>>;
+        Update: Partial<Database['public']['Tables']['faixas_whtr']['Row']>;
+        Relationships: [];
+      };
+
+      /**
        * N06 (20260811210000) — configurações globais, chave/valor. Escopo de
        * negócio ainda não definido pelo fundador (spike 20260811_0004);
        * infraestrutura genérica, admin-only.

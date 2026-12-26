@@ -6,6 +6,7 @@ import '../../../vinculos/data/services/vinculos_service.dart';
 import '../../data/models/anamnese_models.dart';
 import '../../data/repositories/anamnese_repository.dart';
 import '../../data/repositories/meta_bem_estar_repository.dart';
+import '../../domain/whtr.dart';
 import '../widgets/motor_metabolico_resultado_view.dart';
 
 enum _CargaStatus { carregando, sucesso, erro, naoEncontrada }
@@ -57,6 +58,12 @@ class _AnamneseDetalhesPageState extends State<AnamneseDetalhesPage> {
   List<MetaResumo> _metasDoPeriodo = const [];
   Map<String, ({String? nickname, String? tipoProfissional})> _nomesProfissionais = const {};
 
+  /// N38 — referência do WHtR (faixas + limite de IMC) vinda do banco.
+  /// `null` + [_whtrReferenciaFalhou] = leitura falhou (regra 23: a UI avisa,
+  /// não chuta faixa). Só é buscada quando há cintura nesta anamnese.
+  ReferenciaWhtr? _whtrReferencia;
+  bool _whtrReferenciaFalhou = false;
+
   @override
   void initState() {
     super.initState();
@@ -82,8 +89,21 @@ class _AnamneseDetalhesPageState extends State<AnamneseDetalhesPage> {
           ? await _vinculosService.buscarNomesProfissionaisVinculados()
           : const <String, ({String? nickname, String? tipoProfissional})>{};
 
+      ReferenciaWhtr? whtrReferencia;
+      var whtrFalhou = false;
+      if (detalhe.complementares.circunferenciaCinturaCm != null) {
+        try {
+          whtrReferencia = await _repository.buscarReferenciaWhtr();
+        } catch (e) {
+          whtrFalhou = true;
+          debugPrint('[WHTR] Falha ao ler a referência (faixas/limite de IMC): $e');
+        }
+      }
+
       if (!mounted) return;
       setState(() {
+        _whtrReferencia = whtrReferencia;
+        _whtrReferenciaFalhou = whtrFalhou;
         _detalhe = detalhe;
         _metasDoPeriodo = metas;
         _nomesProfissionais = nomesProfissionais;
@@ -190,6 +210,7 @@ class _AnamneseDetalhesPageState extends State<AnamneseDetalhesPage> {
           _linha(context, i18n.tr('nutricao.massa_muscular_label'), _formatarNumeroOuNull(c.massaMuscularKg)),
           _linha(context, i18n.tr('nutricao.circunferencia_cintura_label'), _formatarNumeroOuNull(c.circunferenciaCinturaCm)),
           _linha(context, i18n.tr('nutricao.circunferencia_abdominal_label'), _formatarNumeroOuNull(c.circunferenciaAbdominalCm)),
+          _buildWhtr(context, detalhe),
         ]),
         if (detalhe.problemasSaudeNomes.isNotEmpty || detalhe.alergiasNomes.isNotEmpty)
           _secao(context, i18n.tr('anamnese_detalhe.secao_condicoes_saude'), [
@@ -280,6 +301,46 @@ class _AnamneseDetalhesPageState extends State<AnamneseDetalhesPage> {
       resultado: MotorMetabolicoV1Resultado.fromJson(bruto),
       mostrarMacrosRecomendados: true,
     );
+  }
+
+  /// N38 — WHtR (cintura ÷ altura) derivado na leitura, só quando a anamnese
+  /// tem cintura (sem cintura: nada é exibido). Texto DESCRITIVO (Parte 5.0:
+  /// sem linguagem de alerta/risco) e com a data da medição declarada
+  /// (regra 29: a cintura é a desta avaliação, não a de hoje). Se IMC >=
+  /// limite da fonte, mostra só o número (faixa omitida).
+  Widget? _buildWhtr(BuildContext context, AnamneseDetalheModel detalhe) {
+    final cintura = detalhe.complementares.circunferenciaCinturaCm;
+    if (cintura == null) return null;
+
+    final referencia = _whtrReferencia;
+    if (referencia == null) {
+      // Regra 23: falha visível, nunca faixa inventada nem silêncio.
+      return _linha(
+        context,
+        i18n.tr('anamnese_detalhe.whtr_label'),
+        _whtrReferenciaFalhou ? i18n.tr('anamnese_detalhe.whtr_indisponivel') : null,
+      );
+    }
+
+    final resultado = calcularWhtr(
+      cinturaCm: cintura,
+      alturaCm: detalhe.alturaCm,
+      imc: calcularImc(pesoKg: detalhe.pesoKg, alturaCm: detalhe.alturaCm),
+      referencia: referencia,
+    );
+    if (resultado == null) return null;
+
+    final data = _formatarData(detalhe.dataPreenchimento);
+    final numero = resultado.valor.toStringAsFixed(2).replaceAll('.', i18n.currentLanguage == 'en' ? '.' : ',');
+    final texto = resultado.faixa == null
+        ? i18n.tr('anamnese_detalhe.whtr_sem_faixa', params: {'valor': numero, 'data': data})
+        : i18n.tr('anamnese_detalhe.whtr_com_faixa', params: {
+            'valor': numero,
+            'faixa': resultado.faixa!.rotulo,
+            'fonte': resultado.faixa!.fonte,
+            'data': data,
+          });
+    return _linha(context, i18n.tr('anamnese_detalhe.whtr_label'), texto);
   }
 
   Widget _buildCabecalho(BuildContext context, AnamneseDetalheModel detalhe) {
