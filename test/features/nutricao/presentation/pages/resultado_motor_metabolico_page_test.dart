@@ -57,11 +57,15 @@ void main() {
     );
   }
 
-  Future<void> abrirResultado(WidgetTester tester) async {
+  // N31 — `fluxoAvulso` (padrão `true`, como em produção): só manutenção e
+  // sem chips de protocolo MACRO. Os testes do comportamento completo
+  // (déficit + atalho de protocolos) passam `false` explicitamente.
+  Future<void> abrirResultado(WidgetTester tester, {bool fluxoAvulso = true}) async {
     await tester.pumpWidget(criarApp());
     navigatorKey.currentState!.push(
       MaterialPageRoute<void>(
         builder: (_) => ResultadoMotorMetabolicoPage(
+          fluxoAvulso: fluxoAvulso,
           anamneseId: 'anamnese-1',
           repository: repository,
           anamneseRepository: anamneseRepository,
@@ -297,29 +301,45 @@ void main() {
   });
 
   group('Seção A — Qualidade e Recomendação Energética (RELATÓRIO 20260920)', () {
-    testWidgets('mostra o badge de qualidade com o motivo e a recomendação energética de déficit', (tester) async {
-      when(() => repository.calcularMotorMetabolicoV1()).thenAnswer(
-        (_) async => const MotorMetabolicoV1Resultado(
-          tmb: 1700,
-          tdeeMedio: 2000,
-          formulaCodigo: 'TMB-001',
-          estrategiaTdee: 'pal',
-          avisos: [],
-          qualidade: QualidadeMotorResultado(score: 'media', motivos: ['estrategia_fallback_pal']),
-          energiaRecomendacao: EnergiaRecomendacaoResultado(
-            estrategia: 'deficit_conservador',
-            deficitPercentual: 0.12,
-            deficitVersao: 'DEFICIT-002-multicriterio-v1',
-            recomendacaoMediaDiaria: 1760,
-          ),
-          macrosRecomendados: null,
-          pesoKg: 80,
-          massaMagraKg: null,
-        ),
-      );
+    const resultadoComDeficit = MotorMetabolicoV1Resultado(
+      tmb: 1700,
+      tdeeMedio: 2000,
+      formulaCodigo: 'TMB-001',
+      estrategiaTdee: 'pal',
+      avisos: [],
+      qualidade: QualidadeMotorResultado(score: 'media', motivos: ['estrategia_fallback_pal']),
+      energiaRecomendacao: EnergiaRecomendacaoResultado(
+        estrategia: 'deficit_conservador',
+        deficitPercentual: 0.12,
+        deficitVersao: 'DEFICIT-002-multicriterio-v1',
+        recomendacaoMediaDiaria: 1760,
+      ),
+      macrosRecomendados: null,
+      pesoKg: 80,
+      massaMagraKg: null,
+    );
+
+    // N31 (Regra 24: este teste afirmava que o déficit APARECIA na tela; com a
+    // finalidade de bem-estar do app avulso (Parte 5.0) isso passou a ser o
+    // comportamento ERRADO — o teste agora afirma o contrário, e o caso antigo
+    // continua coberto abaixo para o fluxo com profissional).
+    testWidgets('N31 — fluxo avulso: recomendação de DÉFICIT não aparece (TDEE e qualidade seguem)', (tester) async {
+      when(() => repository.calcularMotorMetabolicoV1()).thenAnswer((_) async => resultadoComDeficit);
 
       await configurarViewportAlto(tester);
       await abrirResultado(tester);
+
+      expect(find.text('2000 kcal'), findsOneWidget); // TDEE médio continua
+      expect(find.text('Média'), findsOneWidget); // qualidade continua
+      expect(find.text('1760 kcal'), findsNothing);
+      expect(find.textContaining('Déficit'), findsNothing);
+    });
+
+    testWidgets('fluxo com profissional (fluxoAvulso: false): mostra o badge de qualidade e a recomendação de déficit', (tester) async {
+      when(() => repository.calcularMotorMetabolicoV1()).thenAnswer((_) async => resultadoComDeficit);
+
+      await configurarViewportAlto(tester);
+      await abrirResultado(tester, fluxoAvulso: false);
 
       expect(find.text('Média'), findsOneWidget);
       expect(find.textContaining('Sem detalhamento de atividades'), findsOneWidget);
@@ -429,12 +449,25 @@ void main() {
       );
     }
 
-    testWidgets('selecionar MACRO-002 converte g/kg em gramas finais e preenche os 3 campos (editáveis)', (tester) async {
+    testWidgets('N31 — fluxo avulso: nenhum chip de protocolo MACRO e os 4 campos seguem em branco', (tester) async {
       when(() => repository.calcularMotorMetabolicoV1())
           .thenAnswer((_) async => montarResultadoComProtocolos(macro003Disponivel: true));
 
       await configurarViewportAlto(tester);
       await abrirResultado(tester);
+
+      expect(find.byType(ChoiceChip), findsNothing);
+      for (var i = 0; i < 4; i++) {
+        expect(tester.widget<TextFormField>(find.byType(TextFormField).at(i)).controller?.text, isEmpty);
+      }
+    });
+
+    testWidgets('selecionar MACRO-002 converte g/kg em gramas finais e preenche os 3 campos (editáveis)', (tester) async {
+      when(() => repository.calcularMotorMetabolicoV1())
+          .thenAnswer((_) async => montarResultadoComProtocolos(macro003Disponivel: true));
+
+      await configurarViewportAlto(tester);
+      await abrirResultado(tester, fluxoAvulso: false);
 
       await tester.enterText(find.byType(TextFormField).at(0), '2000');
       await tester.tap(find.widgetWithText(ChoiceChip, 'MACRO-002 · Proteína/gordura g/kg'));
@@ -456,7 +489,7 @@ void main() {
           .thenAnswer((_) async => montarResultadoComProtocolos(macro003Disponivel: true));
 
       await configurarViewportAlto(tester);
-      await abrirResultado(tester);
+      await abrirResultado(tester, fluxoAvulso: false);
 
       await tester.enterText(find.byType(TextFormField).at(0), '2000');
       await tester.tap(find.widgetWithText(ChoiceChip, 'MACRO-001 · Percentual energético'));
@@ -475,7 +508,7 @@ void main() {
           .thenAnswer((_) async => montarResultadoComProtocolos(macro003Disponivel: false));
 
       await configurarViewportAlto(tester);
-      await abrirResultado(tester);
+      await abrirResultado(tester, fluxoAvulso: false);
 
       final chip = tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'MACRO-003 · Proteína por massa magra'));
       expect(chip.onSelected, isNull);
@@ -490,7 +523,7 @@ void main() {
           .thenAnswer((_) async => montarResultadoComProtocolos(macro003Disponivel: true));
 
       await configurarViewportAlto(tester);
-      await abrirResultado(tester);
+      await abrirResultado(tester, fluxoAvulso: false);
 
       await tester.enterText(find.byType(TextFormField).at(0), '2000');
       await tester.tap(find.widgetWithText(ChoiceChip, 'MACRO-004 · Proteína prioritária'));
