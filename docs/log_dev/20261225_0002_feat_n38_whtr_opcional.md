@@ -39,3 +39,6 @@ Feito antes do reinício: migration (arquivo + aplicação). Feito agora: todo o
 - `authenticated` tem TRUNCATE/REFERENCES/TRIGGER em `faixas_whtr` (default do Supabase, igual em `anamneses` e `configuracoes_sistema`); o PostgREST não expõe TRUNCATE. Não alterado por consistência; vale uma revisão geral dos defaults.
 - Não verificado: tela real no aparelho e no painel publicado (o app precisa recompilar).
 - `analysis_options.yaml` aparece modificado na árvore (+5 linhas) por alteração local do fundador; **não foi tocado nem commitado**.
+
+## Mesclagem (decisao 96)
+PR #31 mesclado em `main` em 2026-12-26 00:49Z (`dd9e0a7`), com autorizacao explicita do fundador, depois de todos os checks do CI verdes (o check de Edge Functions falhou uma vez por "Integrity check failed" do esm.sh, sem relacao com o diff, e passou no re-run). Registro feito na abertura do N31 (log 20261225_0003).

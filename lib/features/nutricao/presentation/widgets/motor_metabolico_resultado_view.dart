@@ -21,10 +21,17 @@ class MotorMetabolicoResultadoView extends StatelessWidget {
     super.key,
     required this.resultado,
     this.mostrarMacrosRecomendados = false,
+    this.somenteManutencao = false,
   });
 
   final MotorMetabolicoV1Resultado resultado;
   final bool mostrarMacrosRecomendados;
+
+  /// N31 / Parte 5.0 — no app avulso (sem profissional) só a recomendação de
+  /// MANUTENÇÃO (TDEE) pode aparecer; o card de déficit é omitido por
+  /// inteiro. Default `false` = comportamento anterior, usado pelo histórico
+  /// ([AnamneseDetalhesPage]) e por qualquer fluxo com profissional.
+  final bool somenteManutencao;
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +62,8 @@ class MotorMetabolicoResultadoView extends StatelessWidget {
         ],
         const SizedBox(height: 16),
         _buildQualidade(context, resultado.qualidade),
-        if (resultado.energiaRecomendacao != null) ...[
+        if (resultado.energiaRecomendacao != null &&
+            (!somenteManutencao || resultado.energiaRecomendacao!.estrategia == 'manutencao')) ...[
           const SizedBox(height: 16),
           _buildEnergiaRecomendacao(context, resultado.energiaRecomendacao!),
         ],

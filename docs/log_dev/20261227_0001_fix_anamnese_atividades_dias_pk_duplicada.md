@@ -25,3 +25,6 @@
 - Limitação conhecida e antiga: se um INSERT depois da anamnese falhar (rede), a anamnese fica órfã de parte das relações (sem transação client-side); o usuário refaz e o trigger versiona. Não alterado aqui.
 - Anamneses já gravadas não são afetadas (a PK sempre impediu duplicatas no banco).
 - `analysis_options.yaml` aparece modificado localmente; não foi tocado nem commitado.
+
+## Mesclagem (decisao 96)
+PR #33 mesclado em `main` em 2026-12-27 por autorizacao explicita do fundador, junto com o #32. O #33 conflitou so no `INDICE.md` (ambos acrescentavam linha no fim); resolvido trazendo a `main` para a branch (sem force push) e mantendo as duas linhas.

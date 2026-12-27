@@ -21,11 +21,17 @@ enum _CargaStatus { carregando, erro, sucesso }
 ///
 ///   A. Resultados Calculados (SÓ LEITURA) — TMB + TDEE médio, com aviso
 ///      explícito de que são valores informativos calculados pelo motor.
+///      N31 (Parte 5.0, finalidade de bem-estar): no fluxo avulso
+///      ([fluxoAvulso] = true, o padrão) o card de recomendação energética
+///      só aparece quando a estratégia é `manutencao` (TDEE); o de déficit
+///      é omitido. O comparativo estático de protocolos MACRO segue aqui.
 ///   B. Minha Meta Diária (EDITÁVEL) — 4 campos EM BRANCO (Calorias/
-///      Proteína/Carboidrato/Gordura). O USUÁRIO preenche; o app nunca
-///      pré-calcula nem sugere um valor aqui (Restrição da tarefa: "O app
-///      não pode calcular macronutrientes automaticamente e salvar como
-///      meta"). "Salvar Minha Meta" grava via `validar_e_salvar_meta`
+///      Proteína/Carboidrato/Gordura). O USUÁRIO preenche; no fluxo avulso
+///      o app não oferece atalho nem sugere valor nesta seção (Restrição da
+///      tarefa: "O app não pode calcular macronutrientes automaticamente e
+///      salvar como meta"): os chips de protocolo MACRO (atalho que
+///      preenche os campos) só existem com [fluxoAvulso] = false, para um
+///      fluxo com profissional. "Salvar Minha Meta" grava via `validar_e_salvar_meta`
 ///      (Motor de Exceções N08, mesmo caminho de [MetaBemEstarPage]) como
 ///      a meta `tipo_dia = 'PADRAO'` — uma meta média replicada pros 7
 ///      dias da semana, exatamente como o documento pede pra usuário sem
@@ -40,6 +46,7 @@ class ResultadoMotorMetabolicoPage extends StatefulWidget {
     MetaBemEstarRepository? repository,
     AnamneseRepository? anamneseRepository,
     VinculosService? vinculosService,
+    this.fluxoAvulso = true,
   })  : _repository = repository,
         _anamneseRepository = anamneseRepository,
         _vinculosService = vinculosService;
@@ -49,6 +56,14 @@ class ResultadoMotorMetabolicoPage extends StatefulWidget {
   /// navegar até [AnamneseDetalhesPage] dela — "Ver Resultado da
   /// Prescrição" e ao concluir o fluxo (salvando a meta ou pulando).
   final String anamneseId;
+
+  /// N31 / Parte 5.0 (finalidade declarada de bem-estar) — `true` (padrão) =
+  /// app avulso, sem acompanhamento profissional: só a recomendação de
+  /// manutenção (TDEE) aparece e os chips de protocolo MACRO ficam ocultos.
+  /// `false` preserva o comportamento completo (déficit + atalho de
+  /// protocolos) para um eventual fluxo com profissional na mesma tela. O
+  /// único chamador hoje ([ConfirmarAnamnesePage]) é o self-service.
+  final bool fluxoAvulso;
   final MetaBemEstarRepository? _repository;
 
   /// Repassados direto pra [AnamneseDetalhesPage] na navegação — mesmo
@@ -335,7 +350,11 @@ class _ResultadoMotorMetabolicoPageState extends State<ResultadoMotorMetabolicoP
           // (antes só na tela de Detalhes); o seletor INTERATIVO da Seção
           // B abaixo continua só pra "escolher 1 e preencher os campos",
           // função diferente — nenhum dos dois substitui o outro.
-          MotorMetabolicoResultadoView(resultado: resultado, mostrarMacrosRecomendados: true),
+          MotorMetabolicoResultadoView(
+            resultado: resultado,
+            mostrarMacrosRecomendados: true,
+            somenteManutencao: widget.fluxoAvulso,
+          ),
           const SizedBox(height: 16),
           // RELATÓRIO 20261102_0003 (ACEITE 2) — ação primária, sempre
           // visível, pra ver o resultado completo da anamnese que acabou
@@ -383,7 +402,7 @@ class _ResultadoMotorMetabolicoPageState extends State<ResultadoMotorMetabolicoP
             validator: _validarCalorias,
             enabled: !_salvandoMeta,
           ),
-          if (resultado.macrosRecomendados != null) ...[
+          if (resultado.macrosRecomendados != null && !widget.fluxoAvulso) ...[
             const SizedBox(height: 16),
             _buildProtocoloSelector(context, resultado.macrosRecomendados!),
           ],
