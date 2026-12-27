@@ -85,9 +85,13 @@ class _ConfirmarAnamnesePageState extends State<ConfirmarAnamnesePage> {
       // usuário a entender o que corrigir — mostra a mensagem real do
       // Postgrest quando disponível, só cai pro texto genérico quando não
       // tem uma mensagem útil (ex. erro de rede/timeout).
+      // `ArgumentError` = validação do repositório ANTES de gravar (ex.:
+      // atividade duplicada no mesmo dia): a mensagem diz o que corrigir.
       final mensagem = e is PostgrestException && e.message.isNotEmpty
           ? e.message
-          : i18n.tr('nutricao.save_error');
+          : e is ArgumentError && e.message != null
+              ? '${e.message}'
+              : i18n.tr('nutricao.save_error');
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(

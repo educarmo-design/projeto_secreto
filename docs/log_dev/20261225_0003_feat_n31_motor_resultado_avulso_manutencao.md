@@ -28,3 +28,6 @@ Mesclado em `main` (`dd9e0a7`, 2026-12-26 00:49Z) com autorização do fundador;
 - O **comparativo estático** de protocolos MACRO-001..004 (cards de leitura, não chips) continua na Seção A do avulso — o pedido citava só os chips. Se também deve sumir, é uma linha (`mostrarMacrosRecomendados: !widget.fluxoAvulso`).
 - Quando não há recomendação de manutenção (usuário em déficit), o avulso não mostra nenhum card de energia: só TMB e TDEE.
 - `analysis_options.yaml` aparece modificado localmente; não foi tocado nem commitado.
+
+## Mesclagem (decisao 96)
+PR #32 mesclado em `main` em 2026-12-27 (`7aa9374`), com autorizacao explicita do fundador e os 5 checks do CI verdes. O app so reflete a mudanca depois de recompilar a `main`.

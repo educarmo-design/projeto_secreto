@@ -229,6 +229,41 @@ class AtividadeSelecionada {
 
   @override
   int get hashCode => Object.hash(atividadeId, nomeExibicao, minutos, diaSemana, intensidade);
+
+  /// Chave primária da linha em `anamneses_atividades_dias`:
+  /// `(anamnese_id, atividade_id, dia_semana)`. Duas [AtividadeSelecionada]
+  /// com a MESMA chave não podem ir no mesmo INSERT (`duplicate key value
+  /// violates unique constraint "anamneses_atividades_dias_pkey"`), mesmo
+  /// que minutos/intensidade difiram — por isso a igualdade por valor acima
+  /// (que inclui minutos/intensidade) NÃO serve para detectar duplicidade.
+  (int atividadeId, int diaSemana) get chave => (atividadeId, diaSemana);
+}
+
+/// Insere [nova] em [lista] garantindo uma única linha por
+/// [AtividadeSelecionada.chave]. Se já existe uma linha com a mesma
+/// atividade no mesmo dia, ela é SUBSTITUÍDA por [nova] (a última escolha
+/// explícita do usuário vence — ex.: aceitar na revisão do smartwatch uma
+/// atividade que já havia sido adicionada à mão) e a função devolve `true`
+/// (houve substituição); senão adiciona e devolve `false`.
+bool incorporarAtividade(List<AtividadeSelecionada> lista, AtividadeSelecionada nova) {
+  final indice = lista.indexWhere((a) => a.chave == nova.chave);
+  if (indice == -1) {
+    lista.add(nova);
+    return false;
+  }
+  lista[indice] = nova;
+  return true;
+}
+
+/// Chaves `(atividadeId, diaSemana)` que aparecem mais de uma vez em
+/// [atividades]; lista vazia = payload válido para `anamneses_atividades_dias`.
+List<(int atividadeId, int diaSemana)> chavesDuplicadasDeAtividades(Iterable<AtividadeSelecionada> atividades) {
+  final vistas = <(int, int)>{};
+  final duplicadas = <(int, int)>{};
+  for (final atividade in atividades) {
+    if (!vistas.add(atividade.chave)) duplicadas.add(atividade.chave);
+  }
+  return duplicadas.toList();
 }
 
 /// Bloco 9/10/11 (docs/motor_metabolico.txt) — item repetível de
