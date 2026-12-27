@@ -496,11 +496,14 @@ class _AnamneseSelfServicePageState extends State<AnamneseSelfServicePage> {
 
     setState(() {
       for (final atividade in revisao.atividadesAceitas) {
-        // Evita duplicar se o usuário já tinha essa mesma atividade+dia
-        // adicionada manualmente antes de abrir a revisão.
-        if (!_atividadesSelecionadas.contains(atividade)) {
-          _atividadesSelecionadas.add(atividade);
-        }
+        // Uma linha por (atividade, dia) — chave primária de
+        // `anamneses_atividades_dias`. ANTES isto usava `contains` (igualdade
+        // por valor, inclui minutos/intensidade): aceitar na revisão uma
+        // atividade+dia já adicionada (ou vinda da anamnese anterior) com
+        // minutos editados passava no filtro, gerava 2 linhas de mesma chave
+        // e o envio estourava `anamneses_atividades_dias_pkey`. Agora a
+        // escolha aceita na revisão SUBSTITUI a linha existente.
+        incorporarAtividade(_atividadesSelecionadas, atividade);
       }
       if (revisao.horasSonoAceitas != null) {
         _horasSonoController.text = _formatarNumero(revisao.horasSonoAceitas!);

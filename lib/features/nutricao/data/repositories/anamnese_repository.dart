@@ -497,6 +497,21 @@ class AnamneseRepository {
       throw StateError('Nenhum usuário logado.');
     }
 
+    // Regra 23 (falhar visível, e ANTES de gravar qualquer coisa): a PK de
+    // `anamneses_atividades_dias` é (anamnese_id, atividade_id, dia_semana);
+    // duas linhas com a mesma atividade no mesmo dia derrubariam o INSERT em
+    // lote DEPOIS de a anamnese já ter sido criada (deixando-a órfã). A tela
+    // já deduplica na origem ([incorporarAtividade]); isto é a rede de
+    // segurança contra qualquer caminho futuro que esqueça de fazer isso.
+    final duplicadas = chavesDuplicadasDeAtividades(atividades);
+    if (duplicadas.isNotEmpty) {
+      throw ArgumentError(
+        'Atividades duplicadas (mesma atividade no mesmo dia): '
+        '${duplicadas.map((c) => 'atividade ${c.$1} / dia ${c.$2}').join('; ')}. '
+        'Nada foi gravado.',
+      );
+    }
+
     await _supabase
         .from('perfis_usuarios')
         .upsert({'id': usuarioId, 'sexo_biologico': sexoBiologico}, onConflict: 'id');

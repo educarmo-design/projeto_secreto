@@ -530,6 +530,59 @@ void main() {
       verifyNever(() => supabase.from(any()));
     });
 
+    // Bug real no aparelho: `duplicate key value violates unique constraint
+    // "anamneses_atividades_dias_pkey"` — PK (anamnese_id, atividade_id,
+    // dia_semana). A mesma atividade no mesmo dia, com minutos/intensidade
+    // diferentes (ex.: à mão + importada do smartwatch), gerava 2 linhas de
+    // mesma chave. Agora falha visível ANTES de gravar qualquer coisa.
+    test('atividade repetida no mesmo dia (minutos diferentes) lança ArgumentError e NÃO grava nada', () async {
+      expect(
+        () => repository.salvarAnamnese(
+          objetivoCodigo: 'perder_peso',
+          alturaCm: 179,
+          sexoBiologico: 'M',
+          pesoKg: 78,
+          problemasSaudeIds: const [],
+          alergiaIds: const [],
+          atividades: const [
+            AtividadeSelecionada(atividadeId: 30, nomeExibicao: 'Corrida', minutos: 30, diaSemana: 1, intensidade: 'moderada'),
+            AtividadeSelecionada(atividadeId: 30, nomeExibicao: 'Corrida', minutos: 45, diaSemana: 1, intensidade: 'alta'),
+          ],
+        ),
+        throwsA(isA<ArgumentError>().having((e) => e.message, 'message', contains('atividade 30 / dia 1'))),
+      );
+      verifyNever(() => supabase.from(any()));
+    });
+
+    test('mesma atividade em dias diferentes e atividades diferentes no mesmo dia NÃO são duplicidade', () async {
+      stubarUpsertSexo();
+      final anamnesesBuilder = builderPara('anamneses');
+      when(() => anamnesesBuilder.insert(any())).thenAnswer(
+        (_) => _FakeQuery<List<Map<String, dynamic>>>([
+          {'id': 'anamnese-nova'},
+        ]),
+      );
+      final atividadesBuilder = builderPara('anamneses_atividades_dias');
+      when(() => atividadesBuilder.insert(any())).thenAnswer((_) => _FakeQuery<List<Map<String, dynamic>>>([]));
+
+      await repository.salvarAnamnese(
+        objetivoCodigo: 'perder_peso',
+        alturaCm: 179,
+        sexoBiologico: 'M',
+        pesoKg: 78,
+        problemasSaudeIds: const [],
+        alergiaIds: const [],
+        atividades: const [
+          AtividadeSelecionada(atividadeId: 30, nomeExibicao: 'Corrida', minutos: 30, diaSemana: 1, intensidade: 'moderada'),
+          AtividadeSelecionada(atividadeId: 30, nomeExibicao: 'Corrida', minutos: 45, diaSemana: 3, intensidade: 'alta'),
+          AtividadeSelecionada(atividadeId: 31, nomeExibicao: 'Natação', minutos: 40, diaSemana: 1, intensidade: 'leve'),
+        ],
+      );
+
+      final linhas = verify(() => atividadesBuilder.insert(captureAny())).captured.single as List;
+      expect(linhas, hasLength(3));
+    });
+
     test('grava sexo (perfis_usuarios) + peso/altura DIRETO na anamnese (SSOT)', () async {
       final perfisBuilder = stubarUpsertSexo();
 
