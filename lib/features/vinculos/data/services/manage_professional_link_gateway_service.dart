@@ -2,14 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../core/config/app_config.dart';
 
 /// Ação pedida a `manage-professional-link` do lado do paciente. A função
 /// também tem `criar_vinculo` (chamada pelo profissional, no painel web —
-/// fora do escopo deste app), por isso só as duas ações do paciente entram
-/// aqui.
-enum AcaoVinculoPaciente { aceitar, recusar }
+/// fora do escopo deste app), por isso só as ações do paciente entram aqui.
+enum AcaoVinculoPaciente { aceitar, recusar, revogar }
 
 extension on AcaoVinculoPaciente {
   /// "Recusar" não é uma ação própria da Edge Function — é `encerrar_vinculo`
@@ -24,6 +24,7 @@ extension on AcaoVinculoPaciente {
       case AcaoVinculoPaciente.aceitar:
         return 'aceitar_vinculo';
       case AcaoVinculoPaciente.recusar:
+      case AcaoVinculoPaciente.revogar:
         return 'encerrar_vinculo';
     }
   }
@@ -50,6 +51,16 @@ class ManageProfessionalLinkGatewayService {
   final http.Client _httpClient;
 
   static const Duration _requestTimeout = Duration(seconds: 15);
+
+  /// Cabeçalhos da sessão atual, compartilhados pelas telas de convite e de
+  /// perfil.
+  static Map<String, String> authHeadersDaSessao() {
+    final session = Supabase.instance.client.auth.currentSession;
+    return {
+      'apikey': AppConfig.supabasePublishableKey,
+      if (session != null) 'Authorization': 'Bearer ${session.accessToken}',
+    };
+  }
 
   Future<ManageProfessionalLinkResult> executar({
     required AcaoVinculoPaciente acao,

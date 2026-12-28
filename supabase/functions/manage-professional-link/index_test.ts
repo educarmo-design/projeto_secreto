@@ -207,6 +207,11 @@ Deno.test('Test: validação de payload', async (t) => {
     assertEquals(resposta.status, 400);
   });
 
+  await t.step('não existe ação de aprovação administrativa: o aceite é só do paciente (R39)', async () => {
+    const resposta = await handler(req({ acao: 'admin_aprovar_vinculo', vinculo_id: VINCULO }, AUTORIZADO));
+    assertEquals(resposta.status, 400);
+  });
+
   await t.step('rejeita criar_vinculo sem paciente_id com 400', async () => {
     const resposta = await handler(req({ acao: 'criar_vinculo' }, AUTORIZADO));
     assertEquals(resposta.status, 400);

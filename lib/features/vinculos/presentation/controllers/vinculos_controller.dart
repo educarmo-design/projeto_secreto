@@ -1,7 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../../core/config/app_config.dart';
 import '../../data/models/convite_vinculo_model.dart';
 import '../../data/services/manage_professional_link_gateway_service.dart';
 import '../../data/services/vinculos_service.dart';
@@ -61,7 +59,8 @@ class VinculosController extends ValueNotifier<VinculosPendentesState> {
     Map<String, String> Function()? authHeadersProvider,
   })  : _carregarConvitesFn = carregarConvitesFn ?? VinculosService().carregarConvitesPendentes,
         _gateway = gateway ?? ManageProfessionalLinkGatewayService(),
-        _authHeadersProvider = authHeadersProvider ?? _authHeadersFromSupabase,
+        _authHeadersProvider =
+            authHeadersProvider ?? ManageProfessionalLinkGatewayService.authHeadersDaSessao,
         super(const VinculosPendentesState()) {
     carregarConvites();
   }
@@ -69,14 +68,6 @@ class VinculosController extends ValueNotifier<VinculosPendentesState> {
   final Future<List<ConviteVinculoModel>> Function() _carregarConvitesFn;
   final ManageProfessionalLinkGatewayService _gateway;
   final Map<String, String> Function() _authHeadersProvider;
-
-  static Map<String, String> _authHeadersFromSupabase() {
-    final session = Supabase.instance.client.auth.currentSession;
-    return {
-      'apikey': AppConfig.supabasePublishableKey,
-      if (session != null) 'Authorization': 'Bearer ${session.accessToken}',
-    };
-  }
 
   /// Sem try/catch: `VinculosService.carregarConvitesPendentes` já nunca
   /// lança (mesmo padrão de `SeniorDashboardService`) — uma falha de
