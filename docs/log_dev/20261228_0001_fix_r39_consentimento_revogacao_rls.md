@@ -42,3 +42,6 @@
 2. No Painel, convidar o paciente de teste; no app, aceitar em Convites de Profissionais lendo o aviso.
 3. Meu Perfil → Revogar acesso → confirmar.
 4. No Painel, o paciente deve sumir da lista e não aceitar prescrição.
+
+## Mesclagem (decisao 96)
+PR #34 mesclado em `main` em 2026-12-28 por autorizacao explicita do fundador, sem force push e sem conflitos.
