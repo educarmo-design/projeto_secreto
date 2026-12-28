@@ -720,6 +720,11 @@ export interface AlimentoCatalogo {
   proteinasG100g: number;
   carboidratosG100g: number;
   gordurasG100g: number;
+  /// N30/N39 — ausentes quando o catálogo não informa (nunca zero; regra 23).
+  fibra100?: number;
+  sodio100?: number;
+  grupoNova?: number;
+  grupoFao?: number;
   medidas: MedidaCaseiraCatalogo[];
   /// Categoria de consumo (ex: 'liquido_frio', 'unidade', 'peso_livre')
   /// Se nulo, alimento ainda sem categorização — fallback: input livre
@@ -748,6 +753,11 @@ export interface ItemPratoCalculado {
   proteinasG: number;
   carboidratosG: number;
   gordurasG: number;
+  /// N30/N39 — total da porção; ausentes quando o catálogo não informa.
+  fibraG?: number;
+  sodioMg?: number;
+  grupoNova?: number;
+  grupoFao?: number;
   confianca: number;
   /// Presente só quando o casamento NÃO veio de `encontrarAlimento`
   /// (exato/substring) — veio da busca semântica (`resolverComBuscaSemantica`)
@@ -827,6 +837,11 @@ export interface ItemPratoNaoReconhecido {
   proteinasG100g?: number;
   carboidratosG100g?: number;
   gordurasG100g?: number;
+  /// N30/N39 — ausentes quando o catálogo não informa (nunca zero; regra 23).
+  fibra100?: number;
+  sodio100?: number;
+  grupoNova?: number;
+  grupoFao?: number;
   /// As medidas caseiras que ESTE alimento tem cadastradas (pode ser uma
   /// lista vazia — alimento sem nenhuma medida cadastrada) — a UI oferece
   /// como opções de escolha; se nenhuma servir, o usuário digita gramas.
@@ -1650,6 +1665,21 @@ function categoriaEfetiva(
 /// tanto por `calcularPrato` (casamento léxico) quanto por
 /// `resolverComBuscaSemantica` (casamento semântico): o CÁLCULO é sempre o
 /// mesmo determinístico, só muda COMO o `alimento` foi encontrado.
+/// Os campos do N30/N39 por 100 g, só os que o catálogo informa.
+function extrasPor100g(a: AlimentoCatalogo) {
+  return {
+    ...(a.fibra100 !== undefined ? { fibra100: a.fibra100 } : {}),
+    ...(a.sodio100 !== undefined ? { sodio100: a.sodio100 } : {}),
+    ...(a.grupoNova !== undefined ? { grupoNova: a.grupoNova } : {}),
+    ...(a.grupoFao !== undefined ? { grupoFao: a.grupoFao } : {}),
+  };
+}
+
+/// Coluna nulável -> número ou ausente. `Number(null)` seria 0.
+function numeroOuAusente(v: number | string | null | undefined): number | undefined {
+  return v === null || v === undefined ? undefined : Number(v);
+}
+
 function calcularItem(params: {
   alimento: AlimentoCatalogo;
   medida: MedidaCaseiraCatalogo;
@@ -1672,6 +1702,14 @@ function calcularItem(params: {
     proteinasG: arredondar((params.alimento.proteinasG100g / 100) * gramas, 1),
     carboidratosG: arredondar((params.alimento.carboidratosG100g / 100) * gramas, 1),
     gordurasG: arredondar((params.alimento.gordurasG100g / 100) * gramas, 1),
+    ...(params.alimento.fibra100 !== undefined
+      ? { fibraG: arredondar((params.alimento.fibra100 / 100) * gramas, 1) }
+      : {}),
+    ...(params.alimento.sodio100 !== undefined
+      ? { sodioMg: arredondar((params.alimento.sodio100 / 100) * gramas, 1) }
+      : {}),
+    ...(params.alimento.grupoNova !== undefined ? { grupoNova: params.alimento.grupoNova } : {}),
+    ...(params.alimento.grupoFao !== undefined ? { grupoFao: params.alimento.grupoFao } : {}),
     confianca: params.confianca,
     ...(params.origemCasamento ? { origemCasamento: params.origemCasamento } : {}),
     ...(params.similaridade !== undefined ? { similaridade: params.similaridade } : {}),
@@ -1755,6 +1793,7 @@ export function calcularPrato(
         proteinasG100g: alimento.proteinasG100g,
         carboidratosG100g: alimento.carboidratosG100g,
         gordurasG100g: alimento.gordurasG100g,
+        ...extrasPor100g(alimento),
         medidasDisponiveis: alimento.medidas,
         // RELATÓRIO 20260902_0002 — ver doc de `ItemPratoNaoReconhecido`.
         // RELATÓRIO 20261015_0003 (Bug 1) — `categoriaEfetiva`, não mais o
@@ -1793,6 +1832,7 @@ export function calcularPrato(
         proteinasG100g: alimento.proteinasG100g,
         carboidratosG100g: alimento.carboidratosG100g,
         gordurasG100g: alimento.gordurasG100g,
+        ...extrasPor100g(alimento),
         // Deliberadamente SEM `medidasDisponiveis`/`medidaPadraoNome`/
         // `medidaPadraoQtd` — são calibradas pro alimento SÓLIDO casado
         // (ex.: "copo" de fruta em pedaços, 165g), não pra uma dose de
@@ -1822,6 +1862,7 @@ export function calcularPrato(
         proteinasG100g: alimento.proteinasG100g,
         carboidratosG100g: alimento.carboidratosG100g,
         gordurasG100g: alimento.gordurasG100g,
+        ...extrasPor100g(alimento),
         medidasDisponiveis: alimento.medidas,
         // RELATÓRIO 20260902_0002 — ver doc de `ItemPratoNaoReconhecido`.
         // RELATÓRIO 20261015_0003 (Bug 1) — ver comentário equivalente
@@ -1925,6 +1966,7 @@ export async function resolverComBuscaSemantica(
               proteinasG100g: alimento.proteinasG100g,
               carboidratosG100g: alimento.carboidratosG100g,
               gordurasG100g: alimento.gordurasG100g,
+              ...extrasPor100g(alimento),
               medidasDisponiveis: alimento.medidas,
               // RELATÓRIO 20260902_0002 — ver doc de `ItemPratoNaoReconhecido`.
               // RELATÓRIO 20261015_0003 (Bug 1) — ver doc de
@@ -1956,6 +1998,7 @@ export async function resolverComBuscaSemantica(
               proteinasG100g: alimento.proteinasG100g,
               carboidratosG100g: alimento.carboidratosG100g,
               gordurasG100g: alimento.gordurasG100g,
+              ...extrasPor100g(alimento),
               // Ver doc equivalente em `calcularPrato` — sem
               // `medidasDisponiveis`/`medidaPadraoNome`/`medidaPadraoQtd`
               // de propósito (calibradas pro alimento sólido casado).
@@ -1991,6 +2034,7 @@ export async function resolverComBuscaSemantica(
               proteinasG100g: alimento.proteinasG100g,
               carboidratosG100g: alimento.carboidratosG100g,
               gordurasG100g: alimento.gordurasG100g,
+              ...extrasPor100g(alimento),
               medidasDisponiveis: alimento.medidas,
               // RELATÓRIO 20260902_0002 — ver doc de `ItemPratoNaoReconhecido`.
               // RELATÓRIO 20261015_0003 (Bug 1) — ver doc de
@@ -2476,6 +2520,10 @@ interface LinhaAlimentoBruta {
   proteinas_g_100g: number | string;
   carboidratos_g_100g: number | string;
   gorduras_g_100g: number | string;
+  fibra_100: number | string | null;
+  sodio_100: number | string | null;
+  grupo_nova: number | null;
+  grupo_fao: number | null;
   // RELATÓRIO 20260823_0004 — estas 4 colunas já eram lidas pela SELECT
   // abaixo desde a migration 20260802120000 (o cálculo de fallback em
   // `encontrarMedida` sempre dependeu delas), mas esta interface nunca
@@ -2542,7 +2590,7 @@ function criarCatalogoAlimentosReal(
       const { data, error } = await client
         .from('alimentos_referencia')
         .select(
-          'id, nome_taco, aliases, calorias_kcal_100g, proteinas_g_100g, carboidratos_g_100g, gorduras_g_100g, categoria_consumo, unidade_medida_padrao, medida_padrao_nome, medida_padrao_qtd, alimentos_medidas_caseiras(medida, gramas)',
+          'id, nome_taco, aliases, calorias_kcal_100g, proteinas_g_100g, carboidratos_g_100g, gorduras_g_100g, fibra_100, sodio_100, grupo_nova, grupo_fao, categoria_consumo, unidade_medida_padrao, medida_padrao_nome, medida_padrao_qtd, alimentos_medidas_caseiras(medida, gramas)',
         );
       if (error) {
         throw new ErroHttp(500, `Erro ao carregar alimentos_referencia: ${error.message}`);
@@ -2556,6 +2604,10 @@ function criarCatalogoAlimentosReal(
         proteinasG100g: Number(linha.proteinas_g_100g),
         carboidratosG100g: Number(linha.carboidratos_g_100g),
         gordurasG100g: Number(linha.gorduras_g_100g),
+        fibra100: numeroOuAusente(linha.fibra_100),
+        sodio100: numeroOuAusente(linha.sodio_100),
+        grupoNova: numeroOuAusente(linha.grupo_nova),
+        grupoFao: numeroOuAusente(linha.grupo_fao),
         categoriaConsumo: linha.categoria_consumo ?? undefined,
         unidadeMedidaPadrao: linha.unidade_medida_padrao ?? undefined,
         medidaPadraoNome: linha.medida_padrao_nome ?? undefined,
@@ -3155,6 +3207,10 @@ async function processarPratoRefeicao(params: {
         proteinas_g: item.proteinasG,
         carboidratos_g: item.carboidratosG,
         gorduras_g: item.gordurasG,
+        ...(item.fibraG !== undefined ? { fibra_g: item.fibraG } : {}),
+        ...(item.sodioMg !== undefined ? { sodio_mg: item.sodioMg } : {}),
+        ...(item.grupoNova !== undefined ? { grupo_nova: item.grupoNova } : {}),
+        ...(item.grupoFao !== undefined ? { grupo_fao: item.grupoFao } : {}),
         confianca: item.confianca,
         ...(item.origemCasamento ? { origem_casamento: item.origemCasamento } : {}),
         ...(item.similaridade !== undefined ? { similaridade: item.similaridade } : {}),
@@ -3185,6 +3241,10 @@ async function processarPratoRefeicao(params: {
         ...(item.proteinasG100g !== undefined ? { proteinas_g_100g: item.proteinasG100g } : {}),
         ...(item.carboidratosG100g !== undefined ? { carboidratos_g_100g: item.carboidratosG100g } : {}),
         ...(item.gordurasG100g !== undefined ? { gorduras_g_100g: item.gordurasG100g } : {}),
+        ...(item.fibra100 !== undefined ? { fibra_100: item.fibra100 } : {}),
+        ...(item.sodio100 !== undefined ? { sodio_100: item.sodio100 } : {}),
+        ...(item.grupoNova !== undefined ? { grupo_nova: item.grupoNova } : {}),
+        ...(item.grupoFao !== undefined ? { grupo_fao: item.grupoFao } : {}),
         ...(item.medidasDisponiveis ? {
           medidas_disponiveis: item.medidasDisponiveis.map((m) => ({ medida: m.medida, gramas: m.gramas })),
         } : {}),

@@ -6,6 +6,7 @@ import '../../data/models/favorita_model.dart';
 import '../../data/models/prato_refeicao_extracao_model.dart';
 import '../../data/repositories/favoritas_repository.dart';
 import '../controllers/confirmacao_prato_controller.dart';
+import '../widgets/perfil_nutricional_resumo.dart';
 import '../widgets/dialogo_nome_tipo_favorita.dart';
 
 /// RELATÓRIO 20260901_0003 / 20260902_0002 — grandeza BASE do peso/volume
@@ -283,6 +284,9 @@ class _ConfirmacaoPratoPageState extends State<ConfirmacaoPratoPage> {
           for (final item in state.itensNaoReconhecidos)
             _ItemNaoReconhecidoTile(item: item, controller: _controller),
         ],
+        // N30/N39 — no fim da lista, para não tomar espaço da barra fixa.
+        const SizedBox(height: 8),
+        PerfilNutricionalResumo(perfil: state.perfilNutricional),
       ],
     );
   }

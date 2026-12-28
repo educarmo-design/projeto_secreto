@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../../../core/config/app_config.dart';
 import '../../../../core/i18n/i18n_manager.dart';
 import '../../data/models/favorita_model.dart' show TipoRefeicao;
+import '../../data/models/perfil_nutricional.dart';
 import '../../data/models/prato_refeicao_extracao_model.dart';
 import '../../data/repositories/coleta_diaria_repository.dart';
 
@@ -58,6 +59,18 @@ class ItemPratoEditavel {
   double get proteinasG => (original.proteinasG / original.gramasEstimados) * gramasEstimados;
   double get carboidratosG => (original.carboidratosG / original.gramasEstimados) * gramasEstimados;
   double get gordurasG => (original.gordurasG / original.gramasEstimados) * gramasEstimados;
+  double? get fibraG => _proporcional(original.fibraG);
+  double? get sodioMg => _proporcional(original.sodioMg);
+  double? _proporcional(double? total) =>
+      total == null ? null : (total / original.gramasEstimados) * gramasEstimados;
+
+  ItemNutricional get nutricional => ItemNutricional(
+        calorias: calorias,
+        fibraG: fibraG,
+        sodioMg: sodioMg,
+        grupoNova: original.grupoNova,
+        grupoFao: original.grupoFao,
+      );
 
   ItemPratoEditavel comQuantidade(double novaQuantidade) => ItemPratoEditavel(
         chave: chave,
@@ -115,6 +128,12 @@ class ConfirmacaoPratoState {
   double get totalCarboidratosG =>
       itens.fold(0.0, (soma, item) => soma + item.carboidratosG);
   double get totalGordurasG => itens.fold(0.0, (soma, item) => soma + item.gordurasG);
+
+  /// N30/N39 — os não reconhecidos contam como itens sem dado.
+  PerfilNutricional get perfilNutricional => PerfilNutricional.de(
+        itens.map((item) => item.nutricional),
+        itensSemDado: itensNaoReconhecidos.length,
+      );
 
   /// Confiança agregada da refeição inteira: o MÍNIMO entre os itens
   /// confirmados — "a leitura da refeição é tão confiável quanto seu item
@@ -324,6 +343,10 @@ class ConfirmacaoPratoController extends ValueNotifier<ConfirmacaoPratoState> {
       proteinasG: proteinasG100g / 100 * gramas,
       carboidratosG: carboidratosG100g / 100 * gramas,
       gordurasG: gordurasG100g / 100 * gramas,
+      fibraG: item.fibra100 == null ? null : item.fibra100! / 100 * gramas,
+      sodioMg: item.sodio100 == null ? null : item.sodio100! / 100 * gramas,
+      grupoNova: item.grupoNova,
+      grupoFao: item.grupoFao,
       // `ItemPratoNaoReconhecidoModel` não carrega confiança (o wire nunca
       // mandou — nada calculado pra ter confiança de cálculo, só de
       // identificação, e essa não sobrevive à resolução manual). 1.0: o
@@ -375,6 +398,10 @@ class ConfirmacaoPratoController extends ValueNotifier<ConfirmacaoPratoState> {
                 'proteinas_g': item.proteinasG,
                 'carboidratos_g': item.carboidratosG,
                 'gorduras_g': item.gordurasG,
+                if (item.fibraG != null) 'fibra_g': item.fibraG,
+                if (item.sodioMg != null) 'sodio_mg': item.sodioMg,
+                if (item.original.grupoNova != null) 'grupo_nova': item.original.grupoNova,
+                if (item.original.grupoFao != null) 'grupo_fao': item.original.grupoFao,
                 'confianca': item.original.confianca,
               })
           .toList(),

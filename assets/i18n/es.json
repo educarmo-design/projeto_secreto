@@ -886,6 +886,31 @@
     "total_diario_sem_dados": "Datos insuficientes para calcular el total del día."
   },
 
+  "perfil_nutricional": {
+    "fibra": "Fibra: {{valor}} g (dato en {{com}} de {{total}} ítems)",
+    "fibra_sem_dado": "Fibra: sin dato",
+    "sodio": "Sodio: {{valor}} mg (dato en {{com}} de {{total}} ítems)",
+    "sodio_sem_dado": "Sodio: sin dato",
+    "in_natura": "In natura: {{valor}}% de las calorías (clasificadas: {{cobertura}}%)",
+    "in_natura_sem_dado": "In natura: sin clasificación",
+    "grupos": "Grupos de alimentos: {{valor}} (clasificados {{com}} de {{total}} ítems)",
+    "grupos_sem_dado": "Grupos de alimentos: sin clasificación",
+    "nenhum_grupo": "ninguno de los 10",
+    "selo_in_natura": "In natura",
+    "grupo": {
+      "g1": "Cereales, raíces y tubérculos",
+      "g2": "Legumbres",
+      "g3": "Frutos secos y semillas",
+      "g4": "Lácteos",
+      "g5": "Carnes y pescados",
+      "g6": "Huevos",
+      "g7": "Hojas verde oscuro",
+      "g8": "Frutas y verduras ricas en vitamina A",
+      "g9": "Otras verduras",
+      "g10": "Otras frutas"
+    }
+  },
+
   "vinculos": {
     "title": "Invitaciones de Profesionales",
     "empty_state": "No tienes invitaciones pendientes.",
@@ -948,7 +973,8 @@
     "search_button": "Buscar",
     "idle_hint": "Escribe algo y toca Buscar para ver alimentos parecidos.",
     "empty_state": "No se encontró ningún alimento parecido.",
-    "result_subtitle": "{{calorias}} kcal · {{proteinas}}g prot · {{carboidratos}}g carb · {{gorduras}}g grasa (por 100g)"
+    "result_subtitle": "{{calorias}} kcal · {{proteinas}}g prot · {{carboidratos}}g carb · {{gorduras}}g grasa (por 100g)",
+    "fibra_sodio": "Fibra {{fibra}} g · Sodio {{sodio}} mg"
   },
 
   "confirmacao_prato": {

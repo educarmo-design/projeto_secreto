@@ -23,6 +23,12 @@ class ItemPratoExtraidoModel {
   final double proteinasG;
   final double carboidratosG;
   final double gordurasG;
+
+  /// N30/N39 — nulos quando o catálogo não informa (nunca zero).
+  final double? fibraG;
+  final double? sodioMg;
+  final int? grupoNova;
+  final int? grupoFao;
   final double confianca;
 
   /// Presente só quando o casamento veio da busca semântica (não do
@@ -62,6 +68,10 @@ class ItemPratoExtraidoModel {
     required this.proteinasG,
     required this.carboidratosG,
     required this.gordurasG,
+    this.fibraG,
+    this.sodioMg,
+    this.grupoNova,
+    this.grupoFao,
     required this.confianca,
     this.origemCasamento,
     this.similaridade,
@@ -84,6 +94,10 @@ class ItemPratoExtraidoModel {
       proteinasG: _requireNum(json, 'proteinas_g').toDouble(),
       carboidratosG: _requireNum(json, 'carboidratos_g').toDouble(),
       gordurasG: _requireNum(json, 'gorduras_g').toDouble(),
+      fibraG: (json['fibra_g'] as num?)?.toDouble(),
+      sodioMg: (json['sodio_mg'] as num?)?.toDouble(),
+      grupoNova: (json['grupo_nova'] as num?)?.toInt(),
+      grupoFao: (json['grupo_fao'] as num?)?.toInt(),
       confianca: _requireNum(json, 'confianca').toDouble(),
       origemCasamento: json['origem_casamento'] as String?,
       similaridade: (json['similaridade'] as num?)?.toDouble(),
@@ -146,6 +160,12 @@ class ItemPratoNaoReconhecidoModel {
   final double? proteinasG100g;
   final double? carboidratosG100g;
   final double? gordurasG100g;
+
+  /// N30/N39 — nulos quando o catálogo não informa (nunca zero).
+  final double? fibra100;
+  final double? sodio100;
+  final int? grupoNova;
+  final int? grupoFao;
   final List<MedidaCaseiraModel>? medidasDisponiveis;
 
   /// RELATÓRIO 20260902_0002 — mesmos 4 campos de [ItemPratoExtraidoModel]
@@ -170,6 +190,10 @@ class ItemPratoNaoReconhecidoModel {
     this.proteinasG100g,
     this.carboidratosG100g,
     this.gordurasG100g,
+    this.fibra100,
+    this.sodio100,
+    this.grupoNova,
+    this.grupoFao,
     this.medidasDisponiveis,
     this.categoriaConsumo,
     this.unidadeMedidaPadrao,
@@ -188,6 +212,10 @@ class ItemPratoNaoReconhecidoModel {
       proteinasG100g: (json['proteinas_g_100g'] as num?)?.toDouble(),
       carboidratosG100g: (json['carboidratos_g_100g'] as num?)?.toDouble(),
       gordurasG100g: (json['gorduras_g_100g'] as num?)?.toDouble(),
+      fibra100: (json['fibra_100'] as num?)?.toDouble(),
+      sodio100: (json['sodio_100'] as num?)?.toDouble(),
+      grupoNova: (json['grupo_nova'] as num?)?.toInt(),
+      grupoFao: (json['grupo_fao'] as num?)?.toInt(),
       medidasDisponiveis: medidasBrutas is List
           ? medidasBrutas.map((m) => MedidaCaseiraModel.fromJson(_requireMap(m))).toList()
           : null,

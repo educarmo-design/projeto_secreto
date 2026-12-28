@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../dashboard/data/models/health_payload_model.dart';
+import '../models/perfil_nutricional.dart';
 import '../models/favorita_model.dart' show TipoRefeicao;
 
 class ColetaDiariaResult {
@@ -40,7 +41,11 @@ class ConsumoDia {
     required this.proteinasG,
     required this.carboidratosG,
     required this.gordurasG,
+    this.perfil = const PerfilNutricional(),
   });
+
+  /// N30/N39 — fibra, sódio, in natura e grupos do dia, com cobertura.
+  final PerfilNutricional perfil;
 
   final double calorias;
   final double proteinasG;
@@ -365,10 +370,16 @@ class ColetaDiariaRepository {
       var proteinas = 0.0;
       var carboidratos = 0.0;
       var gorduras = 0.0;
+      final itens = <ItemNutricional>[];
+      var semDado = 0;
       for (final linha in (linhas as List).cast<Map<String, dynamic>>()) {
-        final totais = (linha['valor_jsonb'] as Map<String, dynamic>?)?['totais']
-            as Map<String, dynamic>?;
+        final valor = linha['valor_jsonb'] as Map<String, dynamic>?;
+        final totais = valor?['totais'] as Map<String, dynamic>?;
         if (totais == null) continue;
+        // Registro sem lista de itens (ex.: rótulo) conta como um item sem dado.
+        final doRegistro = (valor?['itens'] as List?)?.cast<Map<String, dynamic>>() ?? const [];
+        itens.addAll(doRegistro.map(ItemNutricional.fromJson));
+        semDado += doRegistro.isEmpty ? 1 : (valor?['itens_nao_reconhecidos'] as List?)?.length ?? 0;
         calorias += (totais['calorias'] as num?)?.toDouble() ?? 0;
         proteinas += (totais['proteinas_g'] as num?)?.toDouble() ?? 0;
         carboidratos += (totais['carboidratos_g'] as num?)?.toDouble() ?? 0;
@@ -379,6 +390,7 @@ class ColetaDiariaRepository {
         proteinasG: proteinas,
         carboidratosG: carboidratos,
         gordurasG: gorduras,
+        perfil: PerfilNutricional.de(itens, itensSemDado: semDado, caloriasTotais: calorias),
       );
     } catch (e) {
       debugPrint('ColetaDiariaRepository.buscarConsumoHoje: ${e.runtimeType} — $e');

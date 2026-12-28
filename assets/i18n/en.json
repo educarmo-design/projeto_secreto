@@ -886,6 +886,31 @@
     "total_diario_sem_dados": "Not enough data to calculate the daily total."
   },
 
+  "perfil_nutricional": {
+    "fibra": "Fibre: {{valor}} g (data for {{com}} of {{total}} items)",
+    "fibra_sem_dado": "Fibre: no data",
+    "sodio": "Sodium: {{valor}} mg (data for {{com}} of {{total}} items)",
+    "sodio_sem_dado": "Sodium: no data",
+    "in_natura": "Unprocessed: {{valor}}% of calories (classified: {{cobertura}}%)",
+    "in_natura_sem_dado": "Unprocessed: not classified",
+    "grupos": "Food groups: {{valor}} ({{com}} of {{total}} items classified)",
+    "grupos_sem_dado": "Food groups: not classified",
+    "nenhum_grupo": "none of the 10",
+    "selo_in_natura": "Unprocessed",
+    "grupo": {
+      "g1": "Grains, roots and tubers",
+      "g2": "Pulses",
+      "g3": "Nuts and seeds",
+      "g4": "Dairy",
+      "g5": "Meat and fish",
+      "g6": "Eggs",
+      "g7": "Dark green leafy vegetables",
+      "g8": "Vitamin A-rich fruits and vegetables",
+      "g9": "Other vegetables",
+      "g10": "Other fruits"
+    }
+  },
+
   "vinculos": {
     "title": "Professional Invitations",
     "empty_state": "You have no pending invitations.",
@@ -948,7 +973,8 @@
     "search_button": "Search",
     "idle_hint": "Type something and tap Search to see similar foods.",
     "empty_state": "No similar food was found.",
-    "result_subtitle": "{{calorias}} kcal · {{proteinas}}g protein · {{carboidratos}}g carbs · {{gorduras}}g fat (per 100g)"
+    "result_subtitle": "{{calorias}} kcal · {{proteinas}}g protein · {{carboidratos}}g carbs · {{gorduras}}g fat (per 100g)",
+    "fibra_sodio": "Fibre {{fibra}} g · Sodium {{sodio}} mg"
   },
 
   "confirmacao_prato": {

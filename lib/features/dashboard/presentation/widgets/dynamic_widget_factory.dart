@@ -5,6 +5,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../gamification/models/gamification_models.dart';
 import '../../../nutricao/data/repositories/meta_bem_estar_repository.dart';
 import '../../../nutrition/data/repositories/coleta_diaria_repository.dart';
+import '../../../nutrition/presentation/widgets/perfil_nutricional_resumo.dart';
 import '../../data/models/widget_layout_model.dart';
 
 /// Resumo de uma atividade sincronizada de wearable (Garmin/Health Connect/
@@ -631,7 +632,14 @@ class ConsumoMetaCard extends StatelessWidget {
       return _DashboardCardShell(
         icon: Icons.track_changes_outlined,
         titleKey: 'dashboard.widget_consumo_meta_title',
-        child: Text(i18n.tr('dashboard.widget_consumo_meta_sem_meta'), style: mutedStyle),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(i18n.tr('dashboard.widget_consumo_meta_sem_meta'), style: mutedStyle),
+            // Fibra, sódio etc. não dependem de meta (decisão 50).
+            if (consumo case final dia?) PerfilNutricionalResumo(perfil: dia.perfil, style: mutedStyle),
+          ],
+        ),
       );
     }
     if (consumo == null) {
@@ -712,6 +720,8 @@ class ConsumoMetaCard extends StatelessWidget {
               ],
             ),
           ],
+          const SizedBox(height: 10),
+          PerfilNutricionalResumo(perfil: consumoVal.perfil, style: mutedStyle),
         ],
       ),
     );
