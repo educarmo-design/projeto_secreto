@@ -1695,6 +1695,7 @@ function itemSemDadoNutricional(
     confianca: item.confianca,
     motivo: 'sem_dado_nutricional',
     alimentoCasado: alimento.nomeTaco,
+    ...categoriaEfetiva(alimento, item.nome),
   };
 }
 

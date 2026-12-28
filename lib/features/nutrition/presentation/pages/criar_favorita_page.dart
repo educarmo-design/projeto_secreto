@@ -124,7 +124,10 @@ class _CriarFavoritaPageState extends State<CriarFavoritaPage> {
         .map((item) => {
               'nome': item.alimento.nomeTaco,
               'nome_identificado': item.alimento.nomeTaco,
-              'medida': 'g',
+              'medida': item.alimento.unidade,
+              'unidade_medida_padrao': item.alimento.unidade,
+              if (item.alimento.categoriaConsumo != null)
+                'categoria_consumo': item.alimento.categoriaConsumo,
               'quantidade': item.gramas,
               'gramas_estimados': item.gramas,
               'calorias': item.calorias,
@@ -360,6 +363,7 @@ class _CriarFavoritaPageState extends State<CriarFavoritaPage> {
           subtitle: Text(
             i18n.tr('criar_favorita.item_subtitulo', params: {
               'gramas': item.gramas.toStringAsFixed(0),
+              'unidade': item.alimento.unidade,
               'calorias': item.calorias.toStringAsFixed(0),
             }),
           ),

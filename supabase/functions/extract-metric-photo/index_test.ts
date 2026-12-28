@@ -2538,3 +2538,24 @@ Deno.test('calcularPrato: alimento sem macros na fonte casa, mas não é calcula
   assertEquals(itensNaoReconhecidos[0].alimentoCasado, CATALOGO_TESTE[0].nomeTaco);
   assertEquals('caloriasKcal100g' in itensNaoReconhecidos[0], false);
 });
+
+Deno.test('calcularPrato: líquidos saem em ml; sem dado também informa a unidade', () => {
+  const leite: AlimentoCatalogo = {
+    ...CATALOGO_TESTE[0],
+    id: 'leite-id',
+    nomeTaco: 'Leite, integral',
+    aliases: ['leite', 'copo de leite'],
+    categoriaConsumo: 'liquido_frio',
+    unidadeMedidaPadrao: 'ml',
+    medidas: [{ medida: 'copo', gramas: 200 }],
+  };
+  for (const nome of ['leite', 'copo de leite']) {
+    const { itens } = calcularPrato([{ nome, medida: 'copo', quantidade: 1, confianca: 1 }], [leite]);
+    assertEquals(itens[0].unidadeMedidaPadrao, 'ml');
+  }
+  const { itensNaoReconhecidos } = calcularPrato(
+    [{ nome: 'leite', medida: 'copo', quantidade: 1, confianca: 1 }],
+    [{ ...leite, semDadoNutricional: true }],
+  );
+  assertEquals(itensNaoReconhecidos[0].unidadeMedidaPadrao, 'ml');
+});

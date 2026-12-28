@@ -973,7 +973,7 @@
     "search_button": "Search",
     "idle_hint": "Type something and tap Search to see similar foods.",
     "empty_state": "No similar food was found.",
-    "result_subtitle": "{{calorias}} kcal · {{proteinas}}g protein · {{carboidratos}}g carbs · {{gorduras}}g fat (per 100g)",
+    "result_subtitle": "{{calorias}} kcal · {{proteinas}}g protein · {{carboidratos}}g carbs · {{gorduras}}g fat (per 100{{unidade}})",
     "fibra_sodio": "Fibre {{fibra}} g · Sodium {{sodio}} mg"
   },
 
@@ -1056,7 +1056,7 @@
     "adicionar_item": "Add",
     "itens_selecionados_title": "Selected items ({{quantidade}})",
     "nenhum_item_selecionado": "No items yet — search for a food above and tap to add it.",
-    "item_subtitulo": "{{gramas}}g · {{calorias}} kcal",
+    "item_subtitulo": "{{gramas}}{{unidade}} · {{calorias}} kcal",
     "totais": "Total: {{calorias}} kcal",
     "salvar_button": "Save favorite",
     "salvar_dialog_title": "Favorite name and type",

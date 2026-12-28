@@ -219,6 +219,9 @@ export interface AlimentoEncontrado {
   sodio_100: number | null;
   grupo_nova: number | null;
   grupo_fao: number | null;
+  /// g ou ml: quem decide a unidade exibida é o catálogo (regra 16).
+  categoria_consumo?: string | null;
+  unidade_medida_padrao?: string | null;
   similarity: number;
 }
 
@@ -232,6 +235,7 @@ export interface SupabaseAdminLike {
   from(table: string): {
     select(columns: string): {
       eq(column: string, value: string): Promise<{ data: unknown[] | null; error: ErroSupabase }>;
+      in(column: string, values: string[]): Promise<{ data: unknown[] | null; error: ErroSupabase }>;
     };
     insert(data: unknown): Promise<{ data: unknown | null; error: ErroSupabase }>;
   };
@@ -347,7 +351,7 @@ export function createHandler(deps: HandlerDeps = {}) {
         const { data: alimentoData, error: erroAlimento } = await admin
           .from('alimentos_referencia')
           .select(
-            'id, nome_taco, aliases, calorias_kcal_100g, proteinas_g_100g, carboidratos_g_100g, gorduras_g_100g, fibra_100, sodio_100, grupo_nova, grupo_fao',
+            'id, nome_taco, aliases, calorias_kcal_100g, proteinas_g_100g, carboidratos_g_100g, gorduras_g_100g, fibra_100, sodio_100, grupo_nova, grupo_fao, categoria_consumo, unidade_medida_padrao',
           )
           .eq('id', alimento_id);
 
@@ -406,6 +410,20 @@ export function createHandler(deps: HandlerDeps = {}) {
       }
 
       const comDado = ((data ?? []) as AlimentoEncontrado[]).filter(temMacros);
+
+      // match_alimentos não devolve a unidade; busca à parte.
+      if (comDado.length > 0) {
+        const { data: unidades, error: erroUnidades } = await admin
+          .from('alimentos_referencia')
+          .select('id, categoria_consumo, unidade_medida_padrao')
+          .in('id', comDado.map((a) => a.id));
+        if (erroUnidades) {
+          throw new Error(`Erro ao consultar unidades: ${erroUnidades.message}`);
+        }
+        for (const alimento of comDado) {
+          Object.assign(alimento, ((unidades ?? []) as { id: string }[]).find((u) => u.id === alimento.id));
+        }
+      }
 
       // Etapa 3: Gravar primeiro resultado no cache para futuras buscas
       if (comDado.length > 0) {

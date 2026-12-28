@@ -1,3 +1,5 @@
+import 'unidade_medida.dart';
+
 import 'package:flutter/foundation.dart';
 
 /// Um alimento de `alimentos_referencia` devolvido por `search-food`
@@ -20,6 +22,15 @@ class AlimentoEncontradoModel {
   final int? grupoNova;
   final int? grupoFao;
 
+  final String? categoriaConsumo;
+  final String? unidadeMedidaPadrao;
+
+  /// Unidade em que a quantidade é pedida e exibida.
+  String get unidade => unidadeDeMedida(
+        unidadeMedidaPadrao: unidadeMedidaPadrao,
+        categoriaConsumo: categoriaConsumo,
+      );
+
   /// Similaridade de cosseno com o termo buscado, de 0.0 a 1.0 — o servidor
   /// já aplicou o `match_threshold` (0.68), então tudo que chega aqui já
   /// passou no corte de qualidade; este valor é só para exibição.
@@ -37,6 +48,8 @@ class AlimentoEncontradoModel {
     this.sodio100,
     this.grupoNova,
     this.grupoFao,
+    this.categoriaConsumo,
+    this.unidadeMedidaPadrao,
     required this.similarity,
   });
 
@@ -53,6 +66,8 @@ class AlimentoEncontradoModel {
       sodio100: (json['sodio_100'] as num?)?.toDouble(),
       grupoNova: (json['grupo_nova'] as num?)?.toInt(),
       grupoFao: (json['grupo_fao'] as num?)?.toInt(),
+      categoriaConsumo: json['categoria_consumo'] as String?,
+      unidadeMedidaPadrao: json['unidade_medida_padrao'] as String?,
       similarity: (json['similarity'] as num).toDouble(),
     );
   }

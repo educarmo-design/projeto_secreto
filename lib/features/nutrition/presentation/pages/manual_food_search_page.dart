@@ -140,6 +140,7 @@ class _ResultadoTile extends StatelessWidget {
               'proteinas': alimento.proteinasG100g.toStringAsFixed(1),
               'carboidratos': alimento.carboidratosG100g.toStringAsFixed(1),
               'gorduras': alimento.gordurasG100g.toStringAsFixed(1),
+              'unidade': alimento.unidade,
             }),
           ),
           Text(_fibraSodio()),
