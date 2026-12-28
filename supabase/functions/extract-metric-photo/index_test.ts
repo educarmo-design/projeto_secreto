@@ -15,7 +15,7 @@
 //       rede (fetch), GEMINI_API_KEY e banco nunca são tocados.
 
 import { assertEquals, assertAlmostEquals, assertNotEquals, assertStringIncludes } from '@std/assert';
-import {
+import { macrosDaLinha,
   avaliarLeitura,
   avaliarLeituraBalanca,
   avaliarLeituraPressao,
@@ -2507,4 +2507,34 @@ Deno.test('calcularPrato: N30/N39 — item sem medida leva os valores por 100 g 
   assertEquals(itensNaoReconhecidos[0].fibra100, 1.6);
   assertEquals(itensNaoReconhecidos[0].grupoFao, 1);
   assertEquals('sodio100' in itensNaoReconhecidos[0], false);
+});
+
+Deno.test('macrosDaLinha: nulo na fonte nunca vira zero', () => {
+  const m = macrosDaLinha({
+    calorias_kcal_100g: null,
+    proteinas_g_100g: null,
+    carboidratos_g_100g: null,
+    gorduras_g_100g: null,
+  });
+  assertEquals(m.semDadoNutricional, true);
+  assertEquals(Number.isNaN(m.caloriasKcal100g), true);
+  assertEquals('semDadoNutricional' in macrosDaLinha({
+    calorias_kcal_100g: 0,
+    proteinas_g_100g: 0,
+    carboidratos_g_100g: 0,
+    gorduras_g_100g: 0,
+  }), false);
+});
+
+Deno.test('calcularPrato: alimento sem macros na fonte casa, mas não é calculado', () => {
+  const catalogo: AlimentoCatalogo[] = [{ ...CATALOGO_TESTE[0], semDadoNutricional: true }];
+  const { itens, itensNaoReconhecidos, totais } = calcularPrato(
+    [{ nome: 'arroz', medida: 'colher de sopa', quantidade: 1, confianca: 0.9 }],
+    catalogo,
+  );
+  assertEquals(itens.length, 0);
+  assertEquals(totais.calorias, 0);
+  assertEquals(itensNaoReconhecidos[0].motivo, 'sem_dado_nutricional');
+  assertEquals(itensNaoReconhecidos[0].alimentoCasado, CATALOGO_TESTE[0].nomeTaco);
+  assertEquals('caloriasKcal100g' in itensNaoReconhecidos[0], false);
 });

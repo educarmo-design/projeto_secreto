@@ -19,10 +19,10 @@ interface Alimento {
   nomeTaco: string;
   fonte: string;
   aliases: string[];
-  caloriasKcal100g: number;
-  proteinasG100g: number;
-  carboidratosG100g: number;
-  gordurasG100g: number;
+  caloriasKcal100g: number | null;
+  proteinasG100g: number | null;
+  carboidratosG100g: number | null;
+  gordurasG100g: number | null;
   categoriaConsumo: CategoriaConsumo | null;
   unidadeMedidaPadrao: 'g' | 'ml' | null;
   medidaPadraoNome: string | null;
@@ -49,10 +49,10 @@ function alimentoDeLinha(linha: Record<string, unknown>): Alimento {
     nomeTaco: linha.nome_taco as string,
     fonte: linha.fonte as string,
     aliases: (linha.aliases as string[] | null) ?? [],
-    caloriasKcal100g: linha.calorias_kcal_100g as number,
-    proteinasG100g: linha.proteinas_g_100g as number,
-    carboidratosG100g: linha.carboidratos_g_100g as number,
-    gordurasG100g: linha.gorduras_g_100g as number,
+    caloriasKcal100g: linha.calorias_kcal_100g as number | null,
+    proteinasG100g: linha.proteinas_g_100g as number | null,
+    carboidratosG100g: linha.carboidratos_g_100g as number | null,
+    gordurasG100g: linha.gorduras_g_100g as number | null,
     categoriaConsumo: (linha.categoria_consumo as CategoriaConsumo | null) ?? null,
     unidadeMedidaPadrao: (linha.unidade_medida_padrao as 'g' | 'ml' | null) ?? null,
     medidaPadraoNome: (linha.medida_padrao_nome as string | null) ?? null,
@@ -375,10 +375,10 @@ function formularioDeAlimento(alimento: Alimento | null): FormularioAlimento {
     nomeTaco: alimento.nomeTaco,
     fonte: alimento.fonte === 'usda' ? 'usda' : 'taco',
     aliases: alimento.aliases.join(', '),
-    caloriasKcal100g: String(alimento.caloriasKcal100g),
-    proteinasG100g: String(alimento.proteinasG100g),
-    carboidratosG100g: String(alimento.carboidratosG100g),
-    gordurasG100g: String(alimento.gordurasG100g),
+    caloriasKcal100g: String(alimento.caloriasKcal100g ?? ''),
+    proteinasG100g: String(alimento.proteinasG100g ?? ''),
+    carboidratosG100g: String(alimento.carboidratosG100g ?? ''),
+    gordurasG100g: String(alimento.gordurasG100g ?? ''),
     categoriaConsumo: alimento.categoriaConsumo ?? '',
     unidadeMedidaPadrao: alimento.unidadeMedidaPadrao ?? '',
     medidaPadraoNome: alimento.medidaPadraoNome ?? '',
@@ -428,10 +428,10 @@ function AlimentoDetalhe({
         .split(',')
         .map((alias) => alias.trim().toLowerCase())
         .filter((alias) => alias.length > 0),
-      calorias_kcal_100g: Number(form.caloriasKcal100g),
-      proteinas_g_100g: Number(form.proteinasG100g),
-      carboidratos_g_100g: Number(form.carboidratosG100g),
-      gorduras_g_100g: Number(form.gordurasG100g),
+      calorias_kcal_100g: form.caloriasKcal100g === '' ? null : Number(form.caloriasKcal100g),
+      proteinas_g_100g: form.proteinasG100g === '' ? null : Number(form.proteinasG100g),
+      carboidratos_g_100g: form.carboidratosG100g === '' ? null : Number(form.carboidratosG100g),
+      gorduras_g_100g: form.gordurasG100g === '' ? null : Number(form.gordurasG100g),
       categoria_consumo: form.categoriaConsumo || null,
       unidade_medida_padrao: form.unidadeMedidaPadrao || null,
       medida_padrao_nome: form.medidaPadraoNome.trim() || null,
@@ -673,9 +673,9 @@ function CampoMacro({
         type="number"
         min="0"
         step="0.01"
-        required
         disabled={disabled}
         value={value}
+        placeholder="sem dado"
         onChange={(event) => onChange(event.target.value)}
         className="mt-1 w-full rounded-lg border border-clinical-border bg-clinical-bg px-3 py-2 text-sm text-slate-100 outline-none focus:border-clinical-primary disabled:opacity-60"
       />

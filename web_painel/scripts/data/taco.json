@@ -4491,10 +4491,10 @@
   },
   {
     "nome": "Iogurte, sabor abacaxi",
-    "calorias": 0,
-    "proteinas": 0,
-    "carboidratos": 0,
-    "gorduras": 0,
+    "calorias": null,
+    "proteinas": null,
+    "carboidratos": null,
+    "gorduras": null,
     "categoria": "Leite e derivados",
     "fibra": "*",
     "sodio": "*"
@@ -4561,20 +4561,20 @@
   },
   {
     "nome": "Leite, de vaca, desnatado, UHT",
-    "calorias": 0,
-    "proteinas": 0,
-    "carboidratos": 0,
-    "gorduras": 0,
+    "calorias": null,
+    "proteinas": null,
+    "carboidratos": null,
+    "gorduras": null,
     "categoria": "Leite e derivados",
     "fibra": "NA",
     "sodio": 51.14
   },
   {
     "nome": "Leite, de vaca, integral",
-    "calorias": 0,
-    "proteinas": 0,
-    "carboidratos": 0,
-    "gorduras": 0,
+    "calorias": null,
+    "proteinas": null,
+    "carboidratos": null,
+    "gorduras": null,
     "categoria": "Leite e derivados",
     "fibra": "NA",
     "sodio": 63.76
@@ -5891,10 +5891,10 @@
   },
   {
     "nome": "Coco, verde, cru",
-    "calorias": 0,
-    "proteinas": 0,
-    "carboidratos": 0,
-    "gorduras": 0,
+    "calorias": null,
+    "proteinas": null,
+    "carboidratos": null,
+    "gorduras": null,
     "categoria": "Nozes e sementes",
     "fibra": "*",
     "sodio": "*"

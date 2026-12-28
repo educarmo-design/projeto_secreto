@@ -195,6 +195,17 @@ export function criarChamadorEmbeddingReal(apiKey: string, timeoutMs = TIMEOUT_E
 // ============================================================================
 type ErroSupabase = { message: string } | null;
 
+/** Falso quando a fonte não informa energia/macros (o app não aceita nulo). */
+export function temMacros(a: {
+  calorias_kcal_100g: unknown;
+  proteinas_g_100g: unknown;
+  carboidratos_g_100g: unknown;
+  gorduras_g_100g: unknown;
+}): boolean {
+  return [a.calorias_kcal_100g, a.proteinas_g_100g, a.carboidratos_g_100g, a.gorduras_g_100g]
+    .every((v) => v !== null && v !== undefined);
+}
+
 export interface AlimentoEncontrado {
   id: string;
   nome_taco: string;
@@ -340,7 +351,9 @@ export function createHandler(deps: HandlerDeps = {}) {
           )
           .eq('id', alimento_id);
 
-        if (!erroAlimento && alimentoData && alimentoData.length > 0) {
+        // Alimento sem energia na fonte não é oferecido (cai na busca semântica).
+
+        if (!erroAlimento && alimentoData && alimentoData.length > 0 && temMacros(alimentoData[0] as AlimentoEncontrado)) {
           const alimento = alimentoData[0] as AlimentoEncontrado & { similarity?: number };
           // Adicionar similaridade como 1.0 para cache hits (matches perfeitos)
           alimento.similarity = 1.0;
@@ -392,9 +405,11 @@ export function createHandler(deps: HandlerDeps = {}) {
         throw new Error(`Erro ao consultar match_alimentos: ${error.message}`);
       }
 
+      const comDado = ((data ?? []) as AlimentoEncontrado[]).filter(temMacros);
+
       // Etapa 3: Gravar primeiro resultado no cache para futuras buscas
-      if (data && data.length > 0) {
-        const primeiroResultado = data[0];
+      if (comDado.length > 0) {
+        const primeiroResultado = comDado[0];
         console.log(`💾 Cachando resultado: "${requisicao.query}" → "${primeiroResultado.nome_taco}"`);
 
         await admin.from('cache_sinonimos_alimentos').insert([
@@ -406,7 +421,7 @@ export function createHandler(deps: HandlerDeps = {}) {
         ]);
       }
 
-      return jsonResponse({ results: data ?? [], cache_hit: false }, 200);
+      return jsonResponse({ results: comDado, cache_hit: false }, 200);
     } catch (erro) {
       if (erro instanceof ErroSaldoGemini) {
         console.error('search-food:', erro.message);

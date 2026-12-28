@@ -1028,7 +1028,8 @@
       "alimento_nao_encontrado": "Alimento não encontrado no catálogo",
       "medida_nao_encontrada": "Medida não cadastrada para este alimento",
       "quantidade_nao_informada": "Quantidade não identificada — confirme quanto foi consumido",
-      "categoria_incompativel": "Identificado como líquido — confirme a quantidade em ml"
+      "categoria_incompativel": "Identificado como líquido — confirme a quantidade em ml",
+      "sem_dado_nutricional": "Sem dado nutricional na fonte para este alimento"
     }
   },
 

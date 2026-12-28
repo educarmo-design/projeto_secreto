@@ -333,10 +333,10 @@ export interface Database {
           nome_taco: string;
           aliases: string[];
           fonte: string;
-          calorias_kcal_100g: number;
-          proteinas_g_100g: number;
-          carboidratos_g_100g: number;
-          gorduras_g_100g: number;
+          calorias_kcal_100g: number | null;
+          proteinas_g_100g: number | null;
+          carboidratos_g_100g: number | null;
+          gorduras_g_100g: number | null;
           fibra_100: number | null;
           sodio_100: number | null;
           grupo_nova: number | null;
@@ -363,10 +363,10 @@ export interface Database {
         };
         Insert: Partial<Database['public']['Tables']['alimentos_referencia']['Row']> & {
           nome_taco: string;
-          calorias_kcal_100g: number;
-          proteinas_g_100g: number;
-          carboidratos_g_100g: number;
-          gorduras_g_100g: number;
+          calorias_kcal_100g: number | null;
+          proteinas_g_100g: number | null;
+          carboidratos_g_100g: number | null;
+          gorduras_g_100g: number | null;
         };
         Update: Partial<Database['public']['Tables']['alimentos_referencia']['Row']>;
         Relationships: [];
