@@ -2476,3 +2476,35 @@ Deno.test('N45 handler: erro que NÃO é 402 (502) não registra incidente de sa
   assertEquals(res.status, 502);
   assertEquals(incidentes, 0);
 });
+
+Deno.test('calcularPrato: N30/N39 — fibra e sódio pela regra de três; o que o catálogo não informa fica ausente, nunca zero', () => {
+  const catalogo: AlimentoCatalogo[] = [
+    { ...CATALOGO_TESTE[0], fibra100: 1.6, sodio100: 0, grupoNova: 1, grupoFao: 0 },
+    CATALOGO_TESTE[1],
+  ];
+  const { itens } = calcularPrato(
+    [
+      { nome: 'arroz', medida: 'colher de sopa', quantidade: 4, confianca: 0.9 },
+      { nome: 'feijao', medida: 'concha média', quantidade: 1, confianca: 0.9 },
+    ],
+    catalogo,
+  );
+  assertEquals(itens[0].fibraG, 1.6);
+  assertEquals(itens[0].sodioMg, 0);
+  assertEquals(itens[0].grupoNova, 1);
+  assertEquals(itens[0].grupoFao, 0);
+  for (const campo of ['fibraG', 'sodioMg', 'grupoNova', 'grupoFao']) {
+    assertEquals(campo in itens[1], false, campo);
+  }
+});
+
+Deno.test('calcularPrato: N30/N39 — item sem medida leva os valores por 100 g para a resolução manual', () => {
+  const catalogo: AlimentoCatalogo[] = [{ ...CATALOGO_TESTE[0], fibra100: 1.6, grupoFao: 1 }];
+  const { itensNaoReconhecidos } = calcularPrato(
+    [{ nome: 'arroz', medida: 'balde', quantidade: 1, confianca: 0.9 }],
+    catalogo,
+  );
+  assertEquals(itensNaoReconhecidos[0].fibra100, 1.6);
+  assertEquals(itensNaoReconhecidos[0].grupoFao, 1);
+  assertEquals('sodio100' in itensNaoReconhecidos[0], false);
+});

@@ -203,6 +203,11 @@ export interface AlimentoEncontrado {
   proteinas_g_100g: number;
   carboidratos_g_100g: number;
   gorduras_g_100g: number;
+  /// N30/N39 — nulos quando o catálogo não informa.
+  fibra_100: number | null;
+  sodio_100: number | null;
+  grupo_nova: number | null;
+  grupo_fao: number | null;
   similarity: number;
 }
 
@@ -331,7 +336,7 @@ export function createHandler(deps: HandlerDeps = {}) {
         const { data: alimentoData, error: erroAlimento } = await admin
           .from('alimentos_referencia')
           .select(
-            'id, nome_taco, aliases, calorias_kcal_100g, proteinas_g_100g, carboidratos_g_100g, gorduras_g_100g',
+            'id, nome_taco, aliases, calorias_kcal_100g, proteinas_g_100g, carboidratos_g_100g, gorduras_g_100g, fibra_100, sodio_100, grupo_nova, grupo_fao',
           )
           .eq('id', alimento_id);
 

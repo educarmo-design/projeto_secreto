@@ -13,40 +13,42 @@
  * Tabela Brasileira de Composição de Alimentos (TACO, NEPA/UNICAMP, 4ª
  * edição) — github.com/marcelosanto/tabela_taco (MIT). Não é o PDF oficial
  * baixado diretamente; validei antes de usar comparando várias linhas contra
- * valores já conhecidos (ex.: "Feijão, carioca, cozido" nesta fonte bate,
- * até a segunda casa decimal, com o valor já seedado em
- * 20260716120000_alimentos_referencia_taco.sql, que veio de uma fonte
- * independente). Arquivo já vem TRIMADO para só os 4 campos que
- * `alimentos_referencia` usa (nome/calorias/proteínas/carboidratos/
- * gorduras) — a tabela original tinha ~70 colunas (aminoácidos, perfil de
- * ácidos graxos, vitaminas...) que este schema não modela; carregar tudo
- * seria dado morto. 1 nome duplicado no dataset original ("Maria mole",
- * dois alimentos reais com o mesmo nome em categorias diferentes) foi
- * descartado na geração deste arquivo — fica registrado aqui, não é um bug
- * deste script.
+ * valores já conhecidos. O arquivo vem trimado para os campos que o schema usa
+ * (nome, calorias, macros) e, desde o N30/N39, também categoria, fibra e sódio
+ * BRUTOS, como a fonte os escreve (número, "Tr", "NA", "*" ou vazio). Os 596
+ * itens conferem com o TACO.json completo da mesma fonte. 1 nome duplicado
+ * ("Maria mole") foi descartado na geração do arquivo.
  *
- * Idempotente por nome (mesmo padrão de seed_teste_alimentos.ts, não
- * `ON CONFLICT`): `alimentos_referencia.nome_taco` não tem constraint
- * `unique` no schema atual, então um upsert de banco não tem em cima de que
- * mirar — a checagem de duplicata é feita aqui, antes do insert. Reexecutar
- * este script não duplica nada: só insere os nomes que ainda não existem.
+ * N30 + N39: `scripts/data/taco_classificacao.csv` (nome;grupo_nova;grupo_fao,
+ * vazio = não classificado) é a fonte da classificação, inclusive dos itens do
+ * catálogo que não vêm da TACO. Pode ser revisado/editado no Excel; rodar o
+ * script de novo aplica as mudanças.
+ *
+ * Idempotente por nome (`nome_taco` não tem constraint `unique`): insere só o
+ * que falta e, nos existentes, atualiza APENAS fibra_100, sodio_100,
+ * grupo_nova e grupo_fao — nunca macros, aliases ou curadoria feita no Painel.
+ * Fibra e sódio só são escritos em itens `fonte = 'taco'` presentes no arquivo;
+ * os demais ficam nulos (não se inventa valor).
  *
  * `embedding` nunca aparece no payload de insert — fica NULL, pronto para
- * `seed_food_embeddings.ts` processar depois (é o próximo passo manual,
- * não disparado automaticamente por este ETL, para manter as
- * responsabilidades separadas e não gastar tokens do Gemini como
- * efeito colateral de rodar uma carga de dados).
+ * `seed_food_embeddings.ts` processar depois.
  *
  * Como rodar:
  *   1. cd web_painel
  *   2. .env já configurado (VITE_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY —
  *      ver scripts/seed_cloud.ts) cobre este script também.
- *   3. npm run etl:carga-taco
+ *   3. npm run etl:carga-taco              (aplica)
+ *      npm run etl:carga-taco -- --conferir (só relata, não grava)
  */
-import 'dotenv/config';
+import { config } from 'dotenv';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { lerChaveSecretaAdmin } from './lib/chaveSecretaSupabase';
 import taco from './data/taco.json' with { type: 'json' };
+import { lerClassificacao, fibraPor100, sodioPor100, type Classificacao } from './lib/tacoNutrientes';
+import { readFileSync } from 'node:fs';
+
+// A chave secreta vive em .env.local (nunca versionado); a URL, em .env.
+config({ path: ['.env.local', '.env'], quiet: true });
 
 const TAMANHO_LOTE = 200;
 
@@ -56,6 +58,9 @@ interface AlimentoTaco {
   proteinas: number;
   carboidratos: number;
   gorduras: number;
+  categoria: string;
+  fibra: number | string;
+  sodio: number | string;
 }
 
 function requireEnv(name: string): string {
@@ -73,83 +78,99 @@ function baseSupabaseUrl(): string {
   return new URL(requireEnv('VITE_SUPABASE_URL')).origin;
 }
 
-/**
- * Busca só o que já existe entre os nomes da TACO — não a tabela inteira,
- * para não crescer sem necessidade conforme o catálogo aumenta em cargas
- * futuras. Em pedaços de `TAMANHO_LOTE`: um `.in()` com os ~600 nomes de uma
- * vez só estourou o limite de 16KB de headers do PostgREST na prática
- * (`HeadersOverflowError`, URL de 22KB) — erro só visível rodando de
- * verdade, não em typecheck/lint.
- */
-async function buscarNomesExistentes(admin: SupabaseClient, nomes: string[]): Promise<Set<string>> {
-  const existentes = new Set<string>();
-  for (let i = 0; i < nomes.length; i += TAMANHO_LOTE) {
-    const pedaco = nomes.slice(i, i + TAMANHO_LOTE);
-    const { data, error } = await admin.from('alimentos_referencia').select('nome_taco').in('nome_taco', pedaco);
-    if (error) throw new Error(`select alimentos_referencia: ${error.message}`);
-    for (const row of data ?? []) {
-      existentes.add(row.nome_taco as string);
-    }
-  }
-  return existentes;
+/** Os quatro campos do N30/N39 para uma linha do banco. */
+function camposNovos(
+  nome: string,
+  fonte: string,
+  porNome: Map<string, AlimentoTaco>,
+  classificacao: Map<string, Classificacao>,
+) {
+  const origem = fonte === 'taco' ? porNome.get(nome) : undefined;
+  const classe = classificacao.get(nome);
+  return {
+    fibra_100: origem ? fibraPor100(origem.fibra, origem.categoria) : null,
+    sodio_100: origem ? sodioPor100(origem.sodio) : null,
+    grupo_nova: classe?.grupoNova ?? null,
+    grupo_fao: classe?.grupoFao ?? null,
+  };
 }
 
-async function inserirLote(admin: SupabaseClient, alimentos: AlimentoTaco[]): Promise<void> {
-  const { error } = await admin.from('alimentos_referencia').insert(
-    alimentos.map((a) => ({
-      nome_taco: a.nome,
-      aliases: [],
-      fonte: 'taco',
-      calorias_kcal_100g: a.calorias,
-      proteinas_g_100g: a.proteinas,
-      carboidratos_g_100g: a.carboidratos,
-      gorduras_g_100g: a.gorduras,
-      // embedding deliberadamente ausente — fica NULL, ver cabeçalho.
-    })),
-  );
-  if (error) throw new Error(`insert alimentos_referencia: ${error.message}`);
+interface LinhaExistente {
+  id: string;
+  nome_taco: string;
+  fonte: string;
+}
+
+async function listarExistentes(admin: SupabaseClient): Promise<LinhaExistente[]> {
+  const todas: LinhaExistente[] = [];
+  for (let de = 0; ; de += 1000) {
+    const { data, error } = await admin
+      .from('alimentos_referencia')
+      .select('id, nome_taco, fonte')
+      .order('id')
+      .range(de, de + 999);
+    if (error) throw new Error(`select alimentos_referencia: ${error.message}`);
+    todas.push(...(data as LinhaExistente[]));
+    if (data.length < 1000) return todas;
+  }
 }
 
 async function main() {
+  const conferir = process.argv.includes('--conferir');
   const admin = createClient(baseSupabaseUrl(), lerChaveSecretaAdmin(), {
     auth: { autoRefreshToken: false, persistSession: false },
   });
 
   const todos = taco as AlimentoTaco[];
-  console.log(`Dataset TACO: ${todos.length} alimento(s) no arquivo fonte.`);
-
-  const nomesExistentes = await buscarNomesExistentes(
-    admin,
-    todos.map((a) => a.nome),
+  const porNome = new Map(todos.map((a) => [a.nome, a]));
+  const classificacao = lerClassificacao(
+    readFileSync(new URL('./data/taco_classificacao.csv', import.meta.url), 'utf8'),
   );
-  const pendentes = todos.filter((a) => !nomesExistentes.has(a.nome));
-  const jaExistiam = todos.length - pendentes.length;
+  const existentes = await listarExistentes(admin);
+  const nomes = new Set(existentes.map((e) => e.nome_taco));
+  const novos = todos.filter((a) => !nomes.has(a.nome));
+  const semClasse = existentes.filter((e) => !classificacao.has(e.nome_taco)).map((e) => e.nome_taco);
 
-  if (pendentes.length === 0) {
-    console.log(`Nenhum alimento novo — os ${jaExistiam} já existem em alimentos_referencia.`);
+  console.log(`Arquivo: ${todos.length} | no banco: ${existentes.length} | a inserir: ${novos.length}`);
+  if (semClasse.length > 0) {
+    console.log(`Sem linha no CSV (ficam não classificados): ${semClasse.join(' | ')}`);
+  }
+  if (conferir) {
+    console.log('--conferir: nada foi gravado.');
     return;
   }
 
-  const totalLotes = Math.ceil(pendentes.length / TAMANHO_LOTE);
-  console.log(
-    `${pendentes.length} alimento(s) novo(s) para inserir (${jaExistiam} já existiam e serão pulados). Processando em ${totalLotes} lote(s) de até ${TAMANHO_LOTE}.`,
-  );
-
-  let inseridos = 0;
-  for (let numeroLote = 1; numeroLote <= totalLotes; numeroLote += 1) {
-    const inicio = (numeroLote - 1) * TAMANHO_LOTE;
-    const lote = pendentes.slice(inicio, inicio + TAMANHO_LOTE);
-
-    console.log(`Processando lote ${numeroLote}/${totalLotes} (${lote.length} alimento(s))...`);
-    await inserirLote(admin, lote);
-    inseridos += lote.length;
-    console.log(`  OK: lote ${numeroLote}/${totalLotes} inserido (${inseridos}/${pendentes.length} até agora).`);
+  for (let i = 0; i < novos.length; i += TAMANHO_LOTE) {
+    const { error } = await admin.from('alimentos_referencia').insert(
+      novos.slice(i, i + TAMANHO_LOTE).map((a) => ({
+        nome_taco: a.nome,
+        aliases: [],
+        fonte: 'taco',
+        calorias_kcal_100g: a.calorias,
+        proteinas_g_100g: a.proteinas,
+        carboidratos_g_100g: a.carboidratos,
+        gorduras_g_100g: a.gorduras,
+        ...camposNovos(a.nome, 'taco', porNome, classificacao),
+      })),
+    );
+    if (error) throw new Error(`insert alimentos_referencia: ${error.message}`);
   }
 
-  console.log(
-    `\nConcluído: ${inseridos} alimento(s) inserido(s), ${jaExistiam} já existiam e foram pulados. Total no dataset: ${todos.length}.`,
-  );
-  console.log('Próximo passo manual: npm run seed:food-embeddings (popula o embedding dos novos alimentos).');
+  // Um update por linha: cada uma tem valores próprios. 16 por vez.
+  for (let i = 0; i < existentes.length; i += 16) {
+    await Promise.all(
+      existentes.slice(i, i + 16).map(async (e) => {
+        const { error } = await admin
+          .from('alimentos_referencia')
+          .update(camposNovos(e.nome_taco, e.fonte, porNome, classificacao))
+          .eq('id', e.id);
+        if (error) throw new Error(`update ${e.nome_taco}: ${error.message}`);
+      }),
+    );
+  }
+
+  console.log(`Concluído: ${novos.length} inserido(s), ${existentes.length} atualizado(s).`);
+  if (novos.length > 0) console.log('Próximo passo manual: npm run seed:food-embeddings.');
 }
 
 main().catch((err) => {

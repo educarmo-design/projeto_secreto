@@ -337,6 +337,10 @@ export interface Database {
           proteinas_g_100g: number;
           carboidratos_g_100g: number;
           gorduras_g_100g: number;
+          fibra_100: number | null;
+          sodio_100: number | null;
+          grupo_nova: number | null;
+          grupo_fao: number | null;
           /**
            * Categorização de consumo — migration `20260802120000_
            * categorias_alimentos_pesos_padrao.sql`. Faltavam neste arquivo

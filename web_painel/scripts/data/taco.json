@@ -4,4171 +4,5959 @@
     "calorias": 123.53,
     "proteinas": 2.59,
     "carboidratos": 25.81,
-    "gorduras": 1
+    "gorduras": 1,
+    "categoria": "Cereais e derivados",
+    "fibra": 2.75,
+    "sodio": 1.24
   },
   {
     "nome": "Arroz, integral, cru",
     "calorias": 359.68,
     "proteinas": 7.32,
     "carboidratos": 77.45,
-    "gorduras": 1.86
+    "gorduras": 1.86,
+    "categoria": "Cereais e derivados",
+    "fibra": 4.82,
+    "sodio": 1.65
   },
   {
     "nome": "Arroz, tipo 1, cozido",
     "calorias": 128.26,
     "proteinas": 2.52,
     "carboidratos": 28.06,
-    "gorduras": 0.23
+    "gorduras": 0.23,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.56,
+    "sodio": 1.2
   },
   {
     "nome": "Arroz, tipo 1, cru",
     "calorias": 357.79,
     "proteinas": 7.16,
     "carboidratos": 78.76,
-    "gorduras": 0.34
+    "gorduras": 0.34,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.64,
+    "sodio": 1.02
   },
   {
     "nome": "Arroz, tipo 2, cozido",
     "calorias": 130.12,
     "proteinas": 2.57,
     "carboidratos": 28.19,
-    "gorduras": 0.36
+    "gorduras": 0.36,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.07,
+    "sodio": 1.96
   },
   {
     "nome": "Arroz, tipo 2, cru",
     "calorias": 358.12,
     "proteinas": 7.24,
     "carboidratos": 78.88,
-    "gorduras": 0.28
+    "gorduras": 0.28,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.72,
+    "sodio": 0.57
   },
   {
     "nome": "Aveia, flocos, crua",
     "calorias": 393.82,
     "proteinas": 13.92,
     "carboidratos": 66.64,
-    "gorduras": 8.5
+    "gorduras": 8.5,
+    "categoria": "Cereais e derivados",
+    "fibra": 9.13,
+    "sodio": 4.63
   },
   {
     "nome": "Biscoito, doce, maisena",
     "calorias": 442.82,
     "proteinas": 8.07,
     "carboidratos": 75.23,
-    "gorduras": 11.97
+    "gorduras": 11.97,
+    "categoria": "Cereais e derivados",
+    "fibra": 2.1,
+    "sodio": 352.03
   },
   {
     "nome": "Biscoito, doce, recheado com chocolate",
     "calorias": 471.82,
     "proteinas": 6.4,
     "carboidratos": 70.55,
-    "gorduras": 19.58
+    "gorduras": 19.58,
+    "categoria": "Cereais e derivados",
+    "fibra": 2.96,
+    "sodio": 239.2
   },
   {
     "nome": "Biscoito, doce, recheado com morango",
     "calorias": 471.17,
     "proteinas": 5.72,
     "carboidratos": 71.01,
-    "gorduras": 19.57
+    "gorduras": 19.57,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.53,
+    "sodio": 229.82
   },
   {
     "nome": "Biscoito, doce, wafer, recheado de chocolate",
     "calorias": 502.46,
     "proteinas": 5.56,
     "carboidratos": 67.54,
-    "gorduras": 24.67
+    "gorduras": 24.67,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.8,
+    "sodio": 137.24
   },
   {
     "nome": "Biscoito, doce, wafer, recheado de morango",
     "calorias": 513.45,
     "proteinas": 4.52,
     "carboidratos": 67.35,
-    "gorduras": 26.4
+    "gorduras": 26.4,
+    "categoria": "Cereais e derivados",
+    "fibra": 0.82,
+    "sodio": 119.9
   },
   {
     "nome": "Biscoito, salgado, cream cracker",
     "calorias": 431.73,
     "proteinas": 10.06,
     "carboidratos": 68.73,
-    "gorduras": 14.44
+    "gorduras": 14.44,
+    "categoria": "Cereais e derivados",
+    "fibra": 2.51,
+    "sodio": 854.36
   },
   {
     "nome": "Bolo, mistura para",
     "calorias": 418.63,
     "proteinas": 6.16,
     "carboidratos": 84.71,
-    "gorduras": 6.13
+    "gorduras": 6.13,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.7,
+    "sodio": 462.88
   },
   {
     "nome": "Bolo, pronto, aipim",
     "calorias": 323.85,
     "proteinas": 4.42,
     "carboidratos": 47.86,
-    "gorduras": 12.75
+    "gorduras": 12.75,
+    "categoria": "Cereais e derivados",
+    "fibra": 0.69,
+    "sodio": 111.01
   },
   {
     "nome": "Bolo, pronto, chocolate",
     "calorias": 410.01,
     "proteinas": 6.22,
     "carboidratos": 54.72,
-    "gorduras": 18.47
+    "gorduras": 18.47,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.43,
+    "sodio": 283.3
   },
   {
     "nome": "Bolo, pronto, coco",
     "calorias": 333.44,
     "proteinas": 5.67,
     "carboidratos": 52.28,
-    "gorduras": 11.3
+    "gorduras": 11.3,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.06,
+    "sodio": 190.34
   },
   {
     "nome": "Bolo, pronto, milho",
     "calorias": 311.39,
     "proteinas": 4.8,
     "carboidratos": 45.11,
-    "gorduras": 12.42
+    "gorduras": 12.42,
+    "categoria": "Cereais e derivados",
+    "fibra": 0.71,
+    "sodio": 133.81
   },
   {
     "nome": "Canjica, branca, crua",
     "calorias": 357.6,
     "proteinas": 7.2,
     "carboidratos": 78.06,
-    "gorduras": 0.97
+    "gorduras": 0.97,
+    "categoria": "Cereais e derivados",
+    "fibra": 5.5,
+    "sodio": 0.79
   },
   {
     "nome": "Canjica, com leite integral",
     "calorias": 112.46,
     "proteinas": 2.36,
     "carboidratos": 23.63,
-    "gorduras": 1.24
+    "gorduras": 1.24,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.22,
+    "sodio": 27.59
   },
   {
     "nome": "Cereais, milho, flocos, com sal",
     "calorias": 369.6,
     "proteinas": 7.29,
     "carboidratos": 80.83,
-    "gorduras": 1.6
+    "gorduras": 1.6,
+    "categoria": "Cereais e derivados",
+    "fibra": 5.29,
+    "sodio": 271.74
   },
   {
     "nome": "Cereais, milho, flocos, sem sal",
     "calorias": 363.34,
     "proteinas": 6.88,
     "carboidratos": 80.45,
-    "gorduras": 1.18
+    "gorduras": 1.18,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.84,
+    "sodio": 30.97
   },
   {
     "nome": "Cereais, mingau, milho, infantil",
     "calorias": 394.43,
     "proteinas": 6.43,
     "carboidratos": 87.27,
-    "gorduras": 1.09
+    "gorduras": 1.09,
+    "categoria": "Cereais e derivados",
+    "fibra": 3.21,
+    "sodio": 399.4
   },
   {
     "nome": "Cereais, mistura para vitamina, trigo, cevada e aveia",
     "calorias": 381.13,
     "proteinas": 8.9,
     "carboidratos": 81.62,
-    "gorduras": 2.12
+    "gorduras": 2.12,
+    "categoria": "Cereais e derivados",
+    "fibra": 4.98,
+    "sodio": 1163.26
   },
   {
     "nome": "Cereal matinal, milho",
     "calorias": 365.35,
     "proteinas": 7.16,
     "carboidratos": 83.82,
-    "gorduras": 0.96
+    "gorduras": 0.96,
+    "categoria": "Cereais e derivados",
+    "fibra": 4.12,
+    "sodio": 654.54
   },
   {
     "nome": "Cereal matinal, milho, açúcar",
     "calorias": 376.56,
     "proteinas": 4.74,
     "carboidratos": 88.84,
-    "gorduras": 0.67
+    "gorduras": 0.67,
+    "categoria": "Cereais e derivados",
+    "fibra": 2.11,
+    "sodio": 405.31
   },
   {
     "nome": "Creme de arroz, pó",
     "calorias": 386,
     "proteinas": 7.03,
     "carboidratos": 83.87,
-    "gorduras": 1.23
+    "gorduras": 1.23,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.07,
+    "sodio": 1.03
   },
   {
     "nome": "Creme de milho, pó",
     "calorias": 333.03,
     "proteinas": 4.82,
     "carboidratos": 86.15,
-    "gorduras": 1.64
+    "gorduras": 1.64,
+    "categoria": "Cereais e derivados",
+    "fibra": 3.72,
+    "sodio": 593.79
   },
   {
     "nome": "Curau, milho verde",
     "calorias": 78.43,
     "proteinas": 2.36,
     "carboidratos": 13.94,
-    "gorduras": 1.64
+    "gorduras": 1.64,
+    "categoria": "Cereais e derivados",
+    "fibra": 0.46,
+    "sodio": 20.51
   },
   {
     "nome": "Curau, milho verde, mistura para",
     "calorias": 402.29,
     "proteinas": 2.22,
     "carboidratos": 79.82,
-    "gorduras": 13.37
+    "gorduras": 13.37,
+    "categoria": "Cereais e derivados",
+    "fibra": 2.52,
+    "sodio": 222.93
   },
   {
     "nome": "Farinha, de arroz, enriquecida",
     "calorias": 363.06,
     "proteinas": 1.27,
     "carboidratos": 85.5,
-    "gorduras": 0.3
+    "gorduras": 0.3,
+    "categoria": "Cereais e derivados",
+    "fibra": 0.58,
+    "sodio": 17.1
   },
   {
     "nome": "Farinha, de centeio, integral",
     "calorias": 335.78,
     "proteinas": 12.52,
     "carboidratos": 73.3,
-    "gorduras": 1.75
+    "gorduras": 1.75,
+    "categoria": "Cereais e derivados",
+    "fibra": 15.48,
+    "sodio": 41.38
   },
   {
     "nome": "Farinha, de milho, amarela",
     "calorias": 350.59,
     "proteinas": 7.19,
     "carboidratos": 79.08,
-    "gorduras": 1.47
+    "gorduras": 1.47,
+    "categoria": "Cereais e derivados",
+    "fibra": 5.49,
+    "sodio": 44.93
   },
   {
     "nome": "Farinha, de rosca",
     "calorias": 370.58,
     "proteinas": 11.38,
     "carboidratos": 75.79,
-    "gorduras": 1.46
+    "gorduras": 1.46,
+    "categoria": "Cereais e derivados",
+    "fibra": 4.82,
+    "sodio": 332.5
   },
   {
     "nome": "Farinha, de trigo",
     "calorias": 360.47,
     "proteinas": 9.79,
     "carboidratos": 75.09,
-    "gorduras": 1.37
+    "gorduras": 1.37,
+    "categoria": "Cereais e derivados",
+    "fibra": 2.35,
+    "sodio": 0.74
   },
   {
     "nome": "Farinha, láctea, de cereais",
     "calorias": 414.85,
     "proteinas": 11.88,
     "carboidratos": 77.77,
-    "gorduras": 5.79
+    "gorduras": 5.79,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.94,
+    "sodio": 125.07
   },
   {
     "nome": "Lasanha, massa fresca, cozida",
     "calorias": 163.76,
     "proteinas": 5.81,
     "carboidratos": 32.52,
-    "gorduras": 1.16
+    "gorduras": 1.16,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.64,
+    "sodio": 206.77
   },
   {
     "nome": "Lasanha, massa fresca, crua",
     "calorias": 220.31,
     "proteinas": 7.01,
     "carboidratos": 45.06,
-    "gorduras": 1.34
+    "gorduras": 1.34,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.61,
+    "sodio": 666.71
   },
   {
     "nome": "Macarrão, instantâneo",
     "calorias": 435.86,
     "proteinas": 8.79,
     "carboidratos": 62.43,
-    "gorduras": 17.24
+    "gorduras": 17.24,
+    "categoria": "Cereais e derivados",
+    "fibra": 5.61,
+    "sodio": 1515.53
   },
   {
     "nome": "Macarrão, trigo, cru",
     "calorias": 371.12,
     "proteinas": 10,
     "carboidratos": 77.94,
-    "gorduras": 1.3
+    "gorduras": 1.3,
+    "categoria": "Cereais e derivados",
+    "fibra": 2.93,
+    "sodio": 7.17
   },
   {
     "nome": "Macarrão, trigo, cru, com ovos",
     "calorias": 370.57,
     "proteinas": 10.32,
     "carboidratos": 76.62,
-    "gorduras": 1.97
+    "gorduras": 1.97,
+    "categoria": "Cereais e derivados",
+    "fibra": 2.3,
+    "sodio": 14.74
   },
   {
     "nome": "Milho, amido, cru",
     "calorias": 361.37,
     "proteinas": 0.6,
     "carboidratos": 87.15,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Cereais e derivados",
+    "fibra": 0.74,
+    "sodio": 8.08
   },
   {
     "nome": "Milho, fubá, cru",
     "calorias": 353.48,
     "proteinas": 7.21,
     "carboidratos": 78.87,
-    "gorduras": 1.9
+    "gorduras": 1.9,
+    "categoria": "Cereais e derivados",
+    "fibra": 4.71,
+    "sodio": "Tr"
   },
   {
     "nome": "Milho, verde, cru",
     "calorias": 138.17,
     "proteinas": 6.59,
     "carboidratos": 28.56,
-    "gorduras": 0.61
+    "gorduras": 0.61,
+    "categoria": "Cereais e derivados",
+    "fibra": 3.92,
+    "sodio": 1.12
   },
   {
     "nome": "Milho, verde, enlatado, drenado",
     "calorias": 97.56,
     "proteinas": 3.23,
     "carboidratos": 17.14,
-    "gorduras": 2.35
+    "gorduras": 2.35,
+    "categoria": "Cereais e derivados",
+    "fibra": 4.64,
+    "sodio": 260.35
   },
   {
     "nome": "Mingau tradicional, pó",
     "calorias": 373.42,
     "proteinas": 0.58,
     "carboidratos": 89.34,
-    "gorduras": 0.37
+    "gorduras": 0.37,
+    "categoria": "Cereais e derivados",
+    "fibra": 0.88,
+    "sodio": 14.86
   },
   {
     "nome": "Pamonha, barra para cozimento, pré-cozida",
     "calorias": 171.22,
     "proteinas": 2.55,
     "carboidratos": 30.68,
-    "gorduras": 4.85
+    "gorduras": 4.85,
+    "categoria": "Cereais e derivados",
+    "fibra": 2.37,
+    "sodio": 131.99
   },
   {
     "nome": "Pão, aveia, forma",
     "calorias": 343.09,
     "proteinas": 12.35,
     "carboidratos": 59.57,
-    "gorduras": 5.69
+    "gorduras": 5.69,
+    "categoria": "Cereais e derivados",
+    "fibra": 5.98,
+    "sodio": 605.76
   },
   {
     "nome": "Pão, de soja",
     "calorias": 308.73,
     "proteinas": 11.34,
     "carboidratos": 56.51,
-    "gorduras": 3.58
+    "gorduras": 3.58,
+    "categoria": "Cereais e derivados",
+    "fibra": 5.71,
+    "sodio": 662.54
   },
   {
     "nome": "Pão, glúten, forma",
     "calorias": 252.99,
     "proteinas": 11.95,
     "carboidratos": 44.12,
-    "gorduras": 2.73
+    "gorduras": 2.73,
+    "categoria": "Cereais e derivados",
+    "fibra": 2.48,
+    "sodio": 22.05
   },
   {
     "nome": "Pão, milho, forma",
     "calorias": 292.01,
     "proteinas": 8.3,
     "carboidratos": 56.4,
-    "gorduras": 3.11
+    "gorduras": 3.11,
+    "categoria": "Cereais e derivados",
+    "fibra": 4.3,
+    "sodio": 506.64
   },
   {
     "nome": "Pão, trigo, forma, integral",
     "calorias": 253.19,
     "proteinas": 9.43,
     "carboidratos": 49.94,
-    "gorduras": 3.65
+    "gorduras": 3.65,
+    "categoria": "Cereais e derivados",
+    "fibra": 6.88,
+    "sodio": 506.1
   },
   {
     "nome": "Pão, trigo, francês",
     "calorias": 299.81,
     "proteinas": 7.95,
     "carboidratos": 58.65,
-    "gorduras": 3.1
+    "gorduras": 3.1,
+    "categoria": "Cereais e derivados",
+    "fibra": 2.31,
+    "sodio": 647.67
   },
   {
     "nome": "Pão, trigo, sovado",
     "calorias": 310.96,
     "proteinas": 8.4,
     "carboidratos": 61.45,
-    "gorduras": 2.84
+    "gorduras": 2.84,
+    "categoria": "Cereais e derivados",
+    "fibra": 2.43,
+    "sodio": 430.79
   },
   {
     "nome": "Pastel, de carne, cru",
     "calorias": 288.7,
     "proteinas": 10.74,
     "carboidratos": 42.02,
-    "gorduras": 8.79
+    "gorduras": 8.79,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.04,
+    "sodio": 1309.27
   },
   {
     "nome": "Pastel, de carne, frito",
     "calorias": 388.37,
     "proteinas": 10.1,
     "carboidratos": 43.77,
-    "gorduras": 20.14
+    "gorduras": 20.14,
+    "categoria": "Cereais e derivados",
+    "fibra": 0.99,
+    "sodio": 1039.89
   },
   {
     "nome": "Pastel, de queijo, cru",
     "calorias": 308.47,
     "proteinas": 9.85,
     "carboidratos": 45.95,
-    "gorduras": 9.63
+    "gorduras": 9.63,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.11,
+    "sodio": 984.57
   },
   {
     "nome": "Pastel, de queijo, frito",
     "calorias": 422.11,
     "proteinas": 8.71,
     "carboidratos": 48.13,
-    "gorduras": 22.67
+    "gorduras": 22.67,
+    "categoria": "Cereais e derivados",
+    "fibra": 0.94,
+    "sodio": 821.38
   },
   {
     "nome": "Pastel, massa, crua",
     "calorias": 310.2,
     "proteinas": 6.9,
     "carboidratos": 57.38,
-    "gorduras": 5.48
+    "gorduras": 5.48,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.41,
+    "sodio": 1344.2
   },
   {
     "nome": "Pastel, massa, frita",
     "calorias": 569.67,
     "proteinas": 6.02,
     "carboidratos": 49.34,
-    "gorduras": 40.86
+    "gorduras": 40.86,
+    "categoria": "Cereais e derivados",
+    "fibra": 1.31,
+    "sodio": 1174.67
   },
   {
     "nome": "Pipoca, com óleo de soja, sem sal",
     "calorias": 448.33,
     "proteinas": 9.93,
     "carboidratos": 70.31,
-    "gorduras": 15.94
+    "gorduras": 15.94,
+    "categoria": "Cereais e derivados",
+    "fibra": 14.34,
+    "sodio": 4.32
   },
   {
     "nome": "Polenta, pré-cozida",
     "calorias": 102.74,
     "proteinas": 2.29,
     "carboidratos": 23.31,
-    "gorduras": 0.3
+    "gorduras": 0.3,
+    "categoria": "Cereais e derivados",
+    "fibra": 2.4,
+    "sodio": 441.89
   },
   {
     "nome": "Torrada, pão francês",
     "calorias": 377.42,
     "proteinas": 10.52,
     "carboidratos": 74.56,
-    "gorduras": 3.3
+    "gorduras": 3.3,
+    "categoria": "Cereais e derivados",
+    "fibra": 3.4,
+    "sodio": 829.49
   },
   {
     "nome": "Abóbora, cabotian, cozida",
     "calorias": 48.04,
     "proteinas": 1.44,
     "carboidratos": 10.76,
-    "gorduras": 0.73
+    "gorduras": 0.73,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.46,
+    "sodio": 1.45
   },
   {
     "nome": "Abóbora, cabotian, crua",
     "calorias": 38.6,
     "proteinas": 1.75,
     "carboidratos": 8.36,
-    "gorduras": 0.54
+    "gorduras": 0.54,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.17,
+    "sodio": "Tr"
   },
   {
     "nome": "Abóbora, menina brasileira, crua",
     "calorias": 13.61,
     "proteinas": 0.61,
     "carboidratos": 3.3,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.17,
+    "sodio": "Tr"
   },
   {
     "nome": "Abóbora, moranga, crua",
     "calorias": 12.36,
     "proteinas": 0.96,
     "carboidratos": 2.67,
-    "gorduras": 0.06
+    "gorduras": 0.06,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.7,
+    "sodio": "Tr"
   },
   {
     "nome": "Abóbora, moranga, refogada",
     "calorias": 29,
     "proteinas": 0.39,
     "carboidratos": 5.98,
-    "gorduras": 0.8
+    "gorduras": 0.8,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.55,
+    "sodio": 3.03
   },
   {
     "nome": "Abóbora, pescoço, crua",
     "calorias": 24.47,
     "proteinas": 0.67,
     "carboidratos": 6.12,
-    "gorduras": 0.12
+    "gorduras": 0.12,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.3,
+    "sodio": 0.75
   },
   {
     "nome": "Abobrinha, italiana, cozida",
     "calorias": 15.04,
     "proteinas": 1.13,
     "carboidratos": 2.98,
-    "gorduras": 0.2
+    "gorduras": 0.2,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.59,
+    "sodio": 0.83
   },
   {
     "nome": "Abobrinha, italiana, crua",
     "calorias": 19.28,
     "proteinas": 1.14,
     "carboidratos": 4.29,
-    "gorduras": 0.14
+    "gorduras": 0.14,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.35,
+    "sodio": "Tr"
   },
   {
     "nome": "Abobrinha, italiana, refogada",
     "calorias": 24.43,
     "proteinas": 1.07,
     "carboidratos": 4.19,
-    "gorduras": 0.82
+    "gorduras": 0.82,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.38,
+    "sodio": 2.21
   },
   {
     "nome": "Abobrinha, paulista, crua",
     "calorias": 30.81,
     "proteinas": 0.64,
     "carboidratos": 7.87,
-    "gorduras": 0.14
+    "gorduras": 0.14,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.61,
+    "sodio": 0.5
   },
   {
     "nome": "Acelga, crua",
     "calorias": 20.94,
     "proteinas": 1.44,
     "carboidratos": 4.63,
-    "gorduras": 0.11
+    "gorduras": 0.11,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.12,
+    "sodio": 1.18
   },
   {
     "nome": "Agrião, cru",
     "calorias": 16.58,
     "proteinas": 2.69,
     "carboidratos": 2.25,
-    "gorduras": 0.24
+    "gorduras": 0.24,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.14,
+    "sodio": 7.46
   },
   {
     "nome": "Aipo, cru",
     "calorias": 19.09,
     "proteinas": 0.76,
     "carboidratos": 4.27,
-    "gorduras": 0.07
+    "gorduras": 0.07,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 0.96,
+    "sodio": 9.52
   },
   {
     "nome": "Alface, americana, crua",
     "calorias": 8.79,
     "proteinas": 0.61,
     "carboidratos": 1.75,
-    "gorduras": 0.13
+    "gorduras": 0.13,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.02,
+    "sodio": 7.31
   },
   {
     "nome": "Alface, crespa, crua",
     "calorias": 10.68,
     "proteinas": 1.35,
     "carboidratos": 1.7,
-    "gorduras": 0.16
+    "gorduras": 0.16,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.83,
+    "sodio": 3.38
   },
   {
     "nome": "Alface, lisa, crua",
     "calorias": 13.82,
     "proteinas": 1.69,
     "carboidratos": 2.43,
-    "gorduras": 0.12
+    "gorduras": 0.12,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.33,
+    "sodio": 4.23
   },
   {
     "nome": "Alface, roxa, crua",
     "calorias": 12.72,
     "proteinas": 0.91,
     "carboidratos": 2.49,
-    "gorduras": 0.19
+    "gorduras": 0.19,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.01,
+    "sodio": 7.12
   },
   {
     "nome": "Alfavaca, crua",
     "calorias": 29.18,
     "proteinas": 2.66,
     "carboidratos": 5.24,
-    "gorduras": 0.48
+    "gorduras": 0.48,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 4.14,
+    "sodio": 4.55
   },
   {
     "nome": "Alho, cru",
     "calorias": 113.13,
     "proteinas": 7.01,
     "carboidratos": 23.91,
-    "gorduras": 0.22
+    "gorduras": 0.22,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 4.32,
+    "sodio": 5.36
   },
   {
     "nome": "Alho-poró, cru",
     "calorias": 31.51,
     "proteinas": 1.41,
     "carboidratos": 6.88,
-    "gorduras": 0.14
+    "gorduras": 0.14,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.51,
+    "sodio": 1.76
   },
   {
     "nome": "Almeirão, cru",
     "calorias": 18.03,
     "proteinas": 1.77,
     "carboidratos": 3.34,
-    "gorduras": 0.22
+    "gorduras": 0.22,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.59,
+    "sodio": 2.35
   },
   {
     "nome": "Almeirão, refogado",
     "calorias": 65.08,
     "proteinas": 1.7,
     "carboidratos": 5.7,
-    "gorduras": 4.85
+    "gorduras": 4.85,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 3.43,
+    "sodio": 14.52
   },
   {
     "nome": "Batata, baroa, cozida",
     "calorias": 80.12,
     "proteinas": 0.85,
     "carboidratos": 18.95,
-    "gorduras": 0.17
+    "gorduras": 0.17,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.76,
+    "sodio": 2.1
   },
   {
     "nome": "Batata, baroa, crua",
     "calorias": 100.98,
     "proteinas": 1.05,
     "carboidratos": 23.98,
-    "gorduras": 0.17
+    "gorduras": 0.17,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.06,
+    "sodio": "Tr"
   },
   {
     "nome": "Batata, doce, cozida",
     "calorias": 76.76,
     "proteinas": 0.64,
     "carboidratos": 18.42,
-    "gorduras": 0.09
+    "gorduras": 0.09,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.21,
+    "sodio": 2.7
   },
   {
     "nome": "Batata, doce, crua",
     "calorias": 118.24,
     "proteinas": 1.26,
     "carboidratos": 28.2,
-    "gorduras": 0.13
+    "gorduras": 0.13,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.57,
+    "sodio": 8.77
   },
   {
     "nome": "Batata, frita, tipo chips, industrializada",
     "calorias": 542.73,
     "proteinas": 5.58,
     "carboidratos": 51.22,
-    "gorduras": 36.62
+    "gorduras": 36.62,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.46,
+    "sodio": 607.4
   },
   {
     "nome": "Batata, inglesa, cozida",
     "calorias": 51.59,
     "proteinas": 1.16,
     "carboidratos": 11.94,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.34,
+    "sodio": 2.29
   },
   {
     "nome": "Batata, inglesa, crua",
     "calorias": 64.37,
     "proteinas": 1.77,
     "carboidratos": 14.69,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.16,
+    "sodio": "Tr"
   },
   {
     "nome": "Batata, inglesa, frita",
     "calorias": 267.16,
     "proteinas": 4.97,
     "carboidratos": 35.64,
-    "gorduras": 13.11
+    "gorduras": 13.11,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 8.06,
+    "sodio": 1.91
   },
   {
     "nome": "Batata, inglesa, sauté",
     "calorias": 67.89,
     "proteinas": 1.29,
     "carboidratos": 14.09,
-    "gorduras": 0.9
+    "gorduras": 0.9,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.38,
+    "sodio": 8.18
   },
   {
     "nome": "Berinjela, cozida",
     "calorias": 18.85,
     "proteinas": 0.68,
     "carboidratos": 4.47,
-    "gorduras": 0.15
+    "gorduras": 0.15,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.52,
+    "sodio": 1.33
   },
   {
     "nome": "Berinjela, crua",
     "calorias": 19.63,
     "proteinas": 1.22,
     "carboidratos": 4.43,
-    "gorduras": 0.1
+    "gorduras": 0.1,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.87,
+    "sodio": "Tr"
   },
   {
     "nome": "Beterraba, cozida",
     "calorias": 32.15,
     "proteinas": 1.29,
     "carboidratos": 7.23,
-    "gorduras": 0.09
+    "gorduras": 0.09,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.88,
+    "sodio": 22.76
   },
   {
     "nome": "Beterraba, crua",
     "calorias": 48.83,
     "proteinas": 1.95,
     "carboidratos": 11.11,
-    "gorduras": 0.09
+    "gorduras": 0.09,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 3.37,
+    "sodio": 9.72
   },
   {
     "nome": "Biscoito, polvilho doce",
     "calorias": 437.55,
     "proteinas": 1.29,
     "carboidratos": 80.54,
-    "gorduras": 12.25
+    "gorduras": 12.25,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.16,
+    "sodio": 97.8
   },
   {
     "nome": "Brócolis, cozido",
     "calorias": 24.64,
     "proteinas": 2.13,
     "carboidratos": 4.37,
-    "gorduras": 0.46
+    "gorduras": 0.46,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 3.42,
+    "sodio": 2.12
   },
   {
     "nome": "Brócolis, cru",
     "calorias": 25.5,
     "proteinas": 3.64,
     "carboidratos": 4.03,
-    "gorduras": 0.27
+    "gorduras": 0.27,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.88,
+    "sodio": 3.33
   },
   {
     "nome": "Cará, cozido",
     "calorias": 77.58,
     "proteinas": 1.53,
     "carboidratos": 18.85,
-    "gorduras": 0.11
+    "gorduras": 0.11,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.63,
+    "sodio": 1.01
   },
   {
     "nome": "Cará, cru",
     "calorias": 95.63,
     "proteinas": 2.28,
     "carboidratos": 22.95,
-    "gorduras": 0.14
+    "gorduras": 0.14,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 7.27,
+    "sodio": "Tr"
   },
   {
     "nome": "Caruru, cru",
     "calorias": 34.03,
     "proteinas": 3.2,
     "carboidratos": 5.97,
-    "gorduras": 0.59
+    "gorduras": 0.59,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 4.47,
+    "sodio": 13.67
   },
   {
     "nome": "Catalonha, crua",
     "calorias": 23.89,
     "proteinas": 1.87,
     "carboidratos": 4.75,
-    "gorduras": 0.28
+    "gorduras": 0.28,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.05,
+    "sodio": 9.39
   },
   {
     "nome": "Catalonha, refogada",
     "calorias": 63.45,
     "proteinas": 1.95,
     "carboidratos": 4.81,
-    "gorduras": 4.81
+    "gorduras": 4.81,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 3.65,
+    "sodio": 24.72
   },
   {
     "nome": "Cebola, crua",
     "calorias": 39.42,
     "proteinas": 1.71,
     "carboidratos": 8.85,
-    "gorduras": 0.08
+    "gorduras": 0.08,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.19,
+    "sodio": 0.6
   },
   {
     "nome": "Cebolinha, crua",
     "calorias": 19.52,
     "proteinas": 1.87,
     "carboidratos": 3.37,
-    "gorduras": 0.35
+    "gorduras": 0.35,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 3.55,
+    "sodio": 1.6
   },
   {
     "nome": "Cenoura, cozida",
     "calorias": 29.86,
     "proteinas": 0.85,
     "carboidratos": 6.69,
-    "gorduras": 0.22
+    "gorduras": 0.22,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.63,
+    "sodio": 7.88
   },
   {
     "nome": "Cenoura, crua",
     "calorias": 34.14,
     "proteinas": 1.32,
     "carboidratos": 7.66,
-    "gorduras": 0.17
+    "gorduras": 0.17,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 3.18,
+    "sodio": 3.33
   },
   {
     "nome": "Chicória, crua",
     "calorias": 13.84,
     "proteinas": 1.14,
     "carboidratos": 2.85,
-    "gorduras": 0.14
+    "gorduras": 0.14,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.2,
+    "sodio": 13.52
   },
   {
     "nome": "Chuchu, cozido",
     "calorias": 18.54,
     "proteinas": 0.41,
     "carboidratos": 4.79,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.04,
+    "sodio": 1.81
   },
   {
     "nome": "Chuchu, cru",
     "calorias": 16.98,
     "proteinas": 0.7,
     "carboidratos": 4.14,
-    "gorduras": 0.06
+    "gorduras": 0.06,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.28,
+    "sodio": "Tr"
   },
   {
     "nome": "Coentro, folhas desidratadas",
     "calorias": 309.07,
     "proteinas": 20.88,
     "carboidratos": 47.96,
-    "gorduras": 10.39
+    "gorduras": 10.39,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 37.29,
+    "sodio": 18.26
   },
   {
     "nome": "Couve, manteiga, crua",
     "calorias": 27.06,
     "proteinas": 2.87,
     "carboidratos": 4.33,
-    "gorduras": 0.55
+    "gorduras": 0.55,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 3.12,
+    "sodio": 6.17
   },
   {
     "nome": "Couve, manteiga, refogada",
     "calorias": 90.34,
     "proteinas": 1.67,
     "carboidratos": 8.71,
-    "gorduras": 6.59
+    "gorduras": 6.59,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 5.74,
+    "sodio": 11.45
   },
   {
     "nome": "Couve-flor, crua",
     "calorias": 22.56,
     "proteinas": 1.91,
     "carboidratos": 4.52,
-    "gorduras": 0.21
+    "gorduras": 0.21,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.35,
+    "sodio": 3.44
   },
   {
     "nome": "Couve-flor, cozida",
     "calorias": 19.11,
     "proteinas": 1.24,
     "carboidratos": 3.88,
-    "gorduras": 0.27
+    "gorduras": 0.27,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.13,
+    "sodio": 1.79
   },
   {
     "nome": "Espinafre, Nova Zelândia, cru",
     "calorias": 16.1,
     "proteinas": 2,
     "carboidratos": 2.57,
-    "gorduras": 0.24
+    "gorduras": 0.24,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.1,
+    "sodio": 17.09
   },
   {
     "nome": "Espinafre, Nova Zelândia, refogado",
     "calorias": 67.25,
     "proteinas": 2.72,
     "carboidratos": 4.24,
-    "gorduras": 5.43
+    "gorduras": 5.43,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.52,
+    "sodio": 47.02
   },
   {
     "nome": "Farinha, de mandioca, crua",
     "calorias": 360.87,
     "proteinas": 1.55,
     "carboidratos": 87.9,
-    "gorduras": 0.28
+    "gorduras": 0.28,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 6.39,
+    "sodio": 1.02
   },
   {
     "nome": "Farinha, de mandioca, torrada",
     "calorias": 365.27,
     "proteinas": 1.23,
     "carboidratos": 89.19,
-    "gorduras": 0.29
+    "gorduras": 0.29,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 6.54,
+    "sodio": 10.31
   },
   {
     "nome": "Farinha, de puba",
     "calorias": 360.18,
     "proteinas": 1.62,
     "carboidratos": 87.29,
-    "gorduras": 0.47
+    "gorduras": 0.47,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 4.24,
+    "sodio": 3.61
   },
   {
     "nome": "Fécula, de mandioca",
     "calorias": 330.85,
     "proteinas": 0.52,
     "carboidratos": 81.15,
-    "gorduras": 0.28
+    "gorduras": 0.28,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 0.65,
+    "sodio": 2.45
   },
   {
     "nome": "Feijão, broto, cru",
     "calorias": 38.72,
     "proteinas": 4.17,
     "carboidratos": 7.76,
-    "gorduras": 0.1
+    "gorduras": 0.1,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.97,
+    "sodio": 1.79
   },
   {
     "nome": "Inhame, cru",
     "calorias": 96.7,
     "proteinas": 2.05,
     "carboidratos": 23.23,
-    "gorduras": 0.21
+    "gorduras": 0.21,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.65,
+    "sodio": "Tr"
   },
   {
     "nome": "Jiló, cru",
     "calorias": 27.37,
     "proteinas": 1.4,
     "carboidratos": 6.19,
-    "gorduras": 0.22
+    "gorduras": 0.22,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 4.83,
+    "sodio": "Tr"
   },
   {
     "nome": "Jurubeba, crua",
     "calorias": 125.81,
     "proteinas": 4.41,
     "carboidratos": 23.06,
-    "gorduras": 3.91
+    "gorduras": 3.91,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 23.92,
+    "sodio": 0.77
   },
   {
     "nome": "Mandioca, cozida",
     "calorias": 125.36,
     "proteinas": 0.57,
     "carboidratos": 30.09,
-    "gorduras": 0.3
+    "gorduras": 0.3,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.56,
+    "sodio": 0.91
   },
   {
     "nome": "Mandioca, crua",
     "calorias": 151.42,
     "proteinas": 1.13,
     "carboidratos": 36.17,
-    "gorduras": 0.3
+    "gorduras": 0.3,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.88,
+    "sodio": 2.15
   },
   {
     "nome": "Mandioca, farofa, temperada",
     "calorias": 405.69,
     "proteinas": 2.06,
     "carboidratos": 80.3,
-    "gorduras": 9.12
+    "gorduras": 9.12,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 7.82,
+    "sodio": 574.51
   },
   {
     "nome": "Mandioca, frita",
     "calorias": 300.06,
     "proteinas": 1.38,
     "carboidratos": 50.25,
-    "gorduras": 11.2
+    "gorduras": 11.2,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.87,
+    "sodio": 8.94
   },
   {
     "nome": "Manjericão, cru",
     "calorias": 21.15,
     "proteinas": 1.99,
     "carboidratos": 3.64,
-    "gorduras": 0.39
+    "gorduras": 0.39,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 3.31,
+    "sodio": 3.89
   },
   {
     "nome": "Maxixe, cru",
     "calorias": 13.75,
     "proteinas": 1.39,
     "carboidratos": 2.73,
-    "gorduras": 0.07
+    "gorduras": 0.07,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.19,
+    "sodio": 10.99
   },
   {
     "nome": "Mostarda, folha, crua",
     "calorias": 18.11,
     "proteinas": 2.11,
     "carboidratos": 3.24,
-    "gorduras": 0.17
+    "gorduras": 0.17,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.89,
+    "sodio": 2.88
   },
   {
     "nome": "Nhoque, batata, cozido",
     "calorias": 180.78,
     "proteinas": 5.86,
     "carboidratos": 36.78,
-    "gorduras": 1.94
+    "gorduras": 1.94,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.78,
+    "sodio": 7.07
   },
   {
     "nome": "Nabo, cru",
     "calorias": 18.19,
     "proteinas": 1.2,
     "carboidratos": 4.15,
-    "gorduras": 0.05
+    "gorduras": 0.05,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.64,
+    "sodio": 2.46
   },
   {
     "nome": "Palmito, Juçara, em conserva",
     "calorias": 23.2,
     "proteinas": 1.79,
     "carboidratos": 4.33,
-    "gorduras": 0.4
+    "gorduras": 0.4,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 3.15,
+    "sodio": 513.82
   },
   {
     "nome": "Palmito, pupunha, em conserva",
     "calorias": 29.43,
     "proteinas": 2.46,
     "carboidratos": 5.51,
-    "gorduras": 0.45
+    "gorduras": 0.45,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.55,
+    "sodio": 562.69
   },
   {
     "nome": "Pão, de queijo, assado",
     "calorias": 363.08,
     "proteinas": 5.12,
     "carboidratos": 34.24,
-    "gorduras": 24.57
+    "gorduras": 24.57,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 0.56,
+    "sodio": 773.49
   },
   {
     "nome": "Pão, de queijo, cru",
     "calorias": 294.54,
     "proteinas": 3.65,
     "carboidratos": 38.51,
-    "gorduras": 13.99
+    "gorduras": 13.99,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 0.98,
+    "sodio": 404.99
   },
   {
     "nome": "Pepino, cru",
     "calorias": 9.53,
     "proteinas": 0.87,
     "carboidratos": 2.04,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.12,
+    "sodio": "Tr"
   },
   {
     "nome": "Pimentão, amarelo, cru",
     "calorias": 27.93,
     "proteinas": 1.22,
     "carboidratos": 5.96,
-    "gorduras": 0.44
+    "gorduras": 0.44,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.92,
+    "sodio": "Tr"
   },
   {
     "nome": "Pimentão, verde, cru",
     "calorias": 21.29,
     "proteinas": 1.05,
     "carboidratos": 4.89,
-    "gorduras": 0.15
+    "gorduras": 0.15,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.56,
+    "sodio": "Tr"
   },
   {
     "nome": "Pimentão, vermelho, cru",
     "calorias": 23.28,
     "proteinas": 1.04,
     "carboidratos": 5.47,
-    "gorduras": 0.15
+    "gorduras": 0.15,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.59,
+    "sodio": "Tr"
   },
   {
     "nome": "Polvilho, doce",
     "calorias": 351.23,
     "proteinas": 0.43,
     "carboidratos": 86.77,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 0.24,
+    "sodio": 1.58
   },
   {
     "nome": "Quiabo, cru",
     "calorias": 29.94,
     "proteinas": 1.92,
     "carboidratos": 6.37,
-    "gorduras": 0.3
+    "gorduras": 0.3,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 4.55,
+    "sodio": 0.89
   },
   {
     "nome": "Rabanete, cru",
     "calorias": 13.74,
     "proteinas": 1.39,
     "carboidratos": 2.73,
-    "gorduras": 0.07
+    "gorduras": 0.07,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.19,
+    "sodio": 10.99
   },
   {
     "nome": "Repolho, branco, cru",
     "calorias": 17.12,
     "proteinas": 0.88,
     "carboidratos": 3.86,
-    "gorduras": 0.14
+    "gorduras": 0.14,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.89,
+    "sodio": 3.64
   },
   {
     "nome": "Repolho, roxo, cru",
     "calorias": 30.91,
     "proteinas": 1.91,
     "carboidratos": 7.2,
-    "gorduras": 0.06
+    "gorduras": 0.06,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.97,
+    "sodio": 2.34
   },
   {
     "nome": "Repolho, roxo, refogado",
     "calorias": 41.77,
     "proteinas": 1.8,
     "carboidratos": 7.56,
-    "gorduras": 1.24
+    "gorduras": 1.24,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.75,
+    "sodio": 3.42
   },
   {
     "nome": "Rúcula, crua",
     "calorias": 13.13,
     "proteinas": 1.77,
     "carboidratos": 2.22,
-    "gorduras": 0.11
+    "gorduras": 0.11,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.74,
+    "sodio": 9.42
   },
   {
     "nome": "Salsa, crua",
     "calorias": 33.42,
     "proteinas": 3.26,
     "carboidratos": 5.71,
-    "gorduras": 0.61
+    "gorduras": 0.61,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.85,
+    "sodio": 2.3
   },
   {
     "nome": "Seleta de legumes, enlatada",
     "calorias": 56.53,
     "proteinas": 3.42,
     "carboidratos": 12.67,
-    "gorduras": 0.35
+    "gorduras": 0.35,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 3.09,
+    "sodio": 398.14
   },
   {
     "nome": "Serralha, crua",
     "calorias": 30.4,
     "proteinas": 2.67,
     "carboidratos": 4.95,
-    "gorduras": 0.74
+    "gorduras": 0.74,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 3.52,
+    "sodio": 19.35
   },
   {
     "nome": "Taioba, crua",
     "calorias": 34.21,
     "proteinas": 2.9,
     "carboidratos": 5.43,
-    "gorduras": 0.93
+    "gorduras": 0.93,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 4.45,
+    "sodio": 1.16
   },
   {
     "nome": "Tomate, com semente, cru",
     "calorias": 15.34,
     "proteinas": 1.1,
     "carboidratos": 3.14,
-    "gorduras": 0.17
+    "gorduras": 0.17,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.17,
+    "sodio": 1.02
   },
   {
     "nome": "Tomate, extrato",
     "calorias": 60.93,
     "proteinas": 2.43,
     "carboidratos": 14.96,
-    "gorduras": 0.19
+    "gorduras": 0.19,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.8,
+    "sodio": 497.93
   },
   {
     "nome": "Tomate, molho industrializado",
     "calorias": 38.45,
     "proteinas": 1.38,
     "carboidratos": 7.71,
-    "gorduras": 0.9
+    "gorduras": 0.9,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 3.12,
+    "sodio": 418.28
   },
   {
     "nome": "Tomate, purê",
     "calorias": 27.94,
     "proteinas": 1.36,
     "carboidratos": 6.89,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 1.03,
+    "sodio": 103.93
   },
   {
     "nome": "Tomate, salada",
     "calorias": 20.55,
     "proteinas": 0.81,
     "carboidratos": 5.12,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.27,
+    "sodio": 5.24
   },
   {
     "nome": "Vagem, crua",
     "calorias": 24.9,
     "proteinas": 1.79,
     "carboidratos": 5.35,
-    "gorduras": 0.17
+    "gorduras": 0.17,
+    "categoria": "Verduras, hortaliças e derivados",
+    "fibra": 2.38,
+    "sodio": "Tr"
   },
   {
     "nome": "Abacate, cru",
     "calorias": 96.15,
     "proteinas": 1.24,
     "carboidratos": 6.03,
-    "gorduras": 8.4
+    "gorduras": 8.4,
+    "categoria": "Frutas e derivados",
+    "fibra": 6.31,
+    "sodio": "Tr"
   },
   {
     "nome": "Abacaxi, cru",
     "calorias": 48.32,
     "proteinas": 0.86,
     "carboidratos": 12.33,
-    "gorduras": 0.12
+    "gorduras": 0.12,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.99,
+    "sodio": "Tr"
   },
   {
     "nome": "Abacaxi, polpa, congelada",
     "calorias": 30.59,
     "proteinas": 0.47,
     "carboidratos": 7.8,
-    "gorduras": 0.11
+    "gorduras": 0.11,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.33,
+    "sodio": 1.24
   },
   {
     "nome": "Abiu, cru",
     "calorias": 62.42,
     "proteinas": 0.83,
     "carboidratos": 14.93,
-    "gorduras": 0.7
+    "gorduras": 0.7,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.7,
+    "sodio": "Tr"
   },
   {
     "nome": "Açaí, polpa, com xarope de guaraná e glucose",
     "calorias": 110.3,
     "proteinas": 0.72,
     "carboidratos": 21.46,
-    "gorduras": 3.66
+    "gorduras": 3.66,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.72,
+    "sodio": 15.1
   },
   {
     "nome": "Açaí, polpa, congelada",
     "calorias": 58.05,
     "proteinas": 0.8,
     "carboidratos": 6.21,
-    "gorduras": 3.94
+    "gorduras": 3.94,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.55,
+    "sodio": 5.18
   },
   {
     "nome": "Acerola, crua",
     "calorias": 33.46,
     "proteinas": 0.91,
     "carboidratos": 7.97,
-    "gorduras": 0.21
+    "gorduras": 0.21,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.51,
+    "sodio": "Tr"
   },
   {
     "nome": "Acerola, polpa, congelada",
     "calorias": 21.94,
     "proteinas": 0.59,
     "carboidratos": 5.54,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.7,
+    "sodio": 1.28
   },
   {
     "nome": "Ameixa, calda, enlatada",
     "calorias": 182.85,
     "proteinas": 0.41,
     "carboidratos": 46.89,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.52,
+    "sodio": 2.7
   },
   {
     "nome": "Ameixa, crua",
     "calorias": 52.54,
     "proteinas": 0.77,
     "carboidratos": 13.85,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.43,
+    "sodio": "Tr"
   },
   {
     "nome": "Ameixa, em calda, enlatada, drenada",
     "calorias": 177.36,
     "proteinas": 1.02,
     "carboidratos": 47.66,
-    "gorduras": 0.28
+    "gorduras": 0.28,
+    "categoria": "Frutas e derivados",
+    "fibra": 4.55,
+    "sodio": 2.79
   },
   {
     "nome": "Atemóia, crua",
     "calorias": 96.97,
     "proteinas": 0.97,
     "carboidratos": 25.33,
-    "gorduras": 0.3
+    "gorduras": 0.3,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.14,
+    "sodio": 0.79
   },
   {
     "nome": "Banana, da terra, crua",
     "calorias": 128.02,
     "proteinas": 1.43,
     "carboidratos": 33.67,
-    "gorduras": 0.24
+    "gorduras": 0.24,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.53,
+    "sodio": "Tr"
   },
   {
     "nome": "Banana, doce em barra",
     "calorias": 280.11,
     "proteinas": 2.17,
     "carboidratos": 75.67,
-    "gorduras": 0.05
+    "gorduras": 0.05,
+    "categoria": "Frutas e derivados",
+    "fibra": 3.83,
+    "sodio": 9.88
   },
   {
     "nome": "Banana, figo, crua",
     "calorias": 105.08,
     "proteinas": 1.13,
     "carboidratos": 27.8,
-    "gorduras": 0.14
+    "gorduras": 0.14,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.8,
+    "sodio": "Tr"
   },
   {
     "nome": "Banana, maçã, crua",
     "calorias": 86.81,
     "proteinas": 1.75,
     "carboidratos": 22.34,
-    "gorduras": 0.06
+    "gorduras": 0.06,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.59,
+    "sodio": "Tr"
   },
   {
     "nome": "Banana, nanica, crua",
     "calorias": 91.53,
     "proteinas": 1.4,
     "carboidratos": 23.85,
-    "gorduras": 0.12
+    "gorduras": 0.12,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.95,
+    "sodio": "Tr"
   },
   {
     "nome": "Banana, ouro, crua",
     "calorias": 112.37,
     "proteinas": 1.48,
     "carboidratos": 29.34,
-    "gorduras": 0.21
+    "gorduras": 0.21,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.95,
+    "sodio": "Tr"
   },
   {
     "nome": "Banana, pacova, crua",
     "calorias": 77.91,
     "proteinas": 1.23,
     "carboidratos": 20.31,
-    "gorduras": 0.08
+    "gorduras": 0.08,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.03,
+    "sodio": 0.94
   },
   {
     "nome": "Banana, prata, crua",
     "calorias": 98.25,
     "proteinas": 1.27,
     "carboidratos": 25.96,
-    "gorduras": 0.07
+    "gorduras": 0.07,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.04,
+    "sodio": "Tr"
   },
   {
     "nome": "Cacau, cru",
     "calorias": 74.29,
     "proteinas": 0.95,
     "carboidratos": 19.41,
-    "gorduras": 0.14
+    "gorduras": 0.14,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.19,
+    "sodio": 0.7
   },
   {
     "nome": "Cajá-Manga, cru",
     "calorias": 45.58,
     "proteinas": 1.28,
     "carboidratos": 11.43,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.58,
+    "sodio": 1.44
   },
   {
     "nome": "Cajá, polpa, congelada",
     "calorias": 26.33,
     "proteinas": 0.59,
     "carboidratos": 6.37,
-    "gorduras": 0.17
+    "gorduras": 0.17,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.36,
+    "sodio": 6.95
   },
   {
     "nome": "Caju, cru",
     "calorias": 43.07,
     "proteinas": 0.97,
     "carboidratos": 10.29,
-    "gorduras": 0.33
+    "gorduras": 0.33,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.68,
+    "sodio": 2.97
   },
   {
     "nome": "Caju, polpa, congelada",
     "calorias": 36.57,
     "proteinas": 0.48,
     "carboidratos": 9.35,
-    "gorduras": 0.15
+    "gorduras": 0.15,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.81,
+    "sodio": 4.16
   },
   {
     "nome": "Caju, suco concentrado, envasado",
     "calorias": 45.11,
     "proteinas": 0.4,
     "carboidratos": 10.73,
-    "gorduras": 0.2
+    "gorduras": 0.2,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.63,
+    "sodio": 45.04
   },
   {
     "nome": "Caqui, chocolate, cru",
     "calorias": 71.35,
     "proteinas": 0.36,
     "carboidratos": 19.33,
-    "gorduras": 0.07
+    "gorduras": 0.07,
+    "categoria": "Frutas e derivados",
+    "fibra": 6.52,
+    "sodio": 2.18
   },
   {
     "nome": "Carambola, crua",
     "calorias": 45.74,
     "proteinas": 0.87,
     "carboidratos": 11.48,
-    "gorduras": 0.18
+    "gorduras": 0.18,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.03,
+    "sodio": 4.09
   },
   {
     "nome": "Ciriguela, crua",
     "calorias": 75.59,
     "proteinas": 1.4,
     "carboidratos": 18.86,
-    "gorduras": 0.36
+    "gorduras": 0.36,
+    "categoria": "Frutas e derivados",
+    "fibra": 3.9,
+    "sodio": 1.68
   },
   {
     "nome": "Cupuaçu, cru",
     "calorias": 49.42,
     "proteinas": 1.16,
     "carboidratos": 10.43,
-    "gorduras": 0.95
+    "gorduras": 0.95,
+    "categoria": "Frutas e derivados",
+    "fibra": 3.12,
+    "sodio": 3.2
   },
   {
     "nome": "Cupuaçu, polpa, congelada",
     "calorias": 48.8,
     "proteinas": 0.84,
     "carboidratos": 11.39,
-    "gorduras": 0.59
+    "gorduras": 0.59,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.59,
+    "sodio": 0.69
   },
   {
     "nome": "Figo, cru",
     "calorias": 41.45,
     "proteinas": 0.97,
     "carboidratos": 10.25,
-    "gorduras": 0.16
+    "gorduras": 0.16,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.79,
+    "sodio": "Tr"
   },
   {
     "nome": "Figo, enlatado, em calda",
     "calorias": 184.36,
     "proteinas": 0.56,
     "carboidratos": 50.34,
-    "gorduras": 0.15
+    "gorduras": 0.15,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.98,
+    "sodio": 6.87
   },
   {
     "nome": "Fruta-pão, crua",
     "calorias": 67.05,
     "proteinas": 1.08,
     "carboidratos": 17.17,
-    "gorduras": 0.19
+    "gorduras": 0.19,
+    "categoria": "Frutas e derivados",
+    "fibra": 5.55,
+    "sodio": 0.8
   },
   {
     "nome": "Goiaba, branca, com casca, crua",
     "calorias": 51.74,
     "proteinas": 0.9,
     "carboidratos": 12.4,
-    "gorduras": 0.49
+    "gorduras": 0.49,
+    "categoria": "Frutas e derivados",
+    "fibra": 6.33,
+    "sodio": "Tr"
   },
   {
     "nome": "Goiaba, doce em pasta",
     "calorias": 268.96,
     "proteinas": 0.58,
     "carboidratos": 74.12,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Frutas e derivados",
+    "fibra": 3.73,
+    "sodio": 3.7
   },
   {
     "nome": "Goiaba, doce, cascão",
     "calorias": 285.59,
     "proteinas": 0.41,
     "carboidratos": 78.7,
-    "gorduras": 0.1
+    "gorduras": 0.1,
+    "categoria": "Frutas e derivados",
+    "fibra": 4.37,
+    "sodio": 11.03
   },
   {
     "nome": "Goiaba, vermelha, com casca, crua",
     "calorias": 54.17,
     "proteinas": 1.09,
     "carboidratos": 13.01,
-    "gorduras": 0.44
+    "gorduras": 0.44,
+    "categoria": "Frutas e derivados",
+    "fibra": 6.22,
+    "sodio": "Tr"
   },
   {
     "nome": "Graviola, crua",
     "calorias": 61.62,
     "proteinas": 0.85,
     "carboidratos": 15.84,
-    "gorduras": 0.21
+    "gorduras": 0.21,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.91,
+    "sodio": 4.16
   },
   {
     "nome": "Graviola, polpa, congelada",
     "calorias": 38.27,
     "proteinas": 0.57,
     "carboidratos": 9.78,
-    "gorduras": 0.14
+    "gorduras": 0.14,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.19,
+    "sodio": 3.05
   },
   {
     "nome": "Jabuticaba, crua",
     "calorias": 58.05,
     "proteinas": 0.61,
     "carboidratos": 15.26,
-    "gorduras": 0.13
+    "gorduras": 0.13,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.3,
+    "sodio": "Tr"
   },
   {
     "nome": "Jaca, crua",
     "calorias": 87.92,
     "proteinas": 1.4,
     "carboidratos": 22.5,
-    "gorduras": 0.27
+    "gorduras": 0.27,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.39,
+    "sodio": 1.8
   },
   {
     "nome": "Jambo, cru",
     "calorias": 26.91,
     "proteinas": 0.89,
     "carboidratos": 6.49,
-    "gorduras": 0.07
+    "gorduras": 0.07,
+    "categoria": "Frutas e derivados",
+    "fibra": 5.07,
+    "sodio": 21.66
   },
   {
     "nome": "Jamelão, cru",
     "calorias": 41.01,
     "proteinas": 0.55,
     "carboidratos": 10.63,
-    "gorduras": 0.11
+    "gorduras": 0.11,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.78,
+    "sodio": 1.37
   },
   {
     "nome": "Kiwi, cru",
     "calorias": 51.14,
     "proteinas": 1.34,
     "carboidratos": 11.5,
-    "gorduras": 0.63
+    "gorduras": 0.63,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.65,
+    "sodio": "Tr"
   },
   {
     "nome": "Laranja, baía, crua",
     "calorias": 45.44,
     "proteinas": 0.98,
     "carboidratos": 11.47,
-    "gorduras": 0.1
+    "gorduras": 0.1,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.12,
+    "sodio": "Tr"
   },
   {
     "nome": "Laranja, baía, suco",
     "calorias": 36.65,
     "proteinas": 0.65,
     "carboidratos": 8.7,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Frutas e derivados",
+    "fibra": "Tr",
+    "sodio": "Tr"
   },
   {
     "nome": "Laranja, da terra, crua",
     "calorias": 51.47,
     "proteinas": 1.08,
     "carboidratos": 12.86,
-    "gorduras": 0.19
+    "gorduras": 0.19,
+    "categoria": "Frutas e derivados",
+    "fibra": 3.98,
+    "sodio": 0.83
   },
   {
     "nome": "Laranja, da terra, suco",
     "calorias": 40.96,
     "proteinas": 0.67,
     "carboidratos": 9.57,
-    "gorduras": 0.14
+    "gorduras": 0.14,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.03,
+    "sodio": "Tr"
   },
   {
     "nome": "Laranja, lima, crua",
     "calorias": 45.7,
     "proteinas": 1.06,
     "carboidratos": 11.53,
-    "gorduras": 0.08
+    "gorduras": 0.08,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.78,
+    "sodio": 1.11
   },
   {
     "nome": "Laranja, lima, suco",
     "calorias": 39.34,
     "proteinas": 0.71,
     "carboidratos": 9.17,
-    "gorduras": 0.12
+    "gorduras": 0.12,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.42,
+    "sodio": "Tr"
   },
   {
     "nome": "Laranja, pêra, crua",
     "calorias": 36.77,
     "proteinas": 1.04,
     "carboidratos": 8.95,
-    "gorduras": 0.13
+    "gorduras": 0.13,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.77,
+    "sodio": "Tr"
   },
   {
     "nome": "Laranja, pêra, suco",
     "calorias": 32.71,
     "proteinas": 0.74,
     "carboidratos": 7.55,
-    "gorduras": 0.07
+    "gorduras": 0.07,
+    "categoria": "Frutas e derivados",
+    "fibra": "Tr",
+    "sodio": "Tr"
   },
   {
     "nome": "Laranja, valência, crua",
     "calorias": 46.11,
     "proteinas": 0.77,
     "carboidratos": 11.72,
-    "gorduras": 0.16
+    "gorduras": 0.16,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.73,
+    "sodio": 0.63
   },
   {
     "nome": "Laranja, valência, suco",
     "calorias": 36.2,
     "proteinas": 0.48,
     "carboidratos": 8.55,
-    "gorduras": 0.12
+    "gorduras": 0.12,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.42,
+    "sodio": "Tr"
   },
   {
     "nome": "Limão, cravo, suco",
     "calorias": 14.1,
     "proteinas": 0.33,
     "carboidratos": 5.25,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Frutas e derivados",
+    "fibra": "Tr",
+    "sodio": "Tr"
   },
   {
     "nome": "Limão, galego, suco",
     "calorias": 22.23,
     "proteinas": 0.57,
     "carboidratos": 7.32,
-    "gorduras": 0.07
+    "gorduras": 0.07,
+    "categoria": "Frutas e derivados",
+    "fibra": "Tr",
+    "sodio": "Tr"
   },
   {
     "nome": "Limão, tahiti, cru",
     "calorias": 31.82,
     "proteinas": 0.94,
     "carboidratos": 11.08,
-    "gorduras": 0.14
+    "gorduras": 0.14,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.18,
+    "sodio": 1.25
   },
   {
     "nome": "Maçã, Argentina, com casca, crua",
     "calorias": 62.53,
     "proteinas": 0.23,
     "carboidratos": 16.59,
-    "gorduras": 0.25
+    "gorduras": 0.25,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.03,
+    "sodio": 1.32
   },
   {
     "nome": "Maçã, Fuji, com casca, crua",
     "calorias": 55.52,
     "proteinas": 0.29,
     "carboidratos": 15.15,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.35,
+    "sodio": "Tr"
   },
   {
     "nome": "Macaúba, crua",
     "calorias": 404.28,
     "proteinas": 2.08,
     "carboidratos": 13.95,
-    "gorduras": 40.66
+    "gorduras": 40.66,
+    "categoria": "Frutas e derivados",
+    "fibra": 13.44,
+    "sodio": 0.65
   },
   {
     "nome": "Mamão, doce em calda, drenado",
     "calorias": 195.63,
     "proteinas": 0.19,
     "carboidratos": 54,
-    "gorduras": 0.07
+    "gorduras": 0.07,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.31,
+    "sodio": 2.91
   },
   {
     "nome": "Mamão, Formosa, cru",
     "calorias": 45.34,
     "proteinas": 0.82,
     "carboidratos": 11.55,
-    "gorduras": 0.12
+    "gorduras": 0.12,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.81,
+    "sodio": 3.26
   },
   {
     "nome": "Mamão, Papaia, cru",
     "calorias": 40.16,
     "proteinas": 0.46,
     "carboidratos": 10.44,
-    "gorduras": 0.12
+    "gorduras": 0.12,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.04,
+    "sodio": 1.63
   },
   {
     "nome": "Mamão verde, doce em calda, drenado",
     "calorias": 209.38,
     "proteinas": 0.32,
     "carboidratos": 57.64,
-    "gorduras": 0.1
+    "gorduras": 0.1,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.23,
+    "sodio": 4.74
   },
   {
     "nome": "Manga, Haden, crua",
     "calorias": 63.5,
     "proteinas": 0.41,
     "carboidratos": 16.66,
-    "gorduras": 0.26
+    "gorduras": 0.26,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.58,
+    "sodio": 0.55
   },
   {
     "nome": "Manga, Palmer, crua",
     "calorias": 72.49,
     "proteinas": 0.41,
     "carboidratos": 19.35,
-    "gorduras": 0.17
+    "gorduras": 0.17,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.63,
+    "sodio": 1.86
   },
   {
     "nome": "Manga, polpa, congelada",
     "calorias": 48.31,
     "proteinas": 0.38,
     "carboidratos": 12.52,
-    "gorduras": 0.23
+    "gorduras": 0.23,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.07,
+    "sodio": 6.73
   },
   {
     "nome": "Manga, Tommy Atkins, crua",
     "calorias": 50.69,
     "proteinas": 0.86,
     "carboidratos": 12.77,
-    "gorduras": 0.22
+    "gorduras": 0.22,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.07,
+    "sodio": "Tr"
   },
   {
     "nome": "Maracujá, cru",
     "calorias": 68.44,
     "proteinas": 1.99,
     "carboidratos": 12.26,
-    "gorduras": 2.1
+    "gorduras": 2.1,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.14,
+    "sodio": 1.58
   },
   {
     "nome": "Maracujá, polpa, congelada",
     "calorias": 38.76,
     "proteinas": 0.81,
     "carboidratos": 9.6,
-    "gorduras": 0.18
+    "gorduras": 0.18,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.51,
+    "sodio": 8.1
   },
   {
     "nome": "Maracujá, suco concentrado, envasado",
     "calorias": 41.97,
     "proteinas": 0.77,
     "carboidratos": 9.64,
-    "gorduras": 0.19
+    "gorduras": 0.19,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.35,
+    "sodio": 21.69
   },
   {
     "nome": "Melancia, crua",
     "calorias": 32.61,
     "proteinas": 0.88,
     "carboidratos": 8.14,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.12,
+    "sodio": "Tr"
   },
   {
     "nome": "Melão, cru",
     "calorias": 29.37,
     "proteinas": 0.68,
     "carboidratos": 7.53,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.25,
+    "sodio": 11.17
   },
   {
     "nome": "Mexerica, Murcote, crua",
     "calorias": 57.59,
     "proteinas": 0.88,
     "carboidratos": 14.86,
-    "gorduras": 0.13
+    "gorduras": 0.13,
+    "categoria": "Frutas e derivados",
+    "fibra": 3.07,
+    "sodio": 1.17
   },
   {
     "nome": "Mexerica, Rio, crua",
     "calorias": 36.87,
     "proteinas": 0.65,
     "carboidratos": 9.34,
-    "gorduras": 0.13
+    "gorduras": 0.13,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.73,
+    "sodio": 1.82
   },
   {
     "nome": "Morango, cru",
     "calorias": 30.15,
     "proteinas": 0.89,
     "carboidratos": 6.82,
-    "gorduras": 0.31
+    "gorduras": 0.31,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.72,
+    "sodio": "Tr"
   },
   {
     "nome": "Nêspera, crua",
     "calorias": 42.54,
     "proteinas": 0.31,
     "carboidratos": 11.53,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.96,
+    "sodio": "Tr"
   },
   {
     "nome": "Pequi, cru",
     "calorias": 204.97,
     "proteinas": 2.34,
     "carboidratos": 12.97,
-    "gorduras": 17.97
+    "gorduras": 17.97,
+    "categoria": "Frutas e derivados",
+    "fibra": 19.04,
+    "sodio": "Tr"
   },
   {
     "nome": "Pêra, Park, crua",
     "calorias": 60.59,
     "proteinas": 0.24,
     "carboidratos": 16.07,
-    "gorduras": 0.23
+    "gorduras": 0.23,
+    "categoria": "Frutas e derivados",
+    "fibra": 2.98,
+    "sodio": 0.98
   },
   {
     "nome": "Pêra, Williams, crua",
     "calorias": 53.31,
     "proteinas": 0.57,
     "carboidratos": 14.02,
-    "gorduras": 0.11
+    "gorduras": 0.11,
+    "categoria": "Frutas e derivados",
+    "fibra": 3.01,
+    "sodio": "Tr"
   },
   {
     "nome": "Pêssego, Aurora, cru",
     "calorias": 36.33,
     "proteinas": 0.83,
     "carboidratos": 9.32,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.42,
+    "sodio": "Tr"
   },
   {
     "nome": "Pêssego, enlatado, em calda",
     "calorias": 63.14,
     "proteinas": 0.71,
     "carboidratos": 16.88,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.02,
+    "sodio": 3.2
   },
   {
     "nome": "Pinha, crua",
     "calorias": 88.47,
     "proteinas": 1.49,
     "carboidratos": 22.45,
-    "gorduras": 0.32
+    "gorduras": 0.32,
+    "categoria": "Frutas e derivados",
+    "fibra": 3.36,
+    "sodio": 1.34
   },
   {
     "nome": "Pitanga, crua",
     "calorias": 41.42,
     "proteinas": 0.93,
     "carboidratos": 10.24,
-    "gorduras": 0.17
+    "gorduras": 0.17,
+    "categoria": "Frutas e derivados",
+    "fibra": 3.24,
+    "sodio": 1.7
   },
   {
     "nome": "Pitanga, polpa, congelada",
     "calorias": 19.11,
     "proteinas": 0.29,
     "carboidratos": 4.76,
-    "gorduras": 0.12
+    "gorduras": 0.12,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.74,
+    "sodio": 5.03
   },
   {
     "nome": "Romã, crua",
     "calorias": 55.74,
     "proteinas": 0.4,
     "carboidratos": 15.11,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.44,
+    "sodio": 0.59
   },
   {
     "nome": "Tamarindo, cru",
     "calorias": 275.7,
     "proteinas": 3.21,
     "carboidratos": 72.53,
-    "gorduras": 0.46
+    "gorduras": 0.46,
+    "categoria": "Frutas e derivados",
+    "fibra": 6.45,
+    "sodio": 0.36
   },
   {
     "nome": "Tangerina, Poncã, crua",
     "calorias": 37.83,
     "proteinas": 0.85,
     "carboidratos": 9.61,
-    "gorduras": 0.07
+    "gorduras": 0.07,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.94,
+    "sodio": "Tr"
   },
   {
     "nome": "Tangerina, Poncã, suco",
     "calorias": 36.11,
     "proteinas": 0.52,
     "carboidratos": 8.8,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Frutas e derivados",
+    "fibra": "Tr",
+    "sodio": "Tr"
   },
   {
     "nome": "Tucumã, cru",
     "calorias": 262.02,
     "proteinas": 2.09,
     "carboidratos": 26.47,
-    "gorduras": 19.08
+    "gorduras": 19.08,
+    "categoria": "Frutas e derivados",
+    "fibra": 12.65,
+    "sodio": 3.89
   },
   {
     "nome": "Umbu, cru",
     "calorias": 37.02,
     "proteinas": 0.84,
     "carboidratos": 9.4,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.98,
+    "sodio": "Tr"
   },
   {
     "nome": "Umbu, polpa, congelada",
     "calorias": 33.94,
     "proteinas": 0.51,
     "carboidratos": 8.79,
-    "gorduras": 0.07
+    "gorduras": 0.07,
+    "categoria": "Frutas e derivados",
+    "fibra": 1.34,
+    "sodio": 5.77
   },
   {
     "nome": "Uva, Itália, crua",
     "calorias": 52.87,
     "proteinas": 0.75,
     "carboidratos": 13.57,
-    "gorduras": 0.2
+    "gorduras": 0.2,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.92,
+    "sodio": "Tr"
   },
   {
     "nome": "Uva, Rubi, crua",
     "calorias": 49.06,
     "proteinas": 0.61,
     "carboidratos": 12.7,
-    "gorduras": 0.16
+    "gorduras": 0.16,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.93,
+    "sodio": 7.92
   },
   {
     "nome": "Uva, suco concentrado, envasado",
     "calorias": 57.66,
     "proteinas": 0,
     "carboidratos": 14.71,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Frutas e derivados",
+    "fibra": 0.23,
+    "sodio": 9.58
   },
   {
     "nome": "Azeite, de dendê",
     "calorias": 884,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 100
+    "gorduras": 100,
+    "categoria": "Gorduras e óleos",
+    "fibra": "NA",
+    "sodio": ""
   },
   {
     "nome": "Azeite, de oliva, extra virgem",
     "calorias": 884,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 100
+    "gorduras": 100,
+    "categoria": "Gorduras e óleos",
+    "fibra": "NA",
+    "sodio": ""
   },
   {
     "nome": "Manteiga, com sal",
     "calorias": 725.97,
     "proteinas": 0.41,
     "carboidratos": 0.06,
-    "gorduras": 82.36
+    "gorduras": 82.36,
+    "categoria": "Gorduras e óleos",
+    "fibra": "NA",
+    "sodio": 578.69
   },
   {
     "nome": "Manteiga, sem sal",
     "calorias": 757.54,
     "proteinas": 0.4,
     "carboidratos": 0,
-    "gorduras": 86.04
+    "gorduras": 86.04,
+    "categoria": "Gorduras e óleos",
+    "fibra": "NA",
+    "sodio": 3.85
   },
   {
     "nome": "Margarina, com óleo hidrogenado, com sal (65% de lipídeos)",
     "calorias": 596.12,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 67.43
+    "gorduras": 67.43,
+    "categoria": "Gorduras e óleos",
+    "fibra": "NA",
+    "sodio": 894.04
   },
   {
     "nome": "Margarina, com óleo hidrogenado, sem sal (80% de lipídeos)",
     "calorias": 722.53,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 81.73
+    "gorduras": 81.73,
+    "categoria": "Gorduras e óleos",
+    "fibra": "NA",
+    "sodio": 77.89
   },
   {
     "nome": "Margarina, com óleo interesterificado, com sal (65%de lipídeos)",
     "calorias": 594.45,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 67.25
+    "gorduras": 67.25,
+    "categoria": "Gorduras e óleos",
+    "fibra": "NA",
+    "sodio": 560.8
   },
   {
     "nome": "Margarina, com óleo interesterificado, sem sal (65% de lipídeos)",
     "calorias": 593.14,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 67.1
+    "gorduras": 67.1,
+    "categoria": "Gorduras e óleos",
+    "fibra": "NA",
+    "sodio": 33.19
   },
   {
     "nome": "Óleo, de babaçu",
     "calorias": 884,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 100
+    "gorduras": 100,
+    "categoria": "Gorduras e óleos",
+    "fibra": "NA",
+    "sodio": ""
   },
   {
     "nome": "Óleo, de canola",
     "calorias": 884,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 100
+    "gorduras": 100,
+    "categoria": "Gorduras e óleos",
+    "fibra": "NA",
+    "sodio": ""
   },
   {
     "nome": "Óleo, de girassol",
     "calorias": 884,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 100
+    "gorduras": 100,
+    "categoria": "Gorduras e óleos",
+    "fibra": "NA",
+    "sodio": ""
   },
   {
     "nome": "Óleo, de milho",
     "calorias": 884,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 100
+    "gorduras": 100,
+    "categoria": "Gorduras e óleos",
+    "fibra": "NA",
+    "sodio": ""
   },
   {
     "nome": "Óleo, de pequi",
     "calorias": 884,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 100
+    "gorduras": 100,
+    "categoria": "Gorduras e óleos",
+    "fibra": "NA",
+    "sodio": ""
   },
   {
     "nome": "Óleo, de soja",
     "calorias": 884,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 100
+    "gorduras": 100,
+    "categoria": "Gorduras e óleos",
+    "fibra": "NA",
+    "sodio": ""
   },
   {
     "nome": "Abadejo, filé, congelado, assado",
     "calorias": 111.62,
     "proteinas": 23.53,
     "carboidratos": 0,
-    "gorduras": 1.24
+    "gorduras": 1.24,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 334.39
   },
   {
     "nome": "Abadejo, filé, congelado,cozido",
     "calorias": 91.1,
     "proteinas": 19.35,
     "carboidratos": 0,
-    "gorduras": 0.94
+    "gorduras": 0.94,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 189.34
   },
   {
     "nome": "Abadejo, filé, congelado, cru",
     "calorias": 59.11,
     "proteinas": 13.08,
     "carboidratos": 0,
-    "gorduras": 0.36
+    "gorduras": 0.36,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 78.52
   },
   {
     "nome": "Abadejo, filé, congelado, grelhado",
     "calorias": 129.64,
     "proteinas": 27.61,
     "carboidratos": 0,
-    "gorduras": 1.3
+    "gorduras": 1.3,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 305.09
   },
   {
     "nome": "Atum, conserva em óleo",
     "calorias": 165.91,
     "proteinas": 26.19,
     "carboidratos": 0,
-    "gorduras": 6
+    "gorduras": 6,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 362.15
   },
   {
     "nome": "Atum, fresco, cru",
     "calorias": 117.5,
     "proteinas": 25.68,
     "carboidratos": 0,
-    "gorduras": 0.87
+    "gorduras": 0.87,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 30.3
   },
   {
     "nome": "Bacalhau, salgado, cru",
     "calorias": 135.89,
     "proteinas": 29.04,
     "carboidratos": 0,
-    "gorduras": 1.32
+    "gorduras": 1.32,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 13585.06
   },
   {
     "nome": "Bacalhau, salgado, refogado",
     "calorias": 139.66,
     "proteinas": 23.98,
     "carboidratos": 1.22,
-    "gorduras": 3.61
+    "gorduras": 3.61,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "*",
+    "sodio": 1256.28
   },
   {
     "nome": "Cação, posta, com farinha de trigo, frita",
     "calorias": 208.33,
     "proteinas": 24.95,
     "carboidratos": 3.1,
-    "gorduras": 9.95
+    "gorduras": 9.95,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": 0.54,
+    "sodio": 160.03
   },
   {
     "nome": "Cação, posta, cozida",
     "calorias": 116.01,
     "proteinas": 25.59,
     "carboidratos": 0,
-    "gorduras": 0.75
+    "gorduras": 0.75,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 114.91
   },
   {
     "nome": "Cação, posta, crua",
     "calorias": 83.33,
     "proteinas": 17.85,
     "carboidratos": 0,
-    "gorduras": 0.79
+    "gorduras": 0.79,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 176.02
   },
   {
     "nome": "Camarão, Rio Grande, grande, cozido",
     "calorias": 90.01,
     "proteinas": 18.97,
     "carboidratos": 0,
-    "gorduras": 1
+    "gorduras": 1,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 366.55
   },
   {
     "nome": "Camarão, Rio Grande, grande, cru",
     "calorias": 47.18,
     "proteinas": 9.99,
     "carboidratos": 0,
-    "gorduras": 0.5
+    "gorduras": 0.5,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 201.13
   },
   {
     "nome": "Camarão, Sete Barbas, sem cabeça, com casca, frito",
     "calorias": 231.25,
     "proteinas": 18.39,
     "carboidratos": 2.88,
-    "gorduras": 15.62
+    "gorduras": 15.62,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 99.06
   },
   {
     "nome": "Caranguejo, cozido",
     "calorias": 82.72,
     "proteinas": 18.48,
     "carboidratos": 0,
-    "gorduras": 0.42
+    "gorduras": 0.42,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 360.11
   },
   {
     "nome": "Corimba, cru",
     "calorias": 128.16,
     "proteinas": 17.37,
     "carboidratos": -0.03,
-    "gorduras": 5.99
+    "gorduras": 5.99,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 47.01
   },
   {
     "nome": "Corimbatá, assado",
     "calorias": 261.45,
     "proteinas": 19.9,
     "carboidratos": 0,
-    "gorduras": 19.57
+    "gorduras": 19.57,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 40.43
   },
   {
     "nome": "Corimbatá, cozido",
     "calorias": 238.7,
     "proteinas": 20.13,
     "carboidratos": 0,
-    "gorduras": 16.93
+    "gorduras": 16.93,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 37.17
   },
   {
     "nome": "Corvina de água doce, crua",
     "calorias": 101.01,
     "proteinas": 18.92,
     "carboidratos": 0,
-    "gorduras": 2.24
+    "gorduras": 2.24,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 45.09
   },
   {
     "nome": "Corvina do mar, crua",
     "calorias": 94,
     "proteinas": 18.57,
     "carboidratos": 0,
-    "gorduras": 1.58
+    "gorduras": 1.58,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 67.97
   },
   {
     "nome": "Corvina grande, assada",
     "calorias": 146.53,
     "proteinas": 26.77,
     "carboidratos": 0,
-    "gorduras": 3.57
+    "gorduras": 3.57,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 85.35
   },
   {
     "nome": "Corvina grande, cozida",
     "calorias": 100.08,
     "proteinas": 23.44,
     "carboidratos": 0,
-    "gorduras": 2.56
+    "gorduras": 2.56,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 68.39
   },
   {
     "nome": "Dourada de água doce, fresca",
     "calorias": 131.21,
     "proteinas": 18.81,
     "carboidratos": 0,
-    "gorduras": 5.64
+    "gorduras": 5.64,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 40.3
   },
   {
     "nome": "Lambari, congelado, cru",
     "calorias": 130.84,
     "proteinas": 16.81,
     "carboidratos": 0,
-    "gorduras": 6.55
+    "gorduras": 6.55,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 47.92
   },
   {
     "nome": "Lambari, congelado, frito",
     "calorias": 326.87,
     "proteinas": 28.43,
     "carboidratos": 0,
-    "gorduras": 22.78
+    "gorduras": 22.78,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 64.55
   },
   {
     "nome": "Lambari, fresco,cru",
     "calorias": 151.6,
     "proteinas": 15.65,
     "carboidratos": 0,
-    "gorduras": 9.4
+    "gorduras": 9.4,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 41.11
   },
   {
     "nome": "Manjuba, com farinha de trigo, frita",
     "calorias": 343.55,
     "proteinas": 23.45,
     "carboidratos": 10.24,
-    "gorduras": 22.59
+    "gorduras": 22.59,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": 0.36,
+    "sodio": 36.52
   },
   {
     "nome": "Manjuba, frita",
     "calorias": 349.33,
     "proteinas": 30.14,
     "carboidratos": 0,
-    "gorduras": 24.46
+    "gorduras": 24.46,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 40.61
   },
   {
     "nome": "Merluza, filé, assado",
     "calorias": 121.91,
     "proteinas": 26.6,
     "carboidratos": 0,
-    "gorduras": 0.92
+    "gorduras": 0.92,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 119.95
   },
   {
     "nome": "Merluza, filé, cru",
     "calorias": 89.13,
     "proteinas": 16.61,
     "carboidratos": 0,
-    "gorduras": 2.02
+    "gorduras": 2.02,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 79.5
   },
   {
     "nome": "Merluza, filé, frito",
     "calorias": 191.63,
     "proteinas": 26.93,
     "carboidratos": 0,
-    "gorduras": 8.5
+    "gorduras": 8.5,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 89.96
   },
   {
     "nome": "Pescada, branca, crua",
     "calorias": 110.88,
     "proteinas": 16.26,
     "carboidratos": 0,
-    "gorduras": 4.59
+    "gorduras": 4.59,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 76.17
   },
   {
     "nome": "Pescada, branca, frita",
     "calorias": 223.04,
     "proteinas": 27.36,
     "carboidratos": 0,
-    "gorduras": 11.78
+    "gorduras": 11.78,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 107.23
   },
   {
     "nome": "Pescada, filé, com farinha de trigo, frito",
     "calorias": 283.43,
     "proteinas": 21.44,
     "carboidratos": 5.03,
-    "gorduras": 19.11
+    "gorduras": 19.11,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "Tr",
+    "sodio": 90.51
   },
   {
     "nome": "Pescada, filé, cru",
     "calorias": 107.21,
     "proteinas": 16.65,
     "carboidratos": 0,
-    "gorduras": 4
+    "gorduras": 4,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 77.5
   },
   {
     "nome": "Pescada, filé, frito",
     "calorias": 154.27,
     "proteinas": 28.59,
     "carboidratos": 0,
-    "gorduras": 3.57
+    "gorduras": 3.57,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 114.91
   },
   {
     "nome": "Pescada, filé, molho escabeche",
     "calorias": 141.96,
     "proteinas": 11.75,
     "carboidratos": 5.02,
-    "gorduras": 8.02
+    "gorduras": 8.02,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": 0.78,
+    "sodio": 51.29
   },
   {
     "nome": "Pescadinha, crua",
     "calorias": 76.41,
     "proteinas": 15.48,
     "carboidratos": 0,
-    "gorduras": 1.14
+    "gorduras": 1.14,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 120.34
   },
   {
     "nome": "Pintado, assado",
     "calorias": 191.56,
     "proteinas": 36.45,
     "carboidratos": 0,
-    "gorduras": 3.98
+    "gorduras": 3.98,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 80.95
   },
   {
     "nome": "Pintado, cru",
     "calorias": 91.08,
     "proteinas": 18.56,
     "carboidratos": 0,
-    "gorduras": 1.31
+    "gorduras": 1.31,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 43.34
   },
   {
     "nome": "Pintado, grelhado",
     "calorias": 152.19,
     "proteinas": 30.8,
     "carboidratos": 0,
-    "gorduras": 2.29
+    "gorduras": 2.29,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 53.09
   },
   {
     "nome": "Porquinho, cru",
     "calorias": 93.02,
     "proteinas": 20.49,
     "carboidratos": 0,
-    "gorduras": 0.61
+    "gorduras": 0.61,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 66.73
   },
   {
     "nome": "Salmão, filé, com pele, fresco,  grelhado",
     "calorias": 228.73,
     "proteinas": 23.92,
     "carboidratos": 0,
-    "gorduras": 14.04
+    "gorduras": 14.04,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 85.14
   },
   {
     "nome": "Salmão, sem pele, fresco, cru",
     "calorias": 169.78,
     "proteinas": 19.25,
     "carboidratos": 0,
-    "gorduras": 9.71
+    "gorduras": 9.71,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 64.24
   },
   {
     "nome": "Salmão, sem pele, fresco, grelhado",
     "calorias": 242.71,
     "proteinas": 26.14,
     "carboidratos": 0,
-    "gorduras": 14.53
+    "gorduras": 14.53,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 95.81
   },
   {
     "nome": "Sardinha, assada",
     "calorias": 164.35,
     "proteinas": 32.18,
     "carboidratos": 0,
-    "gorduras": 2.99
+    "gorduras": 2.99,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 74.47
   },
   {
     "nome": "Sardinha, conserva em óleo",
     "calorias": 284.98,
     "proteinas": 15.94,
     "carboidratos": 0,
-    "gorduras": 24.05
+    "gorduras": 24.05,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 665.84
   },
   {
     "nome": "Sardinha, frita",
     "calorias": 257.04,
     "proteinas": 33.38,
     "carboidratos": 0,
-    "gorduras": 12.69
+    "gorduras": 12.69,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 60.1
   },
   {
     "nome": "Sardinha, inteira, crua",
     "calorias": 113.9,
     "proteinas": 21.08,
     "carboidratos": 0,
-    "gorduras": 2.65
+    "gorduras": 2.65,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 60.39
   },
   {
     "nome": "Tucunaré, filé, congelado, cru",
     "calorias": 87.69,
     "proteinas": 17.96,
     "carboidratos": -0.05,
-    "gorduras": 1.22
+    "gorduras": 1.22,
+    "categoria": "Pescados e frutos do mar",
+    "fibra": "NA",
+    "sodio": 56.55
   },
   {
     "nome": "Apresuntado",
     "calorias": 128.86,
     "proteinas": 13.45,
     "carboidratos": 2.86,
-    "gorduras": 6.69
+    "gorduras": 6.69,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 942.93
   },
   {
     "nome": "Caldo de carne, tablete",
     "calorias": 240.62,
     "proteinas": 7.82,
     "carboidratos": 15.05,
-    "gorduras": 16.57
+    "gorduras": 16.57,
+    "categoria": "Carnes e derivados",
+    "fibra": 0.58,
+    "sodio": 22179.67
   },
   {
     "nome": "Caldo de galinha, tablete",
     "calorias": 251.45,
     "proteinas": 6.28,
     "carboidratos": 10.65,
-    "gorduras": 20.42
+    "gorduras": 20.42,
+    "categoria": "Carnes e derivados",
+    "fibra": 11.81,
+    "sodio": 22299.9
   },
   {
     "nome": "Carne, bovina, acém, moído, cozido",
     "calorias": 212.42,
     "proteinas": 26.69,
     "carboidratos": 0,
-    "gorduras": 10.92
+    "gorduras": 10.92,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 52.36
   },
   {
     "nome": "Carne, bovina, acém, moído, cru",
     "calorias": 136.56,
     "proteinas": 19.42,
     "carboidratos": 0,
-    "gorduras": 5.95
+    "gorduras": 5.95,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 48.61
   },
   {
     "nome": "Carne, bovina, acém, sem gordura, cozido",
     "calorias": 214.61,
     "proteinas": 27.27,
     "carboidratos": 0,
-    "gorduras": 10.88
+    "gorduras": 10.88,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 56.17
   },
   {
     "nome": "Carne, bovina, acém, sem gordura, cru",
     "calorias": 144.03,
     "proteinas": 20.82,
     "carboidratos": 0,
-    "gorduras": 6.11
+    "gorduras": 6.11,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 49.85
   },
   {
     "nome": "Carne, bovina, almôndegas, cruas",
     "calorias": 189.26,
     "proteinas": 12.31,
     "carboidratos": 9.79,
-    "gorduras": 11.2
+    "gorduras": 11.2,
+    "categoria": "Carnes e derivados",
+    "fibra": "*",
+    "sodio": 621.25
   },
   {
     "nome": "Carne, bovina, almôndegas, fritas",
     "calorias": 271.81,
     "proteinas": 18.16,
     "carboidratos": 14.29,
-    "gorduras": 15.78
+    "gorduras": 15.78,
+    "categoria": "Carnes e derivados",
+    "fibra": "*",
+    "sodio": 1030.26
   },
   {
     "nome": "Carne, bovina, bucho, cozido",
     "calorias": 133.02,
     "proteinas": 21.64,
     "carboidratos": 0,
-    "gorduras": 4.5
+    "gorduras": 4.5,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 38.2
   },
   {
     "nome": "Carne, bovina, bucho, cru",
     "calorias": 137.3,
     "proteinas": 20.53,
     "carboidratos": 0,
-    "gorduras": 5.5
+    "gorduras": 5.5,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 45
   },
   {
     "nome": "Carne, bovina, capa de contra-filé, com gordura, crua",
     "calorias": 216.91,
     "proteinas": 19.2,
     "carboidratos": 0,
-    "gorduras": 14.96
+    "gorduras": 14.96,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 57.54
   },
   {
     "nome": "Carne, bovina, capa de contra-filé, com gordura, grelhada",
     "calorias": 311.7,
     "proteinas": 30.69,
     "carboidratos": 0,
-    "gorduras": 20.03
+    "gorduras": 20.03,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 80.51
   },
   {
     "nome": "Carne, bovina, capa de contra-filé, sem gordura, crua",
     "calorias": 131.06,
     "proteinas": 21.54,
     "carboidratos": 0,
-    "gorduras": 4.33
+    "gorduras": 4.33,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 79.17
   },
   {
     "nome": "Carne, bovina, capa de contra-filé, sem gordura, grelhada",
     "calorias": 239.44,
     "proteinas": 35.06,
     "carboidratos": -0.01,
-    "gorduras": 9.95
+    "gorduras": 9.95,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 82.75
   },
   {
     "nome": "Carne, bovina, charque, cozido",
     "calorias": 262.78,
     "proteinas": 36.36,
     "carboidratos": 0,
-    "gorduras": 11.92
+    "gorduras": 11.92,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 1442.7
   },
   {
     "nome": "Carne, bovina, charque, cru",
     "calorias": 248.86,
     "proteinas": 22.71,
     "carboidratos": 0,
-    "gorduras": 16.84
+    "gorduras": 16.84,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 5875.03
   },
   {
     "nome": "Carne, bovina, contra-filé, à milanesa",
     "calorias": 351.59,
     "proteinas": 20.61,
     "carboidratos": 12.17,
-    "gorduras": 24
+    "gorduras": 24,
+    "categoria": "Carnes e derivados",
+    "fibra": 0.37,
+    "sodio": 77.09
   },
   {
     "nome": "Carne, bovina, contra-filé de costela, cru",
     "calorias": 202.44,
     "proteinas": 19.8,
     "carboidratos": 0,
-    "gorduras": 13.07
+    "gorduras": 13.07,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 38.52
   },
   {
     "nome": "Carne, bovina, contra-filé de costela, grelhado",
     "calorias": 274.91,
     "proteinas": 29.88,
     "carboidratos": 0,
-    "gorduras": 16.33
+    "gorduras": 16.33,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 50.88
   },
   {
     "nome": "Carne, bovina, contra-filé, com gordura, cru",
     "calorias": 205.86,
     "proteinas": 21.15,
     "carboidratos": 0,
-    "gorduras": 12.81
+    "gorduras": 12.81,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 44.13
   },
   {
     "nome": "Carne, bovina, contra-filé, com gordura, grelhado",
     "calorias": 278.05,
     "proteinas": 32.4,
     "carboidratos": 0,
-    "gorduras": 15.49
+    "gorduras": 15.49,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 57.07
   },
   {
     "nome": "Carne, bovina, contra-filé, sem gordura, cru",
     "calorias": 156.62,
     "proteinas": 24,
     "carboidratos": 0,
-    "gorduras": 6
+    "gorduras": 6,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 52.89
   },
   {
     "nome": "Carne, bovina, contra-filé, sem gordura, grelhado",
     "calorias": 193.69,
     "proteinas": 35.88,
     "carboidratos": 0,
-    "gorduras": 4.49
+    "gorduras": 4.49,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 57.51
   },
   {
     "nome": "Carne, bovina, costela, assada",
     "calorias": 373.04,
     "proteinas": 28.81,
     "carboidratos": 0,
-    "gorduras": 27.72
+    "gorduras": 27.72,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 91.86
   },
   {
     "nome": "Carne, bovina, costela, crua",
     "calorias": 357.72,
     "proteinas": 16.71,
     "carboidratos": 0,
-    "gorduras": 31.75
+    "gorduras": 31.75,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 70
   },
   {
     "nome": "Carne, bovina, coxão duro, sem gordura, cozido",
     "calorias": 216.62,
     "proteinas": 31.88,
     "carboidratos": 0,
-    "gorduras": 8.92
+    "gorduras": 8.92,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 41.1
   },
   {
     "nome": "Carne, bovina, coxão duro, sem gordura, cru",
     "calorias": 147.97,
     "proteinas": 21.51,
     "carboidratos": 0,
-    "gorduras": 6.22
+    "gorduras": 6.22,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 48.55
   },
   {
     "nome": "Carne, bovina, coxão mole, sem gordura, cozido",
     "calorias": 218.68,
     "proteinas": 32.38,
     "carboidratos": 0,
-    "gorduras": 8.91
+    "gorduras": 8.91,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 43.5
   },
   {
     "nome": "Carne, bovina, coxão mole, sem gordura, cru",
     "calorias": 169.07,
     "proteinas": 21.23,
     "carboidratos": 0,
-    "gorduras": 8.69
+    "gorduras": 8.69,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 60.53
   },
   {
     "nome": "Carne, bovina, cupim, assado",
     "calorias": 330.1,
     "proteinas": 28.63,
     "carboidratos": 0,
-    "gorduras": 23.04
+    "gorduras": 23.04,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 71.59
   },
   {
     "nome": "Carne, bovina, cupim, cru",
     "calorias": 221.4,
     "proteinas": 19.54,
     "carboidratos": 0,
-    "gorduras": 15.3
+    "gorduras": 15.3,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 46.86
   },
   {
     "nome": "Carne, bovina, fígado, cru",
     "calorias": 141.05,
     "proteinas": 20.71,
     "carboidratos": 1.11,
-    "gorduras": 5.36
+    "gorduras": 5.36,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 75.92
   },
   {
     "nome": "Carne, bovina, fígado, grelhado",
     "calorias": 225.03,
     "proteinas": 29.86,
     "carboidratos": 4.2,
-    "gorduras": 9.01
+    "gorduras": 9.01,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 82.19
   },
   {
     "nome": "Carne, bovina, filé mingnon, sem gordura, cru",
     "calorias": 142.86,
     "proteinas": 21.6,
     "carboidratos": 0,
-    "gorduras": 5.61
+    "gorduras": 5.61,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 48.86
   },
   {
     "nome": "Carne, bovina, filé mingnon, sem gordura, grelhado",
     "calorias": 219.7,
     "proteinas": 32.8,
     "carboidratos": 0,
-    "gorduras": 8.83
+    "gorduras": 8.83,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 57.91
   },
   {
     "nome": "Carne, bovina, flanco, sem gordura, cozido",
     "calorias": 195.58,
     "proteinas": 29.38,
     "carboidratos": 0,
-    "gorduras": 7.77
+    "gorduras": 7.77,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 41.68
   },
   {
     "nome": "Carne, bovina, flanco, sem gordura, cru",
     "calorias": 141.46,
     "proteinas": 20,
     "carboidratos": 0,
-    "gorduras": 6.22
+    "gorduras": 6.22,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 54.22
   },
   {
     "nome": "Carne, bovina, fraldinha, com gordura, cozida",
     "calorias": 338.45,
     "proteinas": 24.24,
     "carboidratos": 0,
-    "gorduras": 26.05
+    "gorduras": 26.05,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 38.78
   },
   {
     "nome": "Carne, bovina, fraldinha, com gordura, crua",
     "calorias": 220.72,
     "proteinas": 17.58,
     "carboidratos": 0,
-    "gorduras": 16.15
+    "gorduras": 16.15,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 51.2
   },
   {
     "nome": "Carne, bovina, lagarto, cozido",
     "calorias": 222.47,
     "proteinas": 32.86,
     "carboidratos": 0,
-    "gorduras": 9.11
+    "gorduras": 9.11,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 47.54
   },
   {
     "nome": "Carne, bovina, lagarto, cru",
     "calorias": 134.86,
     "proteinas": 20.54,
     "carboidratos": 0,
-    "gorduras": 5.23
+    "gorduras": 5.23,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 53.56
   },
   {
     "nome": "Carne, bovina, língua, cozida",
     "calorias": 314.9,
     "proteinas": 21.37,
     "carboidratos": 0,
-    "gorduras": 24.8
+    "gorduras": 24.8,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 59.06
   },
   {
     "nome": "Carne, bovina, língua, crua",
     "calorias": 215.25,
     "proteinas": 17.09,
     "carboidratos": 0,
-    "gorduras": 15.77
+    "gorduras": 15.77,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 73.05
   },
   {
     "nome": "Carne, bovina, maminha, crua",
     "calorias": 152.77,
     "proteinas": 20.93,
     "carboidratos": 0,
-    "gorduras": 7.03
+    "gorduras": 7.03,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 37.42
   },
   {
     "nome": "Carne, bovina, maminha, grelhada",
     "calorias": 153.09,
     "proteinas": 30.74,
     "carboidratos": 0,
-    "gorduras": 2.42
+    "gorduras": 2.42,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 58.12
   },
   {
     "nome": "Carne, bovina, miolo de alcatra, sem gordura, cru",
     "calorias": 162.87,
     "proteinas": 21.61,
     "carboidratos": 0,
-    "gorduras": 7.83
+    "gorduras": 7.83,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 43.05
   },
   {
     "nome": "Carne, bovina, miolo de alcatra, sem gordura, grelhado",
     "calorias": 241.36,
     "proteinas": 31.93,
     "carboidratos": 0,
-    "gorduras": 11.64
+    "gorduras": 11.64,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 51.62
   },
   {
     "nome": "Carne, bovina, músculo, sem gordura, cozido",
     "calorias": 193.8,
     "proteinas": 31.23,
     "carboidratos": 0,
-    "gorduras": 6.7
+    "gorduras": 6.7,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 61.79
   },
   {
     "nome": "Carne, bovina, músculo, sem gordura, cru",
     "calorias": 141.58,
     "proteinas": 21.56,
     "carboidratos": 0,
-    "gorduras": 5.49
+    "gorduras": 5.49,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 66.08
   },
   {
     "nome": "Carne, bovina, paleta, com gordura, crua",
     "calorias": 158.71,
     "proteinas": 21.41,
     "carboidratos": 0,
-    "gorduras": 7.46
+    "gorduras": 7.46,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 64.9
   },
   {
     "nome": "Carne, bovina, paleta, sem gordura, cozida",
     "calorias": 193.65,
     "proteinas": 29.72,
     "carboidratos": 0,
-    "gorduras": 7.4
+    "gorduras": 7.4,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 57.62
   },
   {
     "nome": "Carne, bovina, paleta, sem gordura, crua",
     "calorias": 140.94,
     "proteinas": 21.03,
     "carboidratos": 0,
-    "gorduras": 5.67
+    "gorduras": 5.67,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 65.86
   },
   {
     "nome": "Carne, bovina, patinho, sem gordura, cru",
     "calorias": 133.47,
     "proteinas": 21.72,
     "carboidratos": 0,
-    "gorduras": 4.51
+    "gorduras": 4.51,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 49.13
   },
   {
     "nome": "Carne, bovina, patinho, sem gordura, grelhado",
     "calorias": 219.26,
     "proteinas": 35.9,
     "carboidratos": 0,
-    "gorduras": 7.31
+    "gorduras": 7.31,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 60.29
   },
   {
     "nome": "Carne, bovina, peito, sem gordura, cozido",
     "calorias": 338.47,
     "proteinas": 22.25,
     "carboidratos": 0,
-    "gorduras": 26.99
+    "gorduras": 26.99,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 55.71
   },
   {
     "nome": "Carne, bovina, peito, sem gordura, cru",
     "calorias": 259.28,
     "proteinas": 17.56,
     "carboidratos": 0,
-    "gorduras": 20.43
+    "gorduras": 20.43,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 63.76
   },
   {
     "nome": "Carne, bovina, picanha, com gordura, crua",
     "calorias": 212.88,
     "proteinas": 18.82,
     "carboidratos": 0,
-    "gorduras": 14.69
+    "gorduras": 14.69,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 37.62
   },
   {
     "nome": "Carne, bovina, picanha, com gordura, grelhada",
     "calorias": 288.77,
     "proteinas": 26.42,
     "carboidratos": 0,
-    "gorduras": 19.51
+    "gorduras": 19.51,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 60
   },
   {
     "nome": "Carne, bovina, picanha, sem gordura, crua",
     "calorias": 133.52,
     "proteinas": 21.25,
     "carboidratos": 0,
-    "gorduras": 4.74
+    "gorduras": 4.74,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 61.15
   },
   {
     "nome": "Carne, bovina, picanha, sem gordura, grelhada",
     "calorias": 238.47,
     "proteinas": 31.91,
     "carboidratos": 0,
-    "gorduras": 11.33
+    "gorduras": 11.33,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 60.66
   },
   {
     "nome": "Carne, bovina, seca, cozida",
     "calorias": 312.8,
     "proteinas": 26.93,
     "carboidratos": 0,
-    "gorduras": 21.93
+    "gorduras": 21.93,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 1943.18
   },
   {
     "nome": "Carne, bovina, seca, crua",
     "calorias": 312.75,
     "proteinas": 19.66,
     "carboidratos": 0,
-    "gorduras": 25.37
+    "gorduras": 25.37,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 4439.55
   },
   {
     "nome": "Coxinha de frango, frita",
     "calorias": 283.05,
     "proteinas": 9.61,
     "carboidratos": 34.52,
-    "gorduras": 11.84
+    "gorduras": 11.84,
+    "categoria": "Carnes e derivados",
+    "fibra": 4.97,
+    "sodio": 532.13
   },
   {
     "nome": "Croquete, de carne, cru",
     "calorias": 245.77,
     "proteinas": 12.04,
     "carboidratos": 13.95,
-    "gorduras": 15.56
+    "gorduras": 15.56,
+    "categoria": "Carnes e derivados",
+    "fibra": "",
+    "sodio": 710.64
   },
   {
     "nome": "Croquete, de carne, frito",
     "calorias": 346.74,
     "proteinas": 16.86,
     "carboidratos": 18.15,
-    "gorduras": 22.67
+    "gorduras": 22.67,
+    "categoria": "Carnes e derivados",
+    "fibra": "",
+    "sodio": 916.41
   },
   {
     "nome": "Empada de frango, pré-cozida, assada",
     "calorias": 358.19,
     "proteinas": 6.94,
     "carboidratos": 47.49,
-    "gorduras": 15.61
+    "gorduras": 15.61,
+    "categoria": "Carnes e derivados",
+    "fibra": 2.16,
+    "sodio": 524.93
   },
   {
     "nome": "Empada, de frango, pré-cozida",
     "calorias": 377.48,
     "proteinas": 7.34,
     "carboidratos": 35.53,
-    "gorduras": 22.89
+    "gorduras": 22.89,
+    "categoria": "Carnes e derivados",
+    "fibra": 2.22,
+    "sodio": 770.73
   },
   {
     "nome": "Frango, asa, com pele, crua",
     "calorias": 213.19,
     "proteinas": 18.1,
     "carboidratos": 0,
-    "gorduras": 15.07
+    "gorduras": 15.07,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 96.3
   },
   {
     "nome": "Frango, caipira, inteiro, com pele, cozido",
     "calorias": 242.89,
     "proteinas": 23.88,
     "carboidratos": 0,
-    "gorduras": 15.62
+    "gorduras": 15.62,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 56.09
   },
   {
     "nome": "Frango, caipira, inteiro, sem pele, cozido",
     "calorias": 195.76,
     "proteinas": 29.58,
     "carboidratos": 0,
-    "gorduras": 7.7
+    "gorduras": 7.7,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 53.24
   },
   {
     "nome": "Frango, coração, cru",
     "calorias": 221.5,
     "proteinas": 12.58,
     "carboidratos": 0,
-    "gorduras": 18.6
+    "gorduras": 18.6,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 95.06
   },
   {
     "nome": "Frango, coração, grelhado",
     "calorias": 207.27,
     "proteinas": 22.44,
     "carboidratos": 0.61,
-    "gorduras": 12.1
+    "gorduras": 12.1,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 128.24
   },
   {
     "nome": "Frango, coxa, com pele, assada",
     "calorias": 215.12,
     "proteinas": 28.49,
     "carboidratos": 0.06,
-    "gorduras": 10.36
+    "gorduras": 10.36,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 94.84
   },
   {
     "nome": "Frango, coxa, com pele, crua",
     "calorias": 161.47,
     "proteinas": 17.09,
     "carboidratos": 0,
-    "gorduras": 9.81
+    "gorduras": 9.81,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 94.96
   },
   {
     "nome": "Frango, coxa, sem pele, cozida",
     "calorias": 167.43,
     "proteinas": 26.86,
     "carboidratos": 0,
-    "gorduras": 5.85
+    "gorduras": 5.85,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 64.34
   },
   {
     "nome": "Frango, coxa, sem pele, crua",
     "calorias": 119.95,
     "proteinas": 17.81,
     "carboidratos": 0.02,
-    "gorduras": 4.86
+    "gorduras": 4.86,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 98.37
   },
   {
     "nome": "Frango, fígado, cru",
     "calorias": 106.48,
     "proteinas": 17.59,
     "carboidratos": -0.02,
-    "gorduras": 3.49
+    "gorduras": 3.49,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 82.43
   },
   {
     "nome": "Frango, filé, à milanesa",
     "calorias": 220.87,
     "proteinas": 28.46,
     "carboidratos": 7.51,
-    "gorduras": 7.79
+    "gorduras": 7.79,
+    "categoria": "Carnes e derivados",
+    "fibra": 1.13,
+    "sodio": 122.33
   },
   {
     "nome": "Frango, inteiro, com pele, cru",
     "calorias": 226.32,
     "proteinas": 16.44,
     "carboidratos": 0,
-    "gorduras": 17.31
+    "gorduras": 17.31,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 62.88
   },
   {
     "nome": "Frango, inteiro, sem pele, assado",
     "calorias": 187.34,
     "proteinas": 28.03,
     "carboidratos": 0,
-    "gorduras": 7.5
+    "gorduras": 7.5,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 70.27
   },
   {
     "nome": "Frango, inteiro, sem pele, cozido",
     "calorias": 170.39,
     "proteinas": 24.99,
     "carboidratos": 0,
-    "gorduras": 7.06
+    "gorduras": 7.06,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 50.89
   },
   {
     "nome": "Frango, inteiro, sem pele, cru",
     "calorias": 129.1,
     "proteinas": 20.59,
     "carboidratos": 0,
-    "gorduras": 4.57
+    "gorduras": 4.57,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 72.96
   },
   {
     "nome": "Frango, peito, com pele, assado",
     "calorias": 211.68,
     "proteinas": 33.42,
     "carboidratos": 0,
-    "gorduras": 7.65
+    "gorduras": 7.65,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 55.7
   },
   {
     "nome": "Frango, peito, com pele, cru",
     "calorias": 149.47,
     "proteinas": 20.78,
     "carboidratos": 0,
-    "gorduras": 6.73
+    "gorduras": 6.73,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 62.31
   },
   {
     "nome": "Frango, peito, sem pele, cozido",
     "calorias": 162.87,
     "proteinas": 31.47,
     "carboidratos": 0,
-    "gorduras": 3.16
+    "gorduras": 3.16,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 36.17
   },
   {
     "nome": "Frango, peito, sem pele, cru",
     "calorias": 119.16,
     "proteinas": 21.53,
     "carboidratos": 0,
-    "gorduras": 3.02
+    "gorduras": 3.02,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 56.14
   },
   {
     "nome": "Frango, peito, sem pele, grelhado",
     "calorias": 159.19,
     "proteinas": 32.03,
     "carboidratos": 0,
-    "gorduras": 2.48
+    "gorduras": 2.48,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 50.25
   },
   {
     "nome": "Frango, sobrecoxa, com pele, assada",
     "calorias": 259.6,
     "proteinas": 28.7,
     "carboidratos": 0,
-    "gorduras": 15.19
+    "gorduras": 15.19,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 95.94
   },
   {
     "nome": "Frango, sobrecoxa, com pele, crua",
     "calorias": 254.53,
     "proteinas": 15.46,
     "carboidratos": 0,
-    "gorduras": 20.9
+    "gorduras": 20.9,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 68.27
   },
   {
     "nome": "Frango, sobrecoxa, sem pele, assada",
     "calorias": 232.88,
     "proteinas": 29.18,
     "carboidratos": 0,
-    "gorduras": 12.01
+    "gorduras": 12.01,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 106.08
   },
   {
     "nome": "Frango, sobrecoxa, sem pele, crua",
     "calorias": 161.8,
     "proteinas": 17.57,
     "carboidratos": 0,
-    "gorduras": 9.62
+    "gorduras": 9.62,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 79.75
   },
   {
     "nome": "Hambúrguer, bovino, cru",
     "calorias": 214.84,
     "proteinas": 13.16,
     "carboidratos": 4.15,
-    "gorduras": 16.18
+    "gorduras": 16.18,
+    "categoria": "Carnes e derivados",
+    "fibra": "*",
+    "sodio": 869.46
   },
   {
     "nome": "Hambúrguer, bovino, frito",
     "calorias": 258.28,
     "proteinas": 19.97,
     "carboidratos": 6.32,
-    "gorduras": 17.01
+    "gorduras": 17.01,
+    "categoria": "Carnes e derivados",
+    "fibra": "*",
+    "sodio": 1251.8
   },
   {
     "nome": "Hambúrguer, bovino, grelhado",
     "calorias": 209.83,
     "proteinas": 13.16,
     "carboidratos": 11.33,
-    "gorduras": 12.43
+    "gorduras": 12.43,
+    "categoria": "Carnes e derivados",
+    "fibra": "*",
+    "sodio": 1090.33
   },
   {
     "nome": "Lingüiça, frango, crua",
     "calorias": 218.11,
     "proteinas": 14.24,
     "carboidratos": 0,
-    "gorduras": 17.44
+    "gorduras": 17.44,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 1125.81
   },
   {
     "nome": "Lingüiça, frango, frita",
     "calorias": 245.46,
     "proteinas": 18.32,
     "carboidratos": 0,
-    "gorduras": 18.54
+    "gorduras": 18.54,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 1373.89
   },
   {
     "nome": "Lingüiça, frango, grelhada",
     "calorias": 243.66,
     "proteinas": 18.19,
     "carboidratos": 0,
-    "gorduras": 18.4
+    "gorduras": 18.4,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 1351.49
   },
   {
     "nome": "Lingüiça, porco, crua",
     "calorias": 227.2,
     "proteinas": 16.06,
     "carboidratos": 0,
-    "gorduras": 17.58
+    "gorduras": 17.58,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 1175.72
   },
   {
     "nome": "Lingüiça, porco, frita",
     "calorias": 279.54,
     "proteinas": 20.45,
     "carboidratos": 0,
-    "gorduras": 21.31
+    "gorduras": 21.31,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 1431.59
   },
   {
     "nome": "Lingüiça, porco, grelhada",
     "calorias": 296.49,
     "proteinas": 23.17,
     "carboidratos": 0,
-    "gorduras": 21.9
+    "gorduras": 21.9,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 1455.86
   },
   {
     "nome": "Mortadela",
     "calorias": 268.82,
     "proteinas": 11.95,
     "carboidratos": 5.82,
-    "gorduras": 21.65
+    "gorduras": 21.65,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 1212.17
   },
   {
     "nome": "Peru, congelado, assado",
     "calorias": 163.07,
     "proteinas": 26.2,
     "carboidratos": 0,
-    "gorduras": 5.68
+    "gorduras": 5.68,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 627.88
   },
   {
     "nome": "Peru, congelado, cru",
     "calorias": 93.72,
     "proteinas": 18.08,
     "carboidratos": 0,
-    "gorduras": 1.83
+    "gorduras": 1.83,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 710.68
   },
   {
     "nome": "Porco, bisteca, crua",
     "calorias": 164.12,
     "proteinas": 21.5,
     "carboidratos": 0,
-    "gorduras": 8.02
+    "gorduras": 8.02,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 54.29
   },
   {
     "nome": "Porco, bisteca, frita",
     "calorias": 311.17,
     "proteinas": 33.75,
     "carboidratos": 0,
-    "gorduras": 18.52
+    "gorduras": 18.52,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 63.03
   },
   {
     "nome": "Porco, bisteca, grelhada",
     "calorias": 280.08,
     "proteinas": 28.89,
     "carboidratos": 0,
-    "gorduras": 17.38
+    "gorduras": 17.38,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 51.45
   },
   {
     "nome": "Porco, costela, assada",
     "calorias": 402.17,
     "proteinas": 30.22,
     "carboidratos": 0,
-    "gorduras": 30.28
+    "gorduras": 30.28,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 62.68
   },
   {
     "nome": "Porco, costela, crua",
     "calorias": 255.61,
     "proteinas": 18,
     "carboidratos": 0,
-    "gorduras": 19.82
+    "gorduras": 19.82,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 87.98
   },
   {
     "nome": "Porco, lombo, assado",
     "calorias": 210.23,
     "proteinas": 35.73,
     "carboidratos": 0,
-    "gorduras": 6.4
+    "gorduras": 6.4,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 38.92
   },
   {
     "nome": "Porco, lombo, cru",
     "calorias": 175.63,
     "proteinas": 22.6,
     "carboidratos": 0,
-    "gorduras": 8.77
+    "gorduras": 8.77,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 53.07
   },
   {
     "nome": "Porco, orelha, salgada, crua",
     "calorias": 258.49,
     "proteinas": 18.52,
     "carboidratos": 0,
-    "gorduras": 19.89
+    "gorduras": 19.89,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 615.6
   },
   {
     "nome": "Porco, pernil, assado",
     "calorias": 262.26,
     "proteinas": 32.13,
     "carboidratos": 0,
-    "gorduras": 13.86
+    "gorduras": 13.86,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 62.41
   },
   {
     "nome": "Porco, pernil, cru",
     "calorias": 186.06,
     "proteinas": 20.13,
     "carboidratos": 0,
-    "gorduras": 11.1
+    "gorduras": 11.1,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 101.89
   },
   {
     "nome": "Porco, rabo, salgado, cru",
     "calorias": 377.42,
     "proteinas": 15.58,
     "carboidratos": 0,
-    "gorduras": 34.47
+    "gorduras": 34.47,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 1157.67
   },
   {
     "nome": "Presunto, com capa de gordura",
     "calorias": 127.85,
     "proteinas": 14.37,
     "carboidratos": 1.4,
-    "gorduras": 6.77
+    "gorduras": 6.77,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 1020.77
   },
   {
     "nome": "Presunto, sem capa de gordura",
     "calorias": 93.74,
     "proteinas": 14.29,
     "carboidratos": 2.15,
-    "gorduras": 2.71
+    "gorduras": 2.71,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 1039.19
   },
   {
     "nome": "Quibe, assado",
     "calorias": 136.23,
     "proteinas": 14.59,
     "carboidratos": 12.86,
-    "gorduras": 2.68
+    "gorduras": 2.68,
+    "categoria": "Carnes e derivados",
+    "fibra": 1.9,
+    "sodio": 39.89
   },
   {
     "nome": "Quibe, cru",
     "calorias": 109.49,
     "proteinas": 12.35,
     "carboidratos": 10.77,
-    "gorduras": 1.67
+    "gorduras": 1.67,
+    "categoria": "Carnes e derivados",
+    "fibra": 1.65,
+    "sodio": 38.77
   },
   {
     "nome": "Quibe, frito",
     "calorias": 253.83,
     "proteinas": 14.89,
     "carboidratos": 12.34,
-    "gorduras": 15.8
+    "gorduras": 15.8,
+    "categoria": "Carnes e derivados",
+    "fibra": "",
+    "sodio": 835.83
   },
   {
     "nome": "Salame",
     "calorias": 397.84,
     "proteinas": 25.81,
     "carboidratos": 2.91,
-    "gorduras": 30.64
+    "gorduras": 30.64,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 1574.17
   },
   {
     "nome": "Toucinho, cru",
     "calorias": 592.53,
     "proteinas": 11.48,
     "carboidratos": 0,
-    "gorduras": 60.26
+    "gorduras": 60.26,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 49.59
   },
   {
     "nome": "Toucinho, frito",
     "calorias": 696.56,
     "proteinas": 27.28,
     "carboidratos": 0,
-    "gorduras": 64.31
+    "gorduras": 64.31,
+    "categoria": "Carnes e derivados",
+    "fibra": "NA",
+    "sodio": 124.85
   },
   {
     "nome": "Bebida láctea, pêssego",
     "calorias": 55.16,
     "proteinas": 2.13,
     "carboidratos": 7.57,
-    "gorduras": 1.91
+    "gorduras": 1.91,
+    "categoria": "Leite e derivados",
+    "fibra": 0.29,
+    "sodio": 46.26
   },
   {
     "nome": "Creme de Leite",
     "calorias": 221.48,
     "proteinas": 1.51,
     "carboidratos": 4.51,
-    "gorduras": 22.48
+    "gorduras": 22.48,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 51.72
   },
   {
     "nome": "Iogurte, natural",
     "calorias": 51.49,
     "proteinas": 4.06,
     "carboidratos": 1.92,
-    "gorduras": 3.04
+    "gorduras": 3.04,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 51.62
   },
   {
     "nome": "Iogurte, natural, desnatado",
     "calorias": 41.49,
     "proteinas": 3.83,
     "carboidratos": 5.77,
-    "gorduras": 0.32
+    "gorduras": 0.32,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 59.64
   },
   {
     "nome": "Iogurte, sabor abacaxi",
     "calorias": 0,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Leite e derivados",
+    "fibra": "*",
+    "sodio": "*"
   },
   {
     "nome": "Iogurte, sabor morango",
     "calorias": 69.57,
     "proteinas": 2.71,
     "carboidratos": 9.69,
-    "gorduras": 2.33
+    "gorduras": 2.33,
+    "categoria": "Leite e derivados",
+    "fibra": 0.22,
+    "sodio": 37.66
   },
   {
     "nome": "Iogurte, sabor pêssego",
     "calorias": 67.85,
     "proteinas": 2.53,
     "carboidratos": 9.43,
-    "gorduras": 2.34
+    "gorduras": 2.34,
+    "categoria": "Leite e derivados",
+    "fibra": 0.72,
+    "sodio": 36.96
   },
   {
     "nome": "Leite, condensado",
     "calorias": 312.57,
     "proteinas": 7.67,
     "carboidratos": 57,
-    "gorduras": 6.74
+    "gorduras": 6.74,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 93.8
   },
   {
     "nome": "Leite, de cabra",
     "calorias": 66.42,
     "proteinas": 3.07,
     "carboidratos": 5.25,
-    "gorduras": 3.75
+    "gorduras": 3.75,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 73.95
   },
   {
     "nome": "Leite, de vaca, achocolatado",
     "calorias": 82.82,
     "proteinas": 2.1,
     "carboidratos": 14.16,
-    "gorduras": 2.17
+    "gorduras": 2.17,
+    "categoria": "Leite e derivados",
+    "fibra": 0.65,
+    "sodio": 71.74
   },
   {
     "nome": "Leite, de vaca, desnatado, pó",
     "calorias": 361.61,
     "proteinas": 34.69,
     "carboidratos": 53.04,
-    "gorduras": 0.93
+    "gorduras": 0.93,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 431.67
   },
   {
     "nome": "Leite, de vaca, desnatado, UHT",
     "calorias": 0,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 51.14
   },
   {
     "nome": "Leite, de vaca, integral",
     "calorias": 0,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 63.76
   },
   {
     "nome": "Leite, de vaca, integral, pó",
     "calorias": 496.65,
     "proteinas": 25.42,
     "carboidratos": 39.18,
-    "gorduras": 26.9
+    "gorduras": 26.9,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 323.2
   },
   {
     "nome": "Leite, fermentado",
     "calorias": 69.62,
     "proteinas": 1.89,
     "carboidratos": 15.67,
-    "gorduras": 0.1
+    "gorduras": 0.1,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 33.43
   },
   {
     "nome": "Queijo, minas, frescal",
     "calorias": 264.27,
     "proteinas": 17.41,
     "carboidratos": 3.24,
-    "gorduras": 20.18
+    "gorduras": 20.18,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 31.23
   },
   {
     "nome": "Queijo, minas, meia cura",
     "calorias": 320.72,
     "proteinas": 21.21,
     "carboidratos": 3.57,
-    "gorduras": 24.61
+    "gorduras": 24.61,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 501.17
   },
   {
     "nome": "Queijo, mozarela",
     "calorias": 329.87,
     "proteinas": 22.65,
     "carboidratos": 3.05,
-    "gorduras": 25.18
+    "gorduras": 25.18,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 581.36
   },
   {
     "nome": "Queijo, parmesão",
     "calorias": 452.96,
     "proteinas": 35.55,
     "carboidratos": 1.66,
-    "gorduras": 33.53
+    "gorduras": 33.53,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 1844.08
   },
   {
     "nome": "Queijo, pasteurizado",
     "calorias": 303.08,
     "proteinas": 9.36,
     "carboidratos": 5.68,
-    "gorduras": 27.44
+    "gorduras": 27.44,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 780.43
   },
   {
     "nome": "Queijo, petit suisse, morango",
     "calorias": 121.11,
     "proteinas": 5.79,
     "carboidratos": 18.46,
-    "gorduras": 2.84
+    "gorduras": 2.84,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 412.47
   },
   {
     "nome": "Queijo, prato",
     "calorias": 359.88,
     "proteinas": 22.66,
     "carboidratos": 1.88,
-    "gorduras": 29.11
+    "gorduras": 29.11,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 579.77
   },
   {
     "nome": "Maria mole",
     "calorias": 256.58,
     "proteinas": 9.63,
     "carboidratos": 2.43,
-    "gorduras": 23.44
+    "gorduras": 23.44,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 557.92
   },
   {
     "nome": "Queijo, ricota",
     "calorias": 139.73,
     "proteinas": 12.6,
     "carboidratos": 3.79,
-    "gorduras": 8.11
+    "gorduras": 8.11,
+    "categoria": "Leite e derivados",
+    "fibra": "NA",
+    "sodio": 282.58
   },
   {
     "nome": "Bebida isotônica, sabores variados",
     "calorias": 25.61,
     "proteinas": 0,
     "carboidratos": 6.4,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Bebidas (alcoólicas e não alcoólicas)",
+    "fibra": "NA",
+    "sodio": 44.08
   },
   {
     "nome": "Café, infusão 10%",
     "calorias": 9.07,
     "proteinas": 0.71,
     "carboidratos": 1.48,
-    "gorduras": 0.07
+    "gorduras": 0.07,
+    "categoria": "Bebidas (alcoólicas e não alcoólicas)",
+    "fibra": "NA",
+    "sodio": 1.03
   },
   {
     "nome": "Cana, aguardente 1",
     "calorias": 215.66,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Bebidas (alcoólicas e não alcoólicas)",
+    "fibra": "NA",
+    "sodio": 3.15
   },
   {
     "nome": "Cana, caldo de",
     "calorias": 65.34,
     "proteinas": 0,
     "carboidratos": 18.15,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Bebidas (alcoólicas e não alcoólicas)",
+    "fibra": 0.14,
+    "sodio": "Tr"
   },
   {
     "nome": "Cerveja, pilsen 2",
     "calorias": 40.72,
     "proteinas": 0.56,
     "carboidratos": 3.32,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Bebidas (alcoólicas e não alcoólicas)",
+    "fibra": "NA",
+    "sodio": 4.23
   },
   {
     "nome": "Chá, erva-doce, infusão 5%",
     "calorias": 1.4,
     "proteinas": 0,
     "carboidratos": 0.39,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Bebidas (alcoólicas e não alcoólicas)",
+    "fibra": "NA",
+    "sodio": 0.63
   },
   {
     "nome": "Chá, mate, infusão 5%",
     "calorias": 2.73,
     "proteinas": 0,
     "carboidratos": 0.64,
-    "gorduras": 0.05
+    "gorduras": 0.05,
+    "categoria": "Bebidas (alcoólicas e não alcoólicas)",
+    "fibra": "NA",
+    "sodio": "Tr"
   },
   {
     "nome": "Chá, preto, infusão 5%",
     "calorias": 2.25,
     "proteinas": 0,
     "carboidratos": 0.63,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Bebidas (alcoólicas e não alcoólicas)",
+    "fibra": "NA",
+    "sodio": "Tr"
   },
   {
     "nome": "Coco, água de",
     "calorias": 21.51,
     "proteinas": 0,
     "carboidratos": 5.28,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Bebidas (alcoólicas e não alcoólicas)",
+    "fibra": 0.13,
+    "sodio": 1.78
   },
   {
     "nome": "Refrigerante, tipo água tônica",
     "calorias": 30.78,
     "proteinas": 0,
     "carboidratos": 7.95,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Bebidas (alcoólicas e não alcoólicas)",
+    "fibra": "NA",
+    "sodio": 8.29
   },
   {
     "nome": "Refrigerante, tipo cola",
     "calorias": 33.51,
     "proteinas": 0,
     "carboidratos": 8.66,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Bebidas (alcoólicas e não alcoólicas)",
+    "fibra": "NA",
+    "sodio": 7.12
   },
   {
     "nome": "Refrigerante, tipo guaraná",
     "calorias": 38.7,
     "proteinas": 0,
     "carboidratos": 10,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Bebidas (alcoólicas e não alcoólicas)",
+    "fibra": "NA",
+    "sodio": 9.01
   },
   {
     "nome": "Refrigerante, tipo laranja",
     "calorias": 45.63,
     "proteinas": 0,
     "carboidratos": 11.79,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Bebidas (alcoólicas e não alcoólicas)",
+    "fibra": "NA",
+    "sodio": 9.27
   },
   {
     "nome": "Refrigerante, tipo limão",
     "calorias": 39.72,
     "proteinas": 0,
     "carboidratos": 10.26,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Bebidas (alcoólicas e não alcoólicas)",
+    "fibra": "NA",
+    "sodio": 8.8
   },
   {
     "nome": "Omelete, de queijo",
     "calorias": 268.01,
     "proteinas": 15.57,
     "carboidratos": 0.44,
-    "gorduras": 22.01
+    "gorduras": 22.01,
+    "categoria": "Ovos e derivados",
+    "fibra": "NA",
+    "sodio": 216.05
   },
   {
     "nome": "Ovo, de codorna, inteiro, cru",
     "calorias": 176.89,
     "proteinas": 13.69,
     "carboidratos": 0.77,
-    "gorduras": 12.68
+    "gorduras": 12.68,
+    "categoria": "Ovos e derivados",
+    "fibra": "NA",
+    "sodio": 128.99
   },
   {
     "nome": "Ovo, de galinha, clara, cozida/10minutos",
     "calorias": 59.44,
     "proteinas": 13.45,
     "carboidratos": 0,
-    "gorduras": 0.09
+    "gorduras": 0.09,
+    "categoria": "Ovos e derivados",
+    "fibra": "NA",
+    "sodio": 180.54
   },
   {
     "nome": "Ovo, de galinha, gema, cozida/10minutos",
     "calorias": 352.67,
     "proteinas": 15.9,
     "carboidratos": 1.56,
-    "gorduras": 30.78
+    "gorduras": 30.78,
+    "categoria": "Ovos e derivados",
+    "fibra": "NA",
+    "sodio": 44.91
   },
   {
     "nome": "Ovo, de galinha, inteiro, cozido/10minutos",
     "calorias": 145.7,
     "proteinas": 13.29,
     "carboidratos": 0.61,
-    "gorduras": 9.48
+    "gorduras": 9.48,
+    "categoria": "Ovos e derivados",
+    "fibra": "NA",
+    "sodio": 145.9
   },
   {
     "nome": "Ovo, de galinha, inteiro, cru",
     "calorias": 143.11,
     "proteinas": 13.03,
     "carboidratos": 1.64,
-    "gorduras": 8.9
+    "gorduras": 8.9,
+    "categoria": "Ovos e derivados",
+    "fibra": "NA",
+    "sodio": 167.91
   },
   {
     "nome": "Ovo, de galinha, inteiro, frito",
     "calorias": 240.19,
     "proteinas": 15.62,
     "carboidratos": 1.19,
-    "gorduras": 18.59
+    "gorduras": 18.59,
+    "categoria": "Ovos e derivados",
+    "fibra": "NA",
+    "sodio": 166.11
   },
   {
     "nome": "Achocolatado, pó",
     "calorias": 401.02,
     "proteinas": 4.2,
     "carboidratos": 91.18,
-    "gorduras": 2.17
+    "gorduras": 2.17,
+    "categoria": "Produtos açucarados",
+    "fibra": 3.89,
+    "sodio": 64.79
   },
   {
     "nome": "Açúcar, cristal",
     "calorias": 386.85,
     "proteinas": 0.32,
     "carboidratos": 99.61,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Produtos açucarados",
+    "fibra": "NA",
+    "sodio": "Tr"
   },
   {
     "nome": "Açúcar, mascavo",
     "calorias": 368.55,
     "proteinas": 0.76,
     "carboidratos": 94.45,
-    "gorduras": 0.09
+    "gorduras": 0.09,
+    "categoria": "Produtos açucarados",
+    "fibra": "NA",
+    "sodio": 25.2
   },
   {
     "nome": "Açúcar, refinado",
     "calorias": 386.57,
     "proteinas": 0.32,
     "carboidratos": 99.54,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Produtos açucarados",
+    "fibra": "NA",
+    "sodio": 12.16
   },
   {
     "nome": "Chocolate, ao leite",
     "calorias": 539.59,
     "proteinas": 7.22,
     "carboidratos": 59.58,
-    "gorduras": 30.27
+    "gorduras": 30.27,
+    "categoria": "Produtos açucarados",
+    "fibra": 2.17,
+    "sodio": 77.1
   },
   {
     "nome": "Chocolate, ao leite, com castanha do Pará",
     "calorias": 558.88,
     "proteinas": 7.41,
     "carboidratos": 55.38,
-    "gorduras": 34.19
+    "gorduras": 34.19,
+    "categoria": "Produtos açucarados",
+    "fibra": 2.46,
+    "sodio": 64.05
   },
   {
     "nome": "Chocolate, ao leite, dietético",
     "calorias": 556.82,
     "proteinas": 6.9,
     "carboidratos": 56.32,
-    "gorduras": 33.77
+    "gorduras": 33.77,
+    "categoria": "Produtos açucarados",
+    "fibra": 2.85,
+    "sodio": 84.71
   },
   {
     "nome": "Chocolate, meio amargo",
     "calorias": 474.92,
     "proteinas": 4.86,
     "carboidratos": 62.42,
-    "gorduras": 29.86
+    "gorduras": 29.86,
+    "categoria": "Produtos açucarados",
+    "fibra": 4.94,
+    "sodio": 8.87
   },
   {
     "nome": "Cocada branca",
     "calorias": 448.85,
     "proteinas": 1.12,
     "carboidratos": 81.38,
-    "gorduras": 13.59
+    "gorduras": 13.59,
+    "categoria": "Produtos açucarados",
+    "fibra": 3.57,
+    "sodio": 28.99
   },
   {
     "nome": "Doce, de abóbora, cremoso",
     "calorias": 198.94,
     "proteinas": 0.92,
     "carboidratos": 54.61,
-    "gorduras": 0.21
+    "gorduras": 0.21,
+    "categoria": "Produtos açucarados",
+    "fibra": 2.28,
+    "sodio": "Tr"
   },
   {
     "nome": "Doce, de leite, cremoso",
     "calorias": 306.31,
     "proteinas": 5.48,
     "carboidratos": 59.49,
-    "gorduras": 5.99
+    "gorduras": 5.99,
+    "categoria": "Produtos açucarados",
+    "fibra": "NA",
+    "sodio": 120.09
   },
   {
     "nome": "Geléia, mocotó, natural",
     "calorias": 106.09,
     "proteinas": 2.13,
     "carboidratos": 24.23,
-    "gorduras": 0.07
+    "gorduras": 0.07,
+    "categoria": "Produtos açucarados",
+    "fibra": "NA",
+    "sodio": 42.68
   },
   {
     "nome": "Glicose de milho",
     "calorias": 292.12,
     "proteinas": 0,
     "carboidratos": 79.38,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Produtos açucarados",
+    "fibra": "NA",
+    "sodio": 58.93
   },
   {
     "nome": "Maria mole, coco queimado",
     "calorias": 306.63,
     "proteinas": 3.93,
     "carboidratos": 75.06,
-    "gorduras": 0.09
+    "gorduras": 0.09,
+    "categoria": "Produtos açucarados",
+    "fibra": 0.64,
+    "sodio": 14.29
   },
   {
     "nome": "Marmelada",
     "calorias": 257.24,
     "proteinas": 0.4,
     "carboidratos": 70.76,
-    "gorduras": 0.14
+    "gorduras": 0.14,
+    "categoria": "Produtos açucarados",
+    "fibra": 4.07,
+    "sodio": 10.88
   },
   {
     "nome": "Mel, de abelha",
     "calorias": 309.24,
     "proteinas": 0,
     "carboidratos": 84.03,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Produtos açucarados",
+    "fibra": "NA",
+    "sodio": 6.04
   },
   {
     "nome": "Melado",
     "calorias": 296.51,
     "proteinas": 0,
     "carboidratos": 76.62,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Produtos açucarados",
+    "fibra": "NA",
+    "sodio": 4.01
   },
   {
     "nome": "Quindim",
     "calorias": 411.35,
     "proteinas": 4.74,
     "carboidratos": 46.3,
-    "gorduras": 24.43
+    "gorduras": 24.43,
+    "categoria": "Produtos açucarados",
+    "fibra": 3.22,
+    "sodio": 27.37
   },
   {
     "nome": "Rapadura",
     "calorias": 351.96,
     "proteinas": 0.99,
     "carboidratos": 90.79,
-    "gorduras": 0.07
+    "gorduras": 0.07,
+    "categoria": "Produtos açucarados",
+    "fibra": "NA",
+    "sodio": 21.71
   },
   {
     "nome": "Café, pó, torrado",
     "calorias": 418.62,
     "proteinas": 14.7,
     "carboidratos": 65.75,
-    "gorduras": 11.95
+    "gorduras": 11.95,
+    "categoria": "Miscelâneas",
+    "fibra": 51.23,
+    "sodio": 1.13
   },
   {
     "nome": "Capuccino, pó",
     "calorias": 417.41,
     "proteinas": 11.31,
     "carboidratos": 73.61,
-    "gorduras": 8.63
+    "gorduras": 8.63,
+    "categoria": "Miscelâneas",
+    "fibra": 2.44,
+    "sodio": 382.29
   },
   {
     "nome": "Fermento em pó, químico",
     "calorias": 89.72,
     "proteinas": 0.48,
     "carboidratos": 43.91,
-    "gorduras": 0.07
+    "gorduras": 0.07,
+    "categoria": "Miscelâneas",
+    "fibra": "NA",
+    "sodio": 10052.41
   },
   {
     "nome": "Fermento, biológico, levedura, tablete",
     "calorias": 89.79,
     "proteinas": 16.96,
     "carboidratos": 7.7,
-    "gorduras": 1.52
+    "gorduras": 1.52,
+    "categoria": "Miscelâneas",
+    "fibra": 4.17,
+    "sodio": 39.61
   },
   {
     "nome": "Gelatina, sabores variados, pó",
     "calorias": 380.22,
     "proteinas": 8.89,
     "carboidratos": 89.22,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Miscelâneas",
+    "fibra": "NA",
+    "sodio": 234.92
   },
   {
     "nome": "Sal, dietético",
     "calorias": 0,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Miscelâneas",
+    "fibra": "NA",
+    "sodio": 23431.52
   },
   {
     "nome": "Sal, grosso",
     "calorias": 0,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Miscelâneas",
+    "fibra": "NA",
+    "sodio": 39943.2
   },
   {
     "nome": "Shoyu",
     "calorias": 60.93,
     "proteinas": 3.31,
     "carboidratos": 11.65,
-    "gorduras": 0.33
+    "gorduras": 0.33,
+    "categoria": "Miscelâneas",
+    "fibra": "NA",
+    "sodio": 5024.21
   },
   {
     "nome": "Tempero a base de sal",
     "calorias": 21.33,
     "proteinas": 2.67,
     "carboidratos": 2.07,
-    "gorduras": 0.26
+    "gorduras": 0.26,
+    "categoria": "Miscelâneas",
+    "fibra": 0.56,
+    "sodio": 32560
   },
   {
     "nome": "Azeitona, preta, conserva",
     "calorias": 194.15,
     "proteinas": 1.16,
     "carboidratos": 5.54,
-    "gorduras": 20.35
+    "gorduras": 20.35,
+    "categoria": "Outros alimentos industrializados",
+    "fibra": 4.56,
+    "sodio": 1566.66
   },
   {
     "nome": "Azeitona, verde, conserva",
     "calorias": 136.94,
     "proteinas": 0.95,
     "carboidratos": 4.1,
-    "gorduras": 14.22
+    "gorduras": 14.22,
+    "categoria": "Outros alimentos industrializados",
+    "fibra": 3.85,
+    "sodio": 1347.18
   },
   {
     "nome": "Chantilly, spray, com gordura vegetal",
     "calorias": 314.96,
     "proteinas": 0.53,
     "carboidratos": 16.86,
-    "gorduras": 27.27
+    "gorduras": 27.27,
+    "categoria": "Outros alimentos industrializados",
+    "fibra": "NA",
+    "sodio": 109.7
   },
   {
     "nome": "Leite, de coco",
     "calorias": 166.16,
     "proteinas": 1.01,
     "carboidratos": 2.19,
-    "gorduras": 18.36
+    "gorduras": 18.36,
+    "categoria": "Outros alimentos industrializados",
+    "fibra": 0.68,
+    "sodio": 44.29
   },
   {
     "nome": "Maionese, tradicional com ovos",
     "calorias": 302.15,
     "proteinas": 0.58,
     "carboidratos": 7.9,
-    "gorduras": 30.5
+    "gorduras": 30.5,
+    "categoria": "Outros alimentos industrializados",
+    "fibra": "NA",
+    "sodio": 786.83
   },
   {
     "nome": "Acarajé",
     "calorias": 289.21,
     "proteinas": 8.35,
     "carboidratos": 19.11,
-    "gorduras": 19.93
+    "gorduras": 19.93,
+    "categoria": "Alimentos preparados",
+    "fibra": 9.36,
+    "sodio": 304.89
   },
   {
     "nome": "Arroz carreteiro",
     "calorias": 153.77,
     "proteinas": 10.83,
     "carboidratos": 11.58,
-    "gorduras": 7.12
+    "gorduras": 7.12,
+    "categoria": "Alimentos preparados",
+    "fibra": 1.5,
+    "sodio": 1621.73
   },
   {
     "nome": "Baião de dois, arroz e feijão-de-corda",
     "calorias": 135.68,
     "proteinas": 6.24,
     "carboidratos": 20.42,
-    "gorduras": 3.23
+    "gorduras": 3.23,
+    "categoria": "Alimentos preparados",
+    "fibra": 5.07,
+    "sodio": 93.3
   },
   {
     "nome": "Barreado",
     "calorias": 164.98,
     "proteinas": 18.27,
     "carboidratos": 0.24,
-    "gorduras": 9.53
+    "gorduras": 9.53,
+    "categoria": "Alimentos preparados",
+    "fibra": 0.15,
+    "sodio": 47.63
   },
   {
     "nome": "Bife à cavalo, com contra filé",
     "calorias": 291.23,
     "proteinas": 23.66,
     "carboidratos": 0,
-    "gorduras": 21.15
+    "gorduras": 21.15,
+    "categoria": "Alimentos preparados",
+    "fibra": "NA",
+    "sodio": 82.87
   },
   {
     "nome": "Bolinho de arroz",
     "calorias": 273.51,
     "proteinas": 8.04,
     "carboidratos": 41.68,
-    "gorduras": 8.29
+    "gorduras": 8.29,
+    "categoria": "Alimentos preparados",
+    "fibra": 2.74,
+    "sodio": 58.86
   },
   {
     "nome": "Camarão à baiana",
     "calorias": 100.78,
     "proteinas": 7.94,
     "carboidratos": 3.17,
-    "gorduras": 5.97
+    "gorduras": 5.97,
+    "categoria": "Alimentos preparados",
+    "fibra": 0.39,
+    "sodio": 84.79
   },
   {
     "nome": "Charuto, de repolho",
     "calorias": 78.23,
     "proteinas": 6.78,
     "carboidratos": 10.13,
-    "gorduras": 1.12
+    "gorduras": 1.12,
+    "categoria": "Alimentos preparados",
+    "fibra": 1.46,
+    "sodio": 12.1
   },
   {
     "nome": "Cuscuz, de milho, cozido com sal",
     "calorias": 113.46,
     "proteinas": 2.16,
     "carboidratos": 25.28,
-    "gorduras": 0.68
+    "gorduras": 0.68,
+    "categoria": "Alimentos preparados",
+    "fibra": 2.05,
+    "sodio": 247.67
   },
   {
     "nome": "Cuscuz, paulista",
     "calorias": 142.12,
     "proteinas": 2.56,
     "carboidratos": 22.51,
-    "gorduras": 4.65
+    "gorduras": 4.65,
+    "categoria": "Alimentos preparados",
+    "fibra": 2.43,
+    "sodio": 235.71
   },
   {
     "nome": "Cuxá, molho",
     "calorias": 80.09,
     "proteinas": 5.64,
     "carboidratos": 5.74,
-    "gorduras": 3.59
+    "gorduras": 3.59,
+    "categoria": "Alimentos preparados",
+    "fibra": 3.02,
+    "sodio": 1344.29
   },
   {
     "nome": "Dobradinha",
     "calorias": 124.5,
     "proteinas": 19.77,
     "carboidratos": 0,
-    "gorduras": 4.44
+    "gorduras": 4.44,
+    "categoria": "Alimentos preparados",
+    "fibra": "NA",
+    "sodio": 28.77
   },
   {
     "nome": "Estrogonofe de carne",
     "calorias": 173.14,
     "proteinas": 15.03,
     "carboidratos": 2.98,
-    "gorduras": 10.8
+    "gorduras": 10.8,
+    "categoria": "Alimentos preparados",
+    "fibra": "",
+    "sodio": 122.85
   },
   {
     "nome": "Estrogonofe de frango",
     "calorias": 156.81,
     "proteinas": 17.55,
     "carboidratos": 2.59,
-    "gorduras": 7.96
+    "gorduras": 7.96,
+    "categoria": "Alimentos preparados",
+    "fibra": "",
+    "sodio": 99.46
   },
   {
     "nome": "Feijão tropeiro mineiro",
     "calorias": 151.56,
     "proteinas": 10.17,
     "carboidratos": 19.58,
-    "gorduras": 6.79
+    "gorduras": 6.79,
+    "categoria": "Alimentos preparados",
+    "fibra": 3.57,
+    "sodio": 365.07
   },
   {
     "nome": "Feijoada",
     "calorias": 116.93,
     "proteinas": 8.67,
     "carboidratos": 11.64,
-    "gorduras": 6.48
+    "gorduras": 6.48,
+    "categoria": "Alimentos preparados",
+    "fibra": 5.09,
+    "sodio": 278.22
   },
   {
     "nome": "Frango, com açafrão",
     "calorias": 112.78,
     "proteinas": 9.7,
     "carboidratos": 4.06,
-    "gorduras": 6.17
+    "gorduras": 6.17,
+    "categoria": "Alimentos preparados",
+    "fibra": 0.22,
+    "sodio": 28.81
   },
   {
     "nome": "Macarrão, molho bolognesa",
     "calorias": 119.53,
     "proteinas": 4.93,
     "carboidratos": 22.52,
-    "gorduras": 0.89
+    "gorduras": 0.89,
+    "categoria": "Alimentos preparados",
+    "fibra": 0.78,
+    "sodio": 8.94
   },
   {
     "nome": "Maniçoba",
     "calorias": 134.22,
     "proteinas": 9.96,
     "carboidratos": 3.42,
-    "gorduras": 8.7
+    "gorduras": 8.7,
+    "categoria": "Alimentos preparados",
+    "fibra": 2.16,
+    "sodio": 406.7
   },
   {
     "nome": "Quibebe",
     "calorias": 86.35,
     "proteinas": 8.56,
     "carboidratos": 6.64,
-    "gorduras": 2.67
+    "gorduras": 2.67,
+    "categoria": "Alimentos preparados",
+    "fibra": 1.67,
+    "sodio": 246.61
   },
   {
     "nome": "Salada, de legumes, com maionese",
     "calorias": 96.1,
     "proteinas": 1.05,
     "carboidratos": 8.92,
-    "gorduras": 7.04
+    "gorduras": 7.04,
+    "categoria": "Alimentos preparados",
+    "fibra": 2.22,
+    "sodio": 228.43
   },
   {
     "nome": "Salada, de legumes, cozida no vapor",
     "calorias": 35.41,
     "proteinas": 2.01,
     "carboidratos": 7.09,
-    "gorduras": 0.31
+    "gorduras": 0.31,
+    "categoria": "Alimentos preparados",
+    "fibra": 2.51,
+    "sodio": 2.51
   },
   {
     "nome": "Salpicão, de frango",
     "calorias": 147.86,
     "proteinas": 13.93,
     "carboidratos": 4.57,
-    "gorduras": 7.84
+    "gorduras": 7.84,
+    "categoria": "Alimentos preparados",
+    "fibra": 0.41,
+    "sodio": 248.35
   },
   {
     "nome": "Sarapatel",
     "calorias": 122.98,
     "proteinas": 18.47,
     "carboidratos": 1.09,
-    "gorduras": 4.42
+    "gorduras": 4.42,
+    "categoria": "Alimentos preparados",
+    "fibra": "",
+    "sodio": 215.62
   },
   {
     "nome": "Tabule",
     "calorias": 57.45,
     "proteinas": 2.05,
     "carboidratos": 10.58,
-    "gorduras": 1.21
+    "gorduras": 1.21,
+    "categoria": "Alimentos preparados",
+    "fibra": 2.08,
+    "sodio": 1.19
   },
   {
     "nome": "Tacacá",
     "calorias": 46.89,
     "proteinas": 6.96,
     "carboidratos": 3.39,
-    "gorduras": 0.36
+    "gorduras": 0.36,
+    "categoria": "Alimentos preparados",
+    "fibra": 0.21,
+    "sodio": 1349.06
   },
   {
     "nome": "Tapioca, com manteiga",
     "calorias": 347.83,
     "proteinas": 0.09,
     "carboidratos": 63.59,
-    "gorduras": 10.91
+    "gorduras": 10.91,
+    "categoria": "Alimentos preparados",
+    "fibra": "Tr",
+    "sodio": 157.52
   },
   {
     "nome": "Tucupi, com pimenta-de-cheiro",
     "calorias": 27.18,
     "proteinas": 2.06,
     "carboidratos": 4.74,
-    "gorduras": 0.28
+    "gorduras": 0.28,
+    "categoria": "Alimentos preparados",
+    "fibra": 0.23,
+    "sodio": 5.13
   },
   {
     "nome": "Vaca atolada",
     "calorias": 144.9,
     "proteinas": 5.12,
     "carboidratos": 10.06,
-    "gorduras": 9.32
+    "gorduras": 9.32,
+    "categoria": "Alimentos preparados",
+    "fibra": 2.34,
+    "sodio": 25.63
   },
   {
     "nome": "Vatapá",
     "calorias": 254.89,
     "proteinas": 6,
     "carboidratos": 9.75,
-    "gorduras": 23.23
+    "gorduras": 23.23,
+    "categoria": "Alimentos preparados",
+    "fibra": 1.7,
+    "sodio": 879.85
   },
   {
     "nome": "Virado à paulista",
     "calorias": 306.95,
     "proteinas": 10.18,
     "carboidratos": 14.11,
-    "gorduras": 25.59
+    "gorduras": 25.59,
+    "categoria": "Alimentos preparados",
+    "fibra": 2.16,
+    "sodio": 345.53
   },
   {
     "nome": "Yakisoba",
     "calorias": 112.8,
     "proteinas": 7.52,
     "carboidratos": 18.25,
-    "gorduras": 2.61
+    "gorduras": 2.61,
+    "categoria": "Alimentos preparados",
+    "fibra": 1.06,
+    "sodio": 793.76
   },
   {
     "nome": "Amendoim, grão, cru",
     "calorias": 544.05,
     "proteinas": 27.19,
     "carboidratos": 20.31,
-    "gorduras": 43.85
+    "gorduras": 43.85,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 8.04,
+    "sodio": "Tr"
   },
   {
     "nome": "Amendoim, torrado, salgado",
     "calorias": 605.78,
     "proteinas": 22.48,
     "carboidratos": 18.7,
-    "gorduras": 53.96
+    "gorduras": 53.96,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 7.76,
+    "sodio": 375.73
   },
   {
     "nome": "Ervilha, em vagem",
     "calorias": 88.09,
     "proteinas": 7.45,
     "carboidratos": 14.23,
-    "gorduras": 0.47
+    "gorduras": 0.47,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 9.72,
+    "sodio": "Tr"
   },
   {
     "nome": "Ervilha, enlatada, drenada",
     "calorias": 73.84,
     "proteinas": 4.6,
     "carboidratos": 13.44,
-    "gorduras": 0.38
+    "gorduras": 0.38,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 5.08,
+    "sodio": 372.11
   },
   {
     "nome": "Feijão, carioca, cozido",
     "calorias": 76.42,
     "proteinas": 4.78,
     "carboidratos": 13.59,
-    "gorduras": 0.54
+    "gorduras": 0.54,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 8.51,
+    "sodio": 1.76
   },
   {
     "nome": "Feijão, carioca, cru",
     "calorias": 329.03,
     "proteinas": 19.98,
     "carboidratos": 61.22,
-    "gorduras": 1.26
+    "gorduras": 1.26,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 18.42,
+    "sodio": "Tr"
   },
   {
     "nome": "Feijão, fradinho, cozido",
     "calorias": 78.01,
     "proteinas": 5.09,
     "carboidratos": 13.5,
-    "gorduras": 0.64
+    "gorduras": 0.64,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 7.47,
+    "sodio": 0.98
   },
   {
     "nome": "Feijão, fradinho, cru",
     "calorias": 339.16,
     "proteinas": 20.21,
     "carboidratos": 61.24,
-    "gorduras": 2.37
+    "gorduras": 2.37,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 23.59,
+    "sodio": 10.31
   },
   {
     "nome": "Feijão, jalo, cozido",
     "calorias": 92.74,
     "proteinas": 6.14,
     "carboidratos": 16.5,
-    "gorduras": 0.51
+    "gorduras": 0.51,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 13.87,
+    "sodio": 0.52
   },
   {
     "nome": "Feijão, jalo, cru",
     "calorias": 327.91,
     "proteinas": 20.1,
     "carboidratos": 61.48,
-    "gorduras": 0.95
+    "gorduras": 0.95,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 30.32,
+    "sodio": 24.58
   },
   {
     "nome": "Feijão, preto, cozido",
     "calorias": 77.03,
     "proteinas": 4.48,
     "carboidratos": 14.01,
-    "gorduras": 0.54
+    "gorduras": 0.54,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 8.4,
+    "sodio": 1.85
   },
   {
     "nome": "Feijão, preto, cru",
     "calorias": 323.57,
     "proteinas": 21.34,
     "carboidratos": 58.75,
-    "gorduras": 1.24
+    "gorduras": 1.24,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 21.83,
+    "sodio": "Tr"
   },
   {
     "nome": "Feijão, rajado, cozido",
     "calorias": 84.7,
     "proteinas": 5.54,
     "carboidratos": 15.27,
-    "gorduras": 0.4
+    "gorduras": 0.4,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 9.32,
+    "sodio": 0.69
   },
   {
     "nome": "Feijão, rajado, cru",
     "calorias": 325.84,
     "proteinas": 17.27,
     "carboidratos": 62.93,
-    "gorduras": 1.17
+    "gorduras": 1.17,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 24.01,
+    "sodio": 13.65
   },
   {
     "nome": "Feijão, rosinha, cozido",
     "calorias": 67.87,
     "proteinas": 4.54,
     "carboidratos": 11.82,
-    "gorduras": 0.48
+    "gorduras": 0.48,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 4.76,
+    "sodio": 2.08
   },
   {
     "nome": "Feijão, rosinha, cru",
     "calorias": 336.96,
     "proteinas": 20.92,
     "carboidratos": 62.22,
-    "gorduras": 1.33
+    "gorduras": 1.33,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 20.63,
+    "sodio": 24.11
   },
   {
     "nome": "Feijão, roxo, cozido",
     "calorias": 76.89,
     "proteinas": 5.72,
     "carboidratos": 12.91,
-    "gorduras": 0.54
+    "gorduras": 0.54,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 11.51,
+    "sodio": 1.46
   },
   {
     "nome": "Feijão, roxo, cru",
     "calorias": 331.41,
     "proteinas": 22.17,
     "carboidratos": 59.99,
-    "gorduras": 1.24
+    "gorduras": 1.24,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 33.84,
+    "sodio": 9.76
   },
   {
     "nome": "Grão-de-bico, cru",
     "calorias": 354.7,
     "proteinas": 21.23,
     "carboidratos": 57.88,
-    "gorduras": 5.43
+    "gorduras": 5.43,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 12.36,
+    "sodio": 5.19
   },
   {
     "nome": "Guandu, cru",
     "calorias": 344.13,
     "proteinas": 18.96,
     "carboidratos": 64,
-    "gorduras": 2.13
+    "gorduras": 2.13,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 21.31,
+    "sodio": 1.62
   },
   {
     "nome": "Lentilha, cozida",
     "calorias": 92.64,
     "proteinas": 6.31,
     "carboidratos": 16.3,
-    "gorduras": 0.52
+    "gorduras": 0.52,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 7.86,
+    "sodio": 1.18
   },
   {
     "nome": "Lentilha, crua",
     "calorias": 339.14,
     "proteinas": 23.15,
     "carboidratos": 62,
-    "gorduras": 0.77
+    "gorduras": 0.77,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 16.94,
+    "sodio": "Tr"
   },
   {
     "nome": "Paçoca, amendoim",
     "calorias": 486.93,
     "proteinas": 16,
     "carboidratos": 52.38,
-    "gorduras": 26.08
+    "gorduras": 26.08,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 7.32,
+    "sodio": 166.84
   },
   {
     "nome": "Pé-de-moleque, amendoim",
     "calorias": 503.19,
     "proteinas": 13.16,
     "carboidratos": 54.73,
-    "gorduras": 28.05
+    "gorduras": 28.05,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 3.39,
+    "sodio": 16.35
   },
   {
     "nome": "Soja, farinha",
     "calorias": 403.96,
     "proteinas": 36.03,
     "carboidratos": 38.44,
-    "gorduras": 14.63
+    "gorduras": 14.63,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 20.18,
+    "sodio": 5.75
   },
   {
     "nome": "Soja, extrato solúvel, natural, fluido",
     "calorias": 39.1,
     "proteinas": 2.38,
     "carboidratos": 4.28,
-    "gorduras": 1.61
+    "gorduras": 1.61,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 0.37,
+    "sodio": 56.53
   },
   {
     "nome": "Soja, extrato solúvel, pó",
     "calorias": 458.9,
     "proteinas": 35.69,
     "carboidratos": 28.48,
-    "gorduras": 26.18
+    "gorduras": 26.18,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 7.31,
+    "sodio": 83.47
   },
   {
     "nome": "Soja, queijo (tofu)",
     "calorias": 64.49,
     "proteinas": 6.55,
     "carboidratos": 2.13,
-    "gorduras": 3.95
+    "gorduras": 3.95,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 0.75,
+    "sodio": 1.21
   },
   {
     "nome": "Tremoço, cru",
     "calorias": 381.28,
     "proteinas": 33.58,
     "carboidratos": 43.79,
-    "gorduras": 10.34
+    "gorduras": 10.34,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 32.31,
+    "sodio": 3.29
   },
   {
     "nome": "Tremoço, em conserva",
     "calorias": 120.64,
     "proteinas": 11.11,
     "carboidratos": 12.39,
-    "gorduras": 3.78
+    "gorduras": 3.78,
+    "categoria": "Leguminosas e derivados",
+    "fibra": 14.44,
+    "sodio": 1808.76
   },
   {
     "nome": "Amêndoa, torrada, salgada",
     "calorias": 580.75,
     "proteinas": 18.55,
     "carboidratos": 29.55,
-    "gorduras": 47.32
+    "gorduras": 47.32,
+    "categoria": "Nozes e sementes",
+    "fibra": 11.64,
+    "sodio": 278.52
   },
   {
     "nome": "Castanha-de-caju, torrada, salgada",
     "calorias": 570.17,
     "proteinas": 18.51,
     "carboidratos": 29.13,
-    "gorduras": 46.28
+    "gorduras": 46.28,
+    "categoria": "Nozes e sementes",
+    "fibra": 3.66,
+    "sodio": 125
   },
   {
     "nome": "Castanha-do-Brasil, crua",
     "calorias": 642.96,
     "proteinas": 14.54,
     "carboidratos": 15.08,
-    "gorduras": 63.46
+    "gorduras": 63.46,
+    "categoria": "Nozes e sementes",
+    "fibra": 7.93,
+    "sodio": 0.65
   },
   {
     "nome": "Coco, cru",
     "calorias": 406.49,
     "proteinas": 3.69,
     "carboidratos": 10.4,
-    "gorduras": 41.98
+    "gorduras": 41.98,
+    "categoria": "Nozes e sementes",
+    "fibra": 5.38,
+    "sodio": 15.32
   },
   {
     "nome": "Coco, verde, cru",
     "calorias": 0,
     "proteinas": 0,
     "carboidratos": 0,
-    "gorduras": 0
+    "gorduras": 0,
+    "categoria": "Nozes e sementes",
+    "fibra": "*",
+    "sodio": "*"
   },
   {
     "nome": "Farinha, de mesocarpo de babaçu, crua",
     "calorias": 328.77,
     "proteinas": 1.41,
     "carboidratos": 79.17,
-    "gorduras": 0.2
+    "gorduras": 0.2,
+    "categoria": "Nozes e sementes",
+    "fibra": 17.86,
+    "sodio": 12.46
   },
   {
     "nome": "Gergelim, semente",
     "calorias": 583.55,
     "proteinas": 21.16,
     "carboidratos": 21.62,
-    "gorduras": 50.43
+    "gorduras": 50.43,
+    "categoria": "Nozes e sementes",
+    "fibra": 11.87,
+    "sodio": 2.58
   },
   {
     "nome": "Linhaça, semente",
     "calorias": 495.1,
     "proteinas": 14.08,
     "carboidratos": 43.31,
-    "gorduras": 32.25
+    "gorduras": 32.25,
+    "categoria": "Nozes e sementes",
+    "fibra": 33.5,
+    "sodio": 8.67
   },
   {
     "nome": "Pinhão, cozido",
     "calorias": 174.37,
     "proteinas": 2.98,
     "carboidratos": 43.92,
-    "gorduras": 0.75
+    "gorduras": 0.75,
+    "categoria": "Nozes e sementes",
+    "fibra": 15.6,
+    "sodio": 0.86
   },
   {
     "nome": "Pupunha, cozida",
     "calorias": 218.53,
     "proteinas": 2.52,
     "carboidratos": 29.57,
-    "gorduras": 12.76
+    "gorduras": 12.76,
+    "categoria": "Nozes e sementes",
+    "fibra": 4.25,
+    "sodio": 0.91
   },
   {
     "nome": "Noz, crua",
     "calorias": 620.06,
     "proteinas": 13.97,
     "carboidratos": 18.36,
-    "gorduras": 59.36
+    "gorduras": 59.36,
+    "categoria": "Nozes e sementes",
+    "fibra": 7.25,
+    "sodio": 4.57
   }
 ]

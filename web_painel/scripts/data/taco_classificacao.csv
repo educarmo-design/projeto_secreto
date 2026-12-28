@@ -1,0 +1,637 @@
+﻿nome;grupo_nova;grupo_fao
+Arroz, integral, cozido;1;1
+Arroz, integral, cru;1;1
+Arroz, tipo 1, cozido;1;1
+Arroz, tipo 1, cru;1;1
+Arroz, tipo 2, cozido;1;1
+Arroz, tipo 2, cru;1;1
+Aveia, flocos, crua;1;1
+Biscoito, doce, maisena;4;0
+Biscoito, doce, recheado com chocolate;4;0
+Biscoito, doce, recheado com morango;4;0
+Biscoito, doce, wafer, recheado de chocolate;4;0
+Biscoito, doce, wafer, recheado de morango;4;0
+Biscoito, salgado, cream cracker;;1
+Bolo, mistura para;4;0
+Bolo, pronto, aipim;;0
+Bolo, pronto, chocolate;;0
+Bolo, pronto, coco;;0
+Bolo, pronto, milho;;0
+Canjica, branca, crua;1;1
+Canjica, com leite integral;;
+Cereais, milho, flocos, com sal;;1
+Cereais, milho, flocos, sem sal;;1
+Cereais, mingau, milho, infantil;;
+Cereais, mistura para vitamina, trigo, cevada e aveia;;
+Cereal matinal, milho;;1
+Cereal matinal, milho, açúcar;4;0
+Creme de arroz, pó;;1
+Creme de milho, pó;;1
+Curau, milho verde;;
+Curau, milho verde, mistura para;;
+Farinha, de arroz, enriquecida;1;1
+Farinha, de centeio, integral;1;1
+Farinha, de milho, amarela;1;1
+Farinha, de rosca;;1
+Farinha, de trigo;1;1
+Farinha, láctea, de cereais;;
+Lasanha, massa fresca, cozida;;1
+Lasanha, massa fresca, crua;;1
+Macarrão, instantâneo;4;1
+Macarrão, trigo, cru;1;1
+Macarrão, trigo, cru, com ovos;1;1
+Milho, amido, cru;2;1
+Milho, fubá, cru;1;1
+Milho, verde, cru;1;1
+Milho, verde, enlatado, drenado;3;1
+Mingau tradicional, pó;;1
+Pamonha, barra para cozimento, pré-cozida;;
+Pão, aveia, forma;;1
+Pão, de soja;;1
+Pão, glúten, forma;;1
+Pão, milho, forma;;1
+Pão, trigo, forma, integral;;1
+Pão, trigo, francês;3;1
+Pão, trigo, sovado;;1
+Pastel, de carne, cru;;
+Pastel, de carne, frito;;
+Pastel, de queijo, cru;;
+Pastel, de queijo, frito;;
+Pastel, massa, crua;;
+Pastel, massa, frita;;
+Pipoca, com óleo de soja, sem sal;1;1
+Polenta, pré-cozida;;1
+Torrada, pão francês;3;1
+Abóbora, cabotian, cozida;1;8
+Abóbora, cabotian, crua;1;8
+Abóbora, menina brasileira, crua;1;8
+Abóbora, moranga, crua;1;8
+Abóbora, moranga, refogada;1;8
+Abóbora, pescoço, crua;1;8
+Abobrinha, italiana, cozida;1;9
+Abobrinha, italiana, crua;1;9
+Abobrinha, italiana, refogada;1;9
+Abobrinha, paulista, crua;1;9
+Acelga, crua;1;7
+Agrião, cru;1;7
+Aipo, cru;1;9
+Alface, americana, crua;1;9
+Alface, crespa, crua;1;9
+Alface, lisa, crua;1;9
+Alface, roxa, crua;1;9
+Alfavaca, crua;1;0
+Alho, cru;1;0
+Alho-poró, cru;1;9
+Almeirão, cru;1;7
+Almeirão, refogado;1;7
+Batata, baroa, cozida;1;1
+Batata, baroa, crua;1;1
+Batata, doce, cozida;1;1
+Batata, doce, crua;1;1
+Batata, frita, tipo chips, industrializada;;0
+Batata, inglesa, cozida;1;1
+Batata, inglesa, crua;1;1
+Batata, inglesa, frita;1;1
+Batata, inglesa, sauté;1;1
+Berinjela, cozida;1;9
+Berinjela, crua;1;9
+Beterraba, cozida;1;9
+Beterraba, crua;1;9
+Biscoito, polvilho doce;;0
+Brócolis, cozido;1;7
+Brócolis, cru;1;7
+Cará, cozido;1;1
+Cará, cru;1;1
+Caruru, cru;1;7
+Catalonha, crua;1;7
+Catalonha, refogada;1;7
+Cebola, crua;1;9
+Cebolinha, crua;1;0
+Cenoura, cozida;1;8
+Cenoura, crua;1;8
+Chicória, crua;1;7
+Chuchu, cozido;1;9
+Chuchu, cru;1;9
+Coentro, folhas desidratadas;1;0
+Couve, manteiga, crua;1;7
+Couve, manteiga, refogada;1;7
+Couve-flor, crua;1;9
+Couve-flor, cozida;1;9
+Espinafre, Nova Zelândia, cru;1;7
+Espinafre, Nova Zelândia, refogado;1;7
+Farinha, de mandioca, crua;1;1
+Farinha, de mandioca, torrada;1;1
+Farinha, de puba;1;1
+Fécula, de mandioca;2;1
+Feijão, broto, cru;1;9
+Inhame, cru;1;1
+Jiló, cru;1;9
+Jurubeba, crua;1;9
+Mandioca, cozida;1;1
+Mandioca, crua;1;1
+Mandioca, farofa, temperada;;1
+Mandioca, frita;1;1
+Manjericão, cru;1;0
+Maxixe, cru;1;9
+Mostarda, folha, crua;1;7
+Nhoque, batata, cozido;;1
+Nabo, cru;1;9
+Palmito, Juçara, em conserva;3;9
+Palmito, pupunha, em conserva;3;9
+Pão, de queijo, assado;;1
+Pão, de queijo, cru;;1
+Pepino, cru;1;9
+Pimentão, amarelo, cru;1;9
+Pimentão, verde, cru;1;9
+Pimentão, vermelho, cru;1;9
+Polvilho, doce;2;1
+Quiabo, cru;1;9
+Rabanete, cru;1;9
+Repolho, branco, cru;1;9
+Repolho, roxo, cru;1;9
+Repolho, roxo, refogado;1;9
+Rúcula, crua;1;7
+Salsa, crua;1;0
+Seleta de legumes, enlatada;3;9
+Serralha, crua;1;7
+Taioba, crua;1;7
+Tomate, com semente, cru;1;9
+Tomate, extrato;3;0
+Tomate, molho industrializado;;0
+Tomate, purê;;9
+Tomate, salada;1;9
+Vagem, crua;1;9
+Abacate, cru;1;10
+Abacaxi, cru;1;10
+Abacaxi, polpa, congelada;1;10
+Abiu, cru;1;10
+Açaí, polpa, com xarope de guaraná e glucose;;0
+Açaí, polpa, congelada;1;10
+Acerola, crua;1;10
+Acerola, polpa, congelada;1;10
+Ameixa, calda, enlatada;3;0
+Ameixa, crua;1;10
+Ameixa, em calda, enlatada, drenada;3;0
+Atemóia, crua;1;10
+Banana, da terra, crua;1;1
+Banana, doce em barra;3;0
+Banana, figo, crua;1;10
+Banana, maçã, crua;1;10
+Banana, nanica, crua;1;10
+Banana, ouro, crua;1;10
+Banana, pacova, crua;1;10
+Banana, prata, crua;1;10
+Cacau, cru;1;10
+Cajá-Manga, cru;1;10
+Cajá, polpa, congelada;1;10
+Caju, cru;1;10
+Caju, polpa, congelada;1;10
+Caju, suco concentrado, envasado;;0
+Caqui, chocolate, cru;1;8
+Carambola, crua;1;10
+Ciriguela, crua;1;10
+Cupuaçu, cru;1;10
+Cupuaçu, polpa, congelada;1;10
+Figo, cru;1;10
+Figo, enlatado, em calda;3;0
+Fruta-pão, crua;1;1
+Goiaba, branca, com casca, crua;1;10
+Goiaba, doce em pasta;3;0
+Goiaba, doce, cascão;3;0
+Goiaba, vermelha, com casca, crua;1;10
+Graviola, crua;1;10
+Graviola, polpa, congelada;1;10
+Jabuticaba, crua;1;10
+Jaca, crua;1;10
+Jambo, cru;1;10
+Jamelão, cru;1;10
+Kiwi, cru;1;10
+Laranja, baía, crua;1;10
+Laranja, baía, suco;1;0
+Laranja, da terra, crua;1;10
+Laranja, da terra, suco;1;0
+Laranja, lima, crua;1;10
+Laranja, lima, suco;1;0
+Laranja, pêra, crua;1;10
+Laranja, pêra, suco;1;0
+Laranja, valência, crua;1;10
+Laranja, valência, suco;1;0
+Limão, cravo, suco;1;0
+Limão, galego, suco;1;0
+Limão, tahiti, cru;1;10
+Maçã, Argentina, com casca, crua;1;10
+Maçã, Fuji, com casca, crua;1;10
+Macaúba, crua;1;10
+Mamão, doce em calda, drenado;3;0
+Mamão, Formosa, cru;1;8
+Mamão, Papaia, cru;1;8
+Mamão verde, doce em calda, drenado;3;0
+Manga, Haden, crua;1;8
+Manga, Palmer, crua;1;8
+Manga, polpa, congelada;1;8
+Manga, Tommy Atkins, crua;1;8
+Maracujá, cru;1;10
+Maracujá, polpa, congelada;1;10
+Maracujá, suco concentrado, envasado;;0
+Melancia, crua;1;10
+Melão, cru;1;10
+Mexerica, Murcote, crua;1;10
+Mexerica, Rio, crua;1;10
+Morango, cru;1;10
+Nêspera, crua;1;10
+Pequi, cru;1;8
+Pêra, Park, crua;1;10
+Pêra, Williams, crua;1;10
+Pêssego, Aurora, cru;1;10
+Pêssego, enlatado, em calda;3;0
+Pinha, crua;1;10
+Pitanga, crua;1;10
+Pitanga, polpa, congelada;1;10
+Romã, crua;1;10
+Tamarindo, cru;1;10
+Tangerina, Poncã, crua;1;10
+Tangerina, Poncã, suco;1;0
+Tucumã, cru;1;8
+Umbu, cru;1;10
+Umbu, polpa, congelada;1;10
+Uva, Itália, crua;1;10
+Uva, Rubi, crua;1;10
+Uva, suco concentrado, envasado;;0
+Azeite, de dendê;2;0
+Azeite, de oliva, extra virgem;2;0
+Manteiga, com sal;2;0
+Manteiga, sem sal;2;0
+Margarina, com óleo hidrogenado, com sal (65% de lipídeos);4;0
+Margarina, com óleo hidrogenado, sem sal (80% de lipídeos);4;0
+Margarina, com óleo interesterificado, com sal (65%de lipídeos);4;0
+Margarina, com óleo interesterificado, sem sal (65% de lipídeos);4;0
+Óleo, de babaçu;2;0
+Óleo, de canola;2;0
+Óleo, de girassol;2;0
+Óleo, de milho;2;0
+Óleo, de pequi;2;0
+Óleo, de soja;2;0
+Abadejo, filé, congelado, assado;1;5
+Abadejo, filé, congelado,cozido;1;5
+Abadejo, filé, congelado, cru;1;5
+Abadejo, filé, congelado, grelhado;1;5
+Atum, conserva em óleo;3;5
+Atum, fresco, cru;1;5
+Bacalhau, salgado, cru;3;5
+Bacalhau, salgado, refogado;3;5
+Cação, posta, com farinha de trigo, frita;;5
+Cação, posta, cozida;1;5
+Cação, posta, crua;1;5
+Camarão, Rio Grande, grande, cozido;1;5
+Camarão, Rio Grande, grande, cru;1;5
+Camarão, Sete Barbas, sem cabeça, com casca, frito;1;5
+Caranguejo, cozido;1;5
+Corimba, cru;1;5
+Corimbatá, assado;1;5
+Corimbatá, cozido;1;5
+Corvina de água doce, crua;1;5
+Corvina do mar, crua;1;5
+Corvina grande, assada;1;5
+Corvina grande, cozida;1;5
+Dourada de água doce, fresca;1;5
+Lambari, congelado, cru;1;5
+Lambari, congelado, frito;1;5
+Lambari, fresco,cru;1;5
+Manjuba, com farinha de trigo, frita;;5
+Manjuba, frita;1;5
+Merluza, filé, assado;1;5
+Merluza, filé, cru;1;5
+Merluza, filé, frito;1;5
+Pescada, branca, crua;1;5
+Pescada, branca, frita;1;5
+Pescada, filé, com farinha de trigo, frito;;5
+Pescada, filé, cru;1;5
+Pescada, filé, frito;1;5
+Pescada, filé, molho escabeche;;5
+Pescadinha, crua;1;5
+Pintado, assado;1;5
+Pintado, cru;1;5
+Pintado, grelhado;1;5
+Porquinho, cru;1;5
+Salmão, filé, com pele, fresco,  grelhado;1;5
+Salmão, sem pele, fresco, cru;1;5
+Salmão, sem pele, fresco, grelhado;1;5
+Sardinha, assada;1;5
+Sardinha, conserva em óleo;3;5
+Sardinha, frita;1;5
+Sardinha, inteira, crua;1;5
+Tucunaré, filé, congelado, cru;1;5
+Apresuntado;4;5
+Caldo de carne, tablete;4;0
+Caldo de galinha, tablete;4;0
+Carne, bovina, acém, moído, cozido;1;5
+Carne, bovina, acém, moído, cru;1;5
+Carne, bovina, acém, sem gordura, cozido;1;5
+Carne, bovina, acém, sem gordura, cru;1;5
+Carne, bovina, almôndegas, cruas;;5
+Carne, bovina, almôndegas, fritas;;5
+Carne, bovina, bucho, cozido;1;5
+Carne, bovina, bucho, cru;1;5
+Carne, bovina, capa de contra-filé, com gordura, crua;1;5
+Carne, bovina, capa de contra-filé, com gordura, grelhada;1;5
+Carne, bovina, capa de contra-filé, sem gordura, crua;1;5
+Carne, bovina, capa de contra-filé, sem gordura, grelhada;1;5
+Carne, bovina, charque, cozido;3;5
+Carne, bovina, charque, cru;3;5
+Carne, bovina, contra-filé, à milanesa;;5
+Carne, bovina, contra-filé de costela, cru;1;5
+Carne, bovina, contra-filé de costela, grelhado;1;5
+Carne, bovina, contra-filé, com gordura, cru;1;5
+Carne, bovina, contra-filé, com gordura, grelhado;1;5
+Carne, bovina, contra-filé, sem gordura, cru;1;5
+Carne, bovina, contra-filé, sem gordura, grelhado;1;5
+Carne, bovina, costela, assada;1;5
+Carne, bovina, costela, crua;1;5
+Carne, bovina, coxão duro, sem gordura, cozido;1;5
+Carne, bovina, coxão duro, sem gordura, cru;1;5
+Carne, bovina, coxão mole, sem gordura, cozido;1;5
+Carne, bovina, coxão mole, sem gordura, cru;1;5
+Carne, bovina, cupim, assado;1;5
+Carne, bovina, cupim, cru;1;5
+Carne, bovina, fígado, cru;1;5
+Carne, bovina, fígado, grelhado;1;5
+Carne, bovina, filé mingnon, sem gordura, cru;1;5
+Carne, bovina, filé mingnon, sem gordura, grelhado;1;5
+Carne, bovina, flanco, sem gordura, cozido;1;5
+Carne, bovina, flanco, sem gordura, cru;1;5
+Carne, bovina, fraldinha, com gordura, cozida;1;5
+Carne, bovina, fraldinha, com gordura, crua;1;5
+Carne, bovina, lagarto, cozido;1;5
+Carne, bovina, lagarto, cru;1;5
+Carne, bovina, língua, cozida;1;5
+Carne, bovina, língua, crua;1;5
+Carne, bovina, maminha, crua;1;5
+Carne, bovina, maminha, grelhada;1;5
+Carne, bovina, miolo de alcatra, sem gordura, cru;1;5
+Carne, bovina, miolo de alcatra, sem gordura, grelhado;1;5
+Carne, bovina, músculo, sem gordura, cozido;1;5
+Carne, bovina, músculo, sem gordura, cru;1;5
+Carne, bovina, paleta, com gordura, crua;1;5
+Carne, bovina, paleta, sem gordura, cozida;1;5
+Carne, bovina, paleta, sem gordura, crua;1;5
+Carne, bovina, patinho, sem gordura, cru;1;5
+Carne, bovina, patinho, sem gordura, grelhado;1;5
+Carne, bovina, peito, sem gordura, cozido;1;5
+Carne, bovina, peito, sem gordura, cru;1;5
+Carne, bovina, picanha, com gordura, crua;1;5
+Carne, bovina, picanha, com gordura, grelhada;1;5
+Carne, bovina, picanha, sem gordura, crua;1;5
+Carne, bovina, picanha, sem gordura, grelhada;1;5
+Carne, bovina, seca, cozida;3;5
+Carne, bovina, seca, crua;3;5
+Coxinha de frango, frita;;
+Croquete, de carne, cru;;
+Croquete, de carne, frito;;
+Empada de frango, pré-cozida, assada;;
+Empada, de frango, pré-cozida;;
+Frango, asa, com pele, crua;1;5
+Frango, caipira, inteiro, com pele, cozido;1;5
+Frango, caipira, inteiro, sem pele, cozido;1;5
+Frango, coração, cru;1;5
+Frango, coração, grelhado;1;5
+Frango, coxa, com pele, assada;1;5
+Frango, coxa, com pele, crua;1;5
+Frango, coxa, sem pele, cozida;1;5
+Frango, coxa, sem pele, crua;1;5
+Frango, fígado, cru;1;5
+Frango, filé, à milanesa;;5
+Frango, inteiro, com pele, cru;1;5
+Frango, inteiro, sem pele, assado;1;5
+Frango, inteiro, sem pele, cozido;1;5
+Frango, inteiro, sem pele, cru;1;5
+Frango, peito, com pele, assado;1;5
+Frango, peito, com pele, cru;1;5
+Frango, peito, sem pele, cozido;1;5
+Frango, peito, sem pele, cru;1;5
+Frango, peito, sem pele, grelhado;1;5
+Frango, sobrecoxa, com pele, assada;1;5
+Frango, sobrecoxa, com pele, crua;1;5
+Frango, sobrecoxa, sem pele, assada;1;5
+Frango, sobrecoxa, sem pele, crua;1;5
+Hambúrguer, bovino, cru;4;5
+Hambúrguer, bovino, frito;4;5
+Hambúrguer, bovino, grelhado;4;5
+Lingüiça, frango, crua;4;5
+Lingüiça, frango, frita;4;5
+Lingüiça, frango, grelhada;4;5
+Lingüiça, porco, crua;4;5
+Lingüiça, porco, frita;4;5
+Lingüiça, porco, grelhada;4;5
+Mortadela;4;5
+Peru, congelado, assado;1;5
+Peru, congelado, cru;1;5
+Porco, bisteca, crua;1;5
+Porco, bisteca, frita;1;5
+Porco, bisteca, grelhada;1;5
+Porco, costela, assada;1;5
+Porco, costela, crua;1;5
+Porco, lombo, assado;1;5
+Porco, lombo, cru;1;5
+Porco, orelha, salgada, crua;3;5
+Porco, pernil, assado;1;5
+Porco, pernil, cru;1;5
+Porco, rabo, salgado, cru;3;5
+Presunto, com capa de gordura;;5
+Presunto, sem capa de gordura;;5
+Quibe, assado;;5
+Quibe, cru;;5
+Quibe, frito;;5
+Salame;;5
+Toucinho, cru;1;5
+Toucinho, frito;1;5
+Bebida láctea, pêssego;4;4
+Creme de Leite;;0
+Iogurte, natural;1;4
+Iogurte, natural, desnatado;1;4
+Iogurte, sabor abacaxi;4;4
+Iogurte, sabor morango;4;4
+Iogurte, sabor pêssego;4;4
+Leite, condensado;;0
+Leite, de cabra;1;4
+Leite, de vaca, achocolatado;4;4
+Leite, de vaca, desnatado, pó;1;4
+Leite, de vaca, desnatado, UHT;1;4
+Leite, de vaca, integral;1;4
+Leite, de vaca, integral, pó;1;4
+Leite, fermentado;;4
+Queijo, minas, frescal;3;4
+Queijo, minas, meia cura;3;4
+Queijo, mozarela;3;4
+Queijo, parmesão;3;4
+Queijo, pasteurizado;;4
+Queijo, petit suisse, morango;4;4
+Queijo, prato;3;4
+Maria mole;;0
+Queijo, ricota;3;4
+Bebida isotônica, sabores variados;4;0
+Café, infusão 10%;1;0
+Cana, aguardente 1;4;0
+Cana, caldo de;1;0
+Cerveja, pilsen 2;3;0
+Chá, erva-doce, infusão 5%;1;0
+Chá, mate, infusão 5%;1;0
+Chá, preto, infusão 5%;1;0
+Coco, água de;1;0
+Refrigerante, tipo água tônica;4;0
+Refrigerante, tipo cola;4;0
+Refrigerante, tipo guaraná;4;0
+Refrigerante, tipo laranja;4;0
+Refrigerante, tipo limão;4;0
+Omelete, de queijo;;
+Ovo, de codorna, inteiro, cru;1;6
+Ovo, de galinha, clara, cozida/10minutos;1;6
+Ovo, de galinha, gema, cozida/10minutos;1;6
+Ovo, de galinha, inteiro, cozido/10minutos;1;6
+Ovo, de galinha, inteiro, cru;1;6
+Ovo, de galinha, inteiro, frito;1;6
+Achocolatado, pó;4;0
+Açúcar, cristal;2;0
+Açúcar, mascavo;2;0
+Açúcar, refinado;2;0
+Chocolate, ao leite;4;0
+Chocolate, ao leite, com castanha do Pará;4;0
+Chocolate, ao leite, dietético;4;0
+Chocolate, meio amargo;4;0
+Cocada branca;;0
+Doce, de abóbora, cremoso;;0
+Doce, de leite, cremoso;;0
+Geléia, mocotó, natural;;0
+Glicose de milho;;0
+Maria mole, coco queimado;;0
+Marmelada;3;0
+Mel, de abelha;2;0
+Melado;2;0
+Quindim;;0
+Rapadura;2;0
+Café, pó, torrado;1;0
+Capuccino, pó;4;0
+Fermento em pó, químico;;0
+Fermento, biológico, levedura, tablete;;0
+Gelatina, sabores variados, pó;4;0
+Sal, dietético;;0
+Sal, grosso;2;0
+Shoyu;;0
+Tempero a base de sal;;0
+Azeitona, preta, conserva;3;0
+Azeitona, verde, conserva;3;0
+Chantilly, spray, com gordura vegetal;4;0
+Leite, de coco;;0
+Maionese, tradicional com ovos;4;0
+Acarajé;;
+Arroz carreteiro;;
+Baião de dois, arroz e feijão-de-corda;;
+Barreado;;
+Bife à cavalo, com contra filé;;
+Bolinho de arroz;;
+Camarão à baiana;;
+Charuto, de repolho;;
+Cuscuz, de milho, cozido com sal;1;1
+Cuscuz, paulista;;
+Cuxá, molho;;
+Dobradinha;;
+Estrogonofe de carne;;
+Estrogonofe de frango;;
+Feijão tropeiro mineiro;;
+Feijoada;;
+Frango, com açafrão;;
+Macarrão, molho bolognesa;;
+Maniçoba;;
+Quibebe;;
+Salada, de legumes, com maionese;;
+Salada, de legumes, cozida no vapor;;
+Salpicão, de frango;;
+Sarapatel;;
+Tabule;;
+Tacacá;;
+Tapioca, com manteiga;;
+Tucupi, com pimenta-de-cheiro;;
+Vaca atolada;;
+Vatapá;;
+Virado à paulista;;
+Yakisoba;;
+Amendoim, grão, cru;1;3
+Amendoim, torrado, salgado;3;3
+Ervilha, em vagem;1;9
+Ervilha, enlatada, drenada;3;2
+Feijão, carioca, cozido;1;2
+Feijão, carioca, cru;1;2
+Feijão, fradinho, cozido;1;2
+Feijão, fradinho, cru;1;2
+Feijão, jalo, cozido;1;2
+Feijão, jalo, cru;1;2
+Feijão, preto, cozido;1;2
+Feijão, preto, cru;1;2
+Feijão, rajado, cozido;1;2
+Feijão, rajado, cru;1;2
+Feijão, rosinha, cozido;1;2
+Feijão, rosinha, cru;1;2
+Feijão, roxo, cozido;1;2
+Feijão, roxo, cru;1;2
+Grão-de-bico, cru;1;2
+Guandu, cru;1;2
+Lentilha, cozida;1;2
+Lentilha, crua;1;2
+Paçoca, amendoim;;0
+Pé-de-moleque, amendoim;;0
+Soja, farinha;;2
+Soja, extrato solúvel, natural, fluido;1;2
+Soja, extrato solúvel, pó;;2
+Soja, queijo (tofu);;2
+Tremoço, cru;1;2
+Tremoço, em conserva;3;2
+Amêndoa, torrada, salgada;3;3
+Castanha-de-caju, torrada, salgada;3;3
+Castanha-do-Brasil, crua;1;3
+Coco, cru;1;
+Coco, verde, cru;1;
+Farinha, de mesocarpo de babaçu, crua;;1
+Gergelim, semente;1;3
+Linhaça, semente;1;3
+Pinhão, cozido;1;3
+Pupunha, cozida;1;8
+Noz, crua;1;3
+Coxinha;;
+Pastel;;
+Refrigerante, cola;4;0
+Whey Protein, pó;;
+Abóbora, cozida;1;8
+Água, comum/mineral;1;0
+Arroz, branco, cozido;1;1
+Azeitona, preta;3;0
+Banana, maçã;1;10
+Batata-doce, cozida;1;1
+Batata, cozida;1;1
+Café, coado, fraco;1;0
+Café, coado, tradicional;1;0
+Carne, bovina, alcatra, grelhada;1;5
+Carne, bovina, contrafilé, grelhado;1;5
+Carne, suína, asinha, assada;1;5
+Cereal integral, pronto para consumo;;1
+Chá, coado;1;0
+Couve, cozida;1;7
+Frango, coxa, cozida;1;5
+Frango, peito, grelhado, sem pele;1;5
+Goiaba, vermelha, crua;1;10
+Grão de bico, cozido;1;2
+Iogurte natural;1;4
+Leite, integral;1;4
+Maçã, vermelha, crua;1;10
+Macarrão, cozido;1;1
+Milho, cozido;1;1
+Ovo, de galinha, cozido;1;6
+Ovo, de galinha, frito;1;6
+Pão de queijo, grande;;1
+Pão de queijo, tradicional;;1
+Pão, branco, francês;3;1
+Peixe, salmão, grelhado;1;5
+Presunto;;5
+Queijo meia cura;3;4
+Queijo, tipo meia cura;3;4
+Suco de laranja, natural;1;0
+Suco, de laranja natural;1;0
+Tomate, cru;1;9

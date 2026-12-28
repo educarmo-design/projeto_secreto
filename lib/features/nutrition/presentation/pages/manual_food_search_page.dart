@@ -113,17 +113,37 @@ class _ResultadoTile extends StatelessWidget {
 
   final AlimentoEncontradoModel alimento;
 
+  /// N30/N39 por 100 g: "—" quando não informado; in natura e grupo só
+  /// quando classificados.
+  String _fibraSodio() {
+    final grupo = alimento.grupoFao;
+    return [
+      i18n.tr('food_search.fibra_sodio', params: {
+        'fibra': alimento.fibra100?.toStringAsFixed(1) ?? '—',
+        'sodio': alimento.sodio100?.round().toString() ?? '—',
+      }),
+      if (alimento.grupoNova == 1) i18n.tr('perfil_nutricional.selo_in_natura'),
+      if (grupo != null && grupo > 0) i18n.tr('perfil_nutricional.grupo.g$grupo'),
+    ].join(' · ');
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListTile(
       title: Text(alimento.nomeTaco),
-      subtitle: Text(
-        i18n.tr('food_search.result_subtitle', params: {
-          'calorias': alimento.caloriasKcal100g.toStringAsFixed(0),
-          'proteinas': alimento.proteinasG100g.toStringAsFixed(1),
-          'carboidratos': alimento.carboidratosG100g.toStringAsFixed(1),
-          'gorduras': alimento.gordurasG100g.toStringAsFixed(1),
-        }),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            i18n.tr('food_search.result_subtitle', params: {
+              'calorias': alimento.caloriasKcal100g.toStringAsFixed(0),
+              'proteinas': alimento.proteinasG100g.toStringAsFixed(1),
+              'carboidratos': alimento.carboidratosG100g.toStringAsFixed(1),
+              'gorduras': alimento.gordurasG100g.toStringAsFixed(1),
+            }),
+          ),
+          Text(_fibraSodio()),
+        ],
       ),
       trailing: Text('${(alimento.similarity * 100).round()}%'),
     );

@@ -131,6 +131,10 @@ class _CriarFavoritaPageState extends State<CriarFavoritaPage> {
               'proteinas_g': item.proteinasG,
               'carboidratos_g': item.carboidratosG,
               'gorduras_g': item.gordurasG,
+              if (item.alimento.fibra100 != null) 'fibra_g': item.alimento.fibra100! / 100 * item.gramas,
+              if (item.alimento.sodio100 != null) 'sodio_mg': item.alimento.sodio100! / 100 * item.gramas,
+              if (item.alimento.grupoNova != null) 'grupo_nova': item.alimento.grupoNova,
+              if (item.alimento.grupoFao != null) 'grupo_fao': item.alimento.grupoFao,
               // Escolhido diretamente pelo usuário na busca — sem IA
               // estimando nada aqui, confiança máxima (mesma convenção do
               // campo em ItemPratoExtraidoModel, que representa "confiança

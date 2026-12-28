@@ -28,6 +28,10 @@ const ARROZ: AlimentoEncontrado = {
   proteinas_g_100g: 2.5,
   carboidratos_g_100g: 28.1,
   gorduras_g_100g: 0.2,
+  fibra_100: 1.6,
+  sodio_100: null,
+  grupo_nova: 1,
+  grupo_fao: null,
   similarity: 0.91,
 };
 
