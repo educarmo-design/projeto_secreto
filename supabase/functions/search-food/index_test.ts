@@ -10,7 +10,7 @@
 // `criarChamadorEmbeddingReal` monta a requisição certa (taskType/dimensão).
 
 import { assertEquals, assertExists, assertStringIncludes } from '@std/assert';
-import {
+import { temMacros,
   createHandler,
   criarChamadorEmbeddingReal,
   type AlimentoEncontrado,
@@ -429,4 +429,10 @@ Deno.test('N45 handler: toda resposta ganha X-Request-Id (Regra 22)', async () =
 
   assertEquals(resposta.status, 405);
   assertEquals((resposta.headers.get('X-Request-Id') ?? '').length > 0, true);
+});
+
+Deno.test('temMacros: alimento sem energia na fonte não é oferecido; zero é dado', () => {
+  assertEquals(temMacros(ARROZ), true);
+  assertEquals(temMacros({ ...ARROZ, calorias_kcal_100g: 0 }), true);
+  assertEquals(temMacros({ ...ARROZ, calorias_kcal_100g: null }), false);
 });

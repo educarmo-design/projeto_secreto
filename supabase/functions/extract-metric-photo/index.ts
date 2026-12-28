@@ -720,6 +720,9 @@ export interface AlimentoCatalogo {
   proteinasG100g: number;
   carboidratosG100g: number;
   gordurasG100g: number;
+  /// A fonte não informa energia/macros: os quatro campos acima são NaN e
+  /// nunca entram em cálculo (o item vira não reconhecido; regra 23).
+  semDadoNutricional?: boolean;
   /// N30/N39 — ausentes quando o catálogo não informa (nunca zero; regra 23).
   fibra100?: number;
   sodio100?: number;
@@ -826,6 +829,7 @@ export interface ItemPratoNaoReconhecido {
   motivo:
     | 'alimento_nao_encontrado'
     | 'medida_nao_encontrada'
+    | 'sem_dado_nutricional'
     | 'quantidade_nao_informada'
     // RELATÓRIO 20261015_0003 (RCA bugs de registro alimentar, Bug 1) —
     // ver doc de `categoriaIncompativel`/`categoriaEfetiva` abaixo.
@@ -1680,6 +1684,20 @@ function numeroOuAusente(v: number | string | null | undefined): number | undefi
   return v === null || v === undefined ? undefined : Number(v);
 }
 
+function itemSemDadoNutricional(
+  item: { nome: string; medida: string; quantidade: number; confianca: number },
+  alimento: AlimentoCatalogo,
+): ItemPratoNaoReconhecido {
+  return {
+    nome: item.nome,
+    medida: item.medida,
+    quantidade: item.quantidade,
+    confianca: item.confianca,
+    motivo: 'sem_dado_nutricional',
+    alimentoCasado: alimento.nomeTaco,
+  };
+}
+
 function calcularItem(params: {
   alimento: AlimentoCatalogo;
   medida: MedidaCaseiraCatalogo;
@@ -1770,6 +1788,11 @@ export function calcularPrato(
         confianca: item.confianca,
         motivo: 'alimento_nao_encontrado',
       });
+      continue;
+    }
+
+    if (alimento.semDadoNutricional) {
+      itensNaoReconhecidos.push(itemSemDadoNutricional(item, alimento));
       continue;
     }
 
@@ -1941,6 +1964,10 @@ export async function resolverComBuscaSemantica(
         if (!alimento) {
           console.log(`[resolverComBuscaSemantica] ERRO: ID ${melhor.id} não encontrado no catálogo`);
           return { resolvido: null, naoReconhecido: item };
+        }
+
+        if (alimento.semDadoNutricional) {
+          return { resolvido: null, naoReconhecido: itemSemDadoNutricional(item, alimento) };
         }
 
         console.log(`[resolverComBuscaSemantica] Alimento resolvido: "${alimento.nomeTaco}"`);
@@ -2516,10 +2543,10 @@ interface LinhaAlimentoBruta {
   id: string;
   nome_taco: string;
   aliases: string[] | null;
-  calorias_kcal_100g: number | string;
-  proteinas_g_100g: number | string;
-  carboidratos_g_100g: number | string;
-  gorduras_g_100g: number | string;
+  calorias_kcal_100g: number | string | null;
+  proteinas_g_100g: number | string | null;
+  carboidratos_g_100g: number | string | null;
+  gorduras_g_100g: number | string | null;
   fibra_100: number | string | null;
   sodio_100: number | string | null;
   grupo_nova: number | null;
@@ -2566,6 +2593,28 @@ interface LinhaAlimentoBruta {
 const CATALOGO_CACHE_TTL_MS = 30 * 60 * 1000;
 let catalogoCacheEmMemoria: { dados: AlimentoCatalogo[]; expiraEm: number } | null = null;
 
+/// Macros do banco. Qualquer um nulo = alimento sem dado (`Number(null)` seria 0).
+export function macrosDaLinha(linha: {
+  calorias_kcal_100g: number | string | null;
+  proteinas_g_100g: number | string | null;
+  carboidratos_g_100g: number | string | null;
+  gorduras_g_100g: number | string | null;
+}) {
+  const semDado = [
+    linha.calorias_kcal_100g,
+    linha.proteinas_g_100g,
+    linha.carboidratos_g_100g,
+    linha.gorduras_g_100g,
+  ].some((v) => v === null || v === undefined);
+  return {
+    caloriasKcal100g: numeroOuAusente(linha.calorias_kcal_100g) ?? NaN,
+    proteinasG100g: numeroOuAusente(linha.proteinas_g_100g) ?? NaN,
+    carboidratosG100g: numeroOuAusente(linha.carboidratos_g_100g) ?? NaN,
+    gordurasG100g: numeroOuAusente(linha.gorduras_g_100g) ?? NaN,
+    ...(semDado ? { semDadoNutricional: true } : {}),
+  };
+}
+
 /// Lê `alimentos_referencia` (com suas `alimentos_medidas_caseiras`
 /// aninhadas via join do PostgREST) usando o JWT do PRÓPRIO usuário — não a
 /// service_role — para que a policy `to authenticated` da migration baste.
@@ -2600,10 +2649,7 @@ function criarCatalogoAlimentosReal(
         id: linha.id,
         nomeTaco: linha.nome_taco,
         aliases: linha.aliases ?? [],
-        caloriasKcal100g: Number(linha.calorias_kcal_100g),
-        proteinasG100g: Number(linha.proteinas_g_100g),
-        carboidratosG100g: Number(linha.carboidratos_g_100g),
-        gordurasG100g: Number(linha.gorduras_g_100g),
+        ...macrosDaLinha(linha),
         fibra100: numeroOuAusente(linha.fibra_100),
         sodio100: numeroOuAusente(linha.sodio_100),
         grupoNova: numeroOuAusente(linha.grupo_nova),

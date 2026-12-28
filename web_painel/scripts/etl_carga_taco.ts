@@ -30,6 +30,11 @@
  * Fibra e sódio só são escritos em itens `fonte = 'taco'` presentes no arquivo;
  * os demais ficam nulos (não se inventa valor).
  *
+ * Macros nulos no arquivo = a fonte não informa ("*"): nunca viram 0. Numa
+ * linha já existente, o nulo só substitui o antigo "tudo zero" (erro da
+ * geração original do arquivo); valor preenchido no Painel é preservado.
+ * "NA" (sal) e "Tr" continuam 0.
+ *
  * `embedding` nunca aparece no payload de insert — fica NULL, pronto para
  * `seed_food_embeddings.ts` processar depois.
  *
@@ -54,10 +59,10 @@ const TAMANHO_LOTE = 200;
 
 interface AlimentoTaco {
   nome: string;
-  calorias: number;
-  proteinas: number;
-  carboidratos: number;
-  gorduras: number;
+  calorias: number | null;
+  proteinas: number | null;
+  carboidratos: number | null;
+  gorduras: number | null;
   categoria: string;
   fibra: number | string;
   sodio: number | string;
@@ -168,6 +173,29 @@ async function main() {
       }),
     );
   }
+
+  // Desfaz o "tudo zero" dos itens que a fonte não informa.
+  const semMacros = new Set(todos.filter((a) => a.calorias === null).map((a) => a.nome));
+  let anulados = 0;
+  for (const e of existentes.filter((x) => x.fonte === 'taco' && semMacros.has(x.nome_taco))) {
+    const { data, error } = await admin
+      .from('alimentos_referencia')
+      .update({
+        calorias_kcal_100g: null,
+        proteinas_g_100g: null,
+        carboidratos_g_100g: null,
+        gorduras_g_100g: null,
+      })
+      .eq('id', e.id)
+      .eq('calorias_kcal_100g', 0)
+      .eq('proteinas_g_100g', 0)
+      .eq('carboidratos_g_100g', 0)
+      .eq('gorduras_g_100g', 0)
+      .select('id');
+    if (error) throw new Error(`anular macros de ${e.nome_taco}: ${error.message}`);
+    anulados += data.length;
+  }
+  console.log(`Macros sem dado na fonte: ${semMacros.size} no arquivo, ${anulados} linha(s) passaram de 0 para nulo.`);
 
   console.log(`Concluído: ${novos.length} inserido(s), ${existentes.length} atualizado(s).`);
   if (novos.length > 0) console.log('Próximo passo manual: npm run seed:food-embeddings.');
