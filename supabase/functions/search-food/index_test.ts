@@ -43,6 +43,7 @@ function fakeSupabaseAdmin(options: {
   usuarioAutenticado?: string | null;
   resultadosRpc?: AlimentoEncontrado[];
   erroRpc?: string;
+  porApelido?: Record<string, AlimentoEncontrado[]>;
 }): {
   admin: SupabaseAdminLike;
   chamadasRpc: Array<{ fn: string; params: Record<string, unknown> }>;
@@ -74,6 +75,10 @@ function fakeSupabaseAdmin(options: {
       return {
         select(_columns: string) {
           return {
+            // deno-lint-ignore require-await
+            async contains(_column: string, values: string[]) {
+              return { data: options.porApelido?.[values[0]] ?? [], error: null };
+            },
             // deno-lint-ignore require-await
             async eq(_column: string, _value: string) {
               return { data: [], error: null };
@@ -445,3 +450,35 @@ Deno.test('temMacros: alimento sem energia na fonte não é oferecido; zero é d
   assertEquals(temMacros({ ...ARROZ, calorias_kcal_100g: 0 }), true);
   assertEquals(temMacros({ ...ARROZ, calorias_kcal_100g: null }), false);
 });
+
+function alimento(nome: string): AlimentoEncontrado {
+  return {
+    id: nome, nome_taco: nome, aliases: [], calorias_kcal_100g: 100, proteinas_g_100g: 1,
+    carboidratos_g_100g: 1, gorduras_g_100g: 1, fibra_100: null, sodio_100: null,
+    grupo_nova: null, grupo_fao: null, similarity: 0.5,
+  };
+}
+
+for (const [termo, chave, nome] of [
+  ['arroz', 'arroz', 'Arroz, tipo 1, cozido'],
+  ['arroz cru', 'arroz cru', 'Arroz, tipo 1, cru'],
+  ['Feijão', 'feijao', 'Feijão, carioca, cozido'],
+  ['feijoada', 'feijoada', 'Feijoada'],
+]) {
+  Deno.test(`apelido exato "${termo}" responde sem cache nem semântica`, async () => {
+    const { admin, chamadasRpc } = fakeSupabaseAdmin({
+      usuarioAutenticado: USUARIO,
+      porApelido: { [chave]: [alimento(nome)] },
+    });
+    const handler = createHandler({
+      supabaseAdmin: admin,
+      chamarEmbedding: () => Promise.reject(new Error('não deveria chamar o Gemini')),
+    });
+
+    const resposta = await handler(requisicao({ query: termo }));
+
+    assertEquals(resposta.status, 200);
+    assertEquals((await resposta.json()).results[0].nome_taco, nome);
+    assertEquals(chamadasRpc.length, 0);
+  });
+}

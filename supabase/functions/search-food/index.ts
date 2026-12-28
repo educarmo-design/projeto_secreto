@@ -195,6 +195,9 @@ export function criarChamadorEmbeddingReal(apiKey: string, timeoutMs = TIMEOUT_E
 // ============================================================================
 type ErroSupabase = { message: string } | null;
 
+const COLUNAS_ALIMENTO =
+  'id, nome_taco, aliases, calorias_kcal_100g, proteinas_g_100g, carboidratos_g_100g, gorduras_g_100g, fibra_100, sodio_100, grupo_nova, grupo_fao, categoria_consumo, unidade_medida_padrao';
+
 /** Falso quando a fonte não informa energia/macros (o app não aceita nulo). */
 export function temMacros(a: {
   calorias_kcal_100g: unknown;
@@ -235,6 +238,7 @@ export interface SupabaseAdminLike {
   from(table: string): {
     select(columns: string): {
       eq(column: string, value: string): Promise<{ data: unknown[] | null; error: ErroSupabase }>;
+      contains(column: string, values: string[]): Promise<{ data: unknown[] | null; error: ErroSupabase }>;
       in(column: string, values: string[]): Promise<{ data: unknown[] | null; error: ErroSupabase }>;
     };
     insert(data: unknown): Promise<{ data: unknown | null; error: ErroSupabase }>;
@@ -329,6 +333,19 @@ export function createHandler(deps: HandlerDeps = {}) {
     try {
       const termoNormalizado = normalizarTermoBusca(requisicao.query);
 
+      // Etapa 0: apelido exato de UM só alimento vale mais que cache/semântica
+      // (o cache guardava "arroz" -> arroz cru). Empate segue o fluxo normal.
+      const { data: porApelido, error: erroApelido } = await admin
+        .from('alimentos_referencia')
+        .select(COLUNAS_ALIMENTO)
+        .contains('aliases', [termoNormalizado.trim()]);
+      if (erroApelido) {
+        console.warn(`⚠️ Erro ao consultar apelidos: ${erroApelido.message} — continuando`);
+      } else if (porApelido?.length === 1 && temMacros(porApelido[0] as AlimentoEncontrado)) {
+        const alimento = { ...(porApelido[0] as AlimentoEncontrado), similarity: 1.0 };
+        return jsonResponse({ results: [alimento], cache_hit: false }, 200);
+      }
+
       // Etapa 1: Consultar cache de sinônimos
       console.log(`🔍 Buscando "${requisicao.query}" no cache...`);
       const { data: cacheData, error: erroCache } = await admin
@@ -350,9 +367,7 @@ export function createHandler(deps: HandlerDeps = {}) {
         // Buscar os dados completos do alimento para retornar
         const { data: alimentoData, error: erroAlimento } = await admin
           .from('alimentos_referencia')
-          .select(
-            'id, nome_taco, aliases, calorias_kcal_100g, proteinas_g_100g, carboidratos_g_100g, gorduras_g_100g, fibra_100, sodio_100, grupo_nova, grupo_fao, categoria_consumo, unidade_medida_padrao',
-          )
+          .select(COLUNAS_ALIMENTO)
           .eq('id', alimento_id);
 
         // Alimento sem energia na fonte não é oferecido (cai na busca semântica).

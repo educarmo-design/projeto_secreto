@@ -1608,13 +1608,17 @@ function arredondar(valor: number, casas: number): number {
 const TERMOS_LIQUIDO = [
   'suco', 'leite', 'agua', 'refrigerante', 'cafe', 'cha', 'smoothie',
   'achocolatado', 'caldo de cana', 'cerveja', 'vinho', 'vitamina de fruta',
+  'cafezinho', 'chazinho', 'leitinho', 'aguardente',
 ];
+
+/// Palavra inteira (plural com "s" incluído): por substring, "cha" casava
+/// "charque", "chantilly" e "bolacha".
+const REGEX_LIQUIDO = new RegExp(`(^|[^a-z0-9])(${TERMOS_LIQUIDO.join('|')})s?($|[^a-z0-9])`);
 
 /// `normalizarTexto` já tira acento/caixa — a lista acima só precisa das
 /// formas sem acento ("agua", não "água") pra casar as duas.
-function pareceLiquido(texto: string): boolean {
-  const normalizado = normalizarTexto(texto);
-  return TERMOS_LIQUIDO.some((termo) => normalizado.includes(termo));
+export function pareceLiquido(texto: string): boolean {
+  return REGEX_LIQUIDO.test(normalizarTexto(texto));
 }
 
 function ehCategoriaLiquida(categoria: string | undefined): boolean {
