@@ -44,3 +44,6 @@ Sem duplicatas nos 6. Carga 2x: 4 linhas anuladas na 1ª, 0 na 2ª.
 
 ## Como testar (app recompilado)
 Registrar por texto "coco verde" ou "leite": aparece "Sem dado nutricional na fonte". "Copo de leite" casa com "Leite, integral" e pede a quantidade em ml.
+
+## Mesclagem (decisao 96)
+PR #36 mesclado em `main` por autorizacao do fundador (28/12/2026), sem force push. Sozinho ele deixa o item sem dado virar 0 kcal ao "Resolver"; a correcao esta no PR #37, mesclado em seguida.

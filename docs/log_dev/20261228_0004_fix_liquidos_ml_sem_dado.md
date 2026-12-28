@@ -40,3 +40,6 @@ Achados na mesma auditoria: o registro salvo não guardava a unidade (favorita/r
 
 ## Como testar
 Recompilar desta branch. Por texto: "1 copo de leite" (200 ml, 122 kcal); "1 copo de suco de uva" (ml); "coco verde" (sem dado, sem botão Resolver). Apagar os dois registros de teste com 0 kcal.
+
+## Mesclagem (decisao 96)
+PR #37 mesclado em `main` por autorizacao do fundador (28/12/2026), depois do #36, sem force push. O teste no aparelho segue pendente.
