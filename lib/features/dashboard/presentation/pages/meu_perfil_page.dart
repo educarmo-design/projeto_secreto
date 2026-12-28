@@ -4,6 +4,7 @@ import '../../../../core/i18n/i18n_manager.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../auth/presentation/controllers/cadastro_controller.dart';
 import '../../../vinculos/data/models/vinculo_ativo_model.dart';
+import '../../../vinculos/data/services/manage_professional_link_gateway_service.dart';
 import '../../../vinculos/data/services/vinculos_service.dart';
 import '../../data/repositories/perfil_usuario_repository.dart';
 
@@ -31,6 +32,9 @@ enum _CargaStatus { carregando, sucesso, erro }
 /// a lista de profissionais vinculados continuam somente leitura — não há
 /// caminho de escrita para nenhum dos três nesta tela.
 ///
+/// R39 (v9.2.1, 5.1.1) abriu UMA exceção: o paciente revoga um vínculo ativo
+/// daqui, via `manage-professional-link` (`encerrar_vinculo`).
+///
 /// Mesmo padrão de [PerfilUsuarioPage]: `StatefulWidget` + repositório
 /// injetável em teste, `enum _CargaStatus`, `Form`+botão Salvar cru
 /// (Regra 14).
@@ -40,10 +44,16 @@ class MeuPerfilPage extends StatefulWidget {
     PerfilUsuarioRepository? repository,
     VinculosService? vinculosService,
     CadastroController? cepController,
-  })  : _repository = repository,
+    ManageProfessionalLinkGatewayService? gateway,
+    Map<String, String> Function()? authHeadersProvider,
+  })  : _gateway = gateway,
+        _authHeadersProvider = authHeadersProvider,
+        _repository = repository,
         _vinculosService = vinculosService,
         _cepController = cepController;
 
+  final ManageProfessionalLinkGatewayService? _gateway;
+  final Map<String, String> Function()? _authHeadersProvider;
   final PerfilUsuarioRepository? _repository;
   final VinculosService? _vinculosService;
 
@@ -58,6 +68,8 @@ class MeuPerfilPage extends StatefulWidget {
 }
 
 class _MeuPerfilPageState extends State<MeuPerfilPage> {
+  late final ManageProfessionalLinkGatewayService _gateway =
+      widget._gateway ?? ManageProfessionalLinkGatewayService();
   late final PerfilUsuarioRepository _repository =
       widget._repository ?? PerfilUsuarioRepository();
   late final VinculosService _vinculosService =
@@ -86,6 +98,7 @@ class _MeuPerfilPageState extends State<MeuPerfilPage> {
 
   _CargaStatus _status = _CargaStatus.carregando;
   bool _salvando = false;
+  String? _revogandoVinculoId;
   PerfilContaResumo? _perfilConta;
   List<VinculoAtivoModel> _vinculosAtivos = const [];
 
@@ -234,6 +247,64 @@ class _MeuPerfilPageState extends State<MeuPerfilPage> {
 
   String _nomeExibicaoVinculo(VinculoAtivoModel vinculo) =>
       vinculo.profissionalNickname ?? i18n.tr('vinculos.invited_by_generic');
+
+  Future<void> _revogar(VinculoAtivoModel vinculo) async {
+    final nome = _nomeExibicaoVinculo(vinculo);
+    final confirmar = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(i18n.tr('meu_perfil.revogar_confirmar_titulo')),
+        content: Text(i18n.tr('meu_perfil.revogar_confirmar_corpo', params: {'nome': nome})),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(i18n.tr('vinculos.cancel')),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(i18n.tr('meu_perfil.revogar_botao')),
+          ),
+        ],
+      ),
+    );
+    if (confirmar != true || !mounted) return;
+
+    setState(() => _revogandoVinculoId = vinculo.vinculoId);
+    String? erro;
+    try {
+      final resultado = await _gateway.executar(
+        acao: AcaoVinculoPaciente.revogar,
+        vinculoId: vinculo.vinculoId,
+        authHeaders: (widget._authHeadersProvider ??
+            ManageProfessionalLinkGatewayService.authHeadersDaSessao)(),
+      );
+      if (!resultado.success) erro = resultado.errorMessage ?? '';
+    } catch (e) {
+      erro = e.toString();
+    }
+    if (!mounted) return;
+
+    setState(() {
+      _revogandoVinculoId = null;
+      // Só sai da lista depois que o servidor confirma.
+      if (erro == null) {
+        _vinculosAtivos =
+            _vinculosAtivos.where((v) => v.vinculoId != vinculo.vinculoId).toList();
+      }
+    });
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            erro == null
+                ? i18n.tr('meu_perfil.revogar_sucesso', params: {'nome': nome})
+                : i18n.tr('meu_perfil.revogar_erro', params: {'erro': erro}),
+          ),
+          backgroundColor: erro == null ? AppColors.success : AppColors.error,
+        ),
+      );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -438,16 +509,41 @@ class _MeuPerfilPageState extends State<MeuPerfilPage> {
     }
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Text(
+          i18n.tr('meu_perfil.vinculos_aviso'),
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic),
+        ),
+        const SizedBox(height: 8),
         for (final vinculo in _vinculosAtivos)
           Card(
             margin: const EdgeInsets.only(bottom: 8),
-            child: ListTile(
-              leading: const Icon(Icons.medical_services_outlined),
-              title: Text(_nomeExibicaoVinculo(vinculo)),
-              subtitle: vinculo.tipoProfissional == null
-                  ? null
-                  : Text(i18n.tr('vinculos.professional_type.${vinculo.tipoProfissional}')),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.medical_services_outlined),
+                  title: Text(_nomeExibicaoVinculo(vinculo)),
+                  subtitle: vinculo.tipoProfissional == null
+                      ? null
+                      : Text(i18n.tr('vinculos.professional_type.${vinculo.tipoProfissional}')),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 8, bottom: 8),
+                  child: _revogandoVinculoId == vinculo.vinculoId
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : TextButton(
+                          // Uma revogação por vez.
+                          onPressed: _revogandoVinculoId == null ? () => _revogar(vinculo) : null,
+                          child: Text(i18n.tr('meu_perfil.revogar_botao')),
+                        ),
+                ),
+              ],
             ),
           ),
       ],

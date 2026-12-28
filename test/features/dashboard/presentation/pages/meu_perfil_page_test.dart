@@ -8,6 +8,7 @@ import 'package:atleta_gamificacao/features/auth/presentation/controllers/cadast
 import 'package:atleta_gamificacao/features/dashboard/data/repositories/perfil_usuario_repository.dart';
 import 'package:atleta_gamificacao/features/dashboard/presentation/pages/meu_perfil_page.dart';
 import 'package:atleta_gamificacao/features/vinculos/data/models/vinculo_ativo_model.dart';
+import 'package:atleta_gamificacao/features/vinculos/data/services/manage_professional_link_gateway_service.dart';
 import 'package:atleta_gamificacao/features/vinculos/data/services/vinculos_service.dart';
 
 class _MockRepository extends Mock implements PerfilUsuarioRepository {}
@@ -19,8 +20,8 @@ class _MockHttpClient extends Mock implements http.Client {}
 /// RELATÓRIO 20261016_0005 (Tela de Perfil, item 1) + RELATÓRIO
 /// 20261016_0009 (paridade — telefone/endereço completo + ViaCEP).
 /// Restrição da tarefa: email/tipo de perfil/vínculos nunca editáveis
-/// aqui — nenhum teste deste arquivo exercita um caminho de escrita para
-/// eles. `CadastroController` é SEMPRE injetado com um `http.Client`
+/// aqui. A única exceção é revogar um vínculo ativo (R39).
+/// `CadastroController` é SEMPRE injetado com um `http.Client`
 /// mockado (nunca o real) — nenhum teste aqui faz uma chamada de rede de
 /// verdade pro ViaCEP.
 void main() {
@@ -48,9 +49,11 @@ void main() {
     when(() => httpClient.get(any())).thenAnswer((_) async => http.Response('{"erro": true}', 200));
   });
 
-  Widget criarApp() {
+  Widget criarApp({ManageProfessionalLinkGatewayService? gateway}) {
     return MaterialApp(
       home: MeuPerfilPage(
+        gateway: gateway,
+        authHeadersProvider: () => const {'Authorization': 'Bearer teste'},
         repository: repository,
         vinculosService: vinculosService,
         cepController: cepController,
@@ -131,6 +134,53 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('dra_ana'), findsOneWidget);
+  });
+
+  group('revogar acesso (R39)', () {
+    Future<void> abrirEConfirmar(WidgetTester tester, http.Response resposta) async {
+      when(() => repository.buscarPerfilConta()).thenAnswer(
+        (_) async => const PerfilContaResumo(email: 'atleta@teste.com', ehProfissional: false),
+      );
+      when(() => vinculosService.carregarVinculosAtivos()).thenAnswer(
+        (_) async => const [
+          VinculoAtivoModel(vinculoId: 'v1', profissionalId: 'p1', profissionalNickname: 'dra_ana'),
+        ],
+      );
+      when(() => httpClient.post(any(), headers: any(named: 'headers'), body: any(named: 'body')))
+          .thenAnswer((_) async => resposta);
+
+      await tester.pumpWidget(
+        criarApp(gateway: ManageProfessionalLinkGatewayService(httpClient: httpClient)),
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.widgetWithText(TextButton, 'Revogar acesso'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, 'Revogar acesso'));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(of: find.byType(AlertDialog), matching: find.text('Revogar acesso')),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('confirmado, chama encerrar_vinculo e tira o profissional da lista', (tester) async {
+      await abrirEConfirmar(tester, http.Response('{}', 200));
+
+      final corpo = verify(
+        () => httpClient.post(any(), headers: any(named: 'headers'), body: captureAny(named: 'body')),
+      ).captured.single as String;
+      expect(corpo, contains('"acao":"encerrar_vinculo"'));
+      expect(corpo, contains('"vinculo_id":"v1"'));
+      expect(find.text('dra_ana'), findsNothing);
+      expect(find.text('Acesso de dra_ana revogado.'), findsOneWidget);
+    });
+
+    testWidgets('erro do servidor aparece e o vínculo continua na lista', (tester) async {
+      await abrirEConfirmar(tester, http.Response('{"error": "falhou"}', 500));
+
+      expect(find.text('dra_ana'), findsOneWidget);
+      expect(find.textContaining('falhou'), findsOneWidget);
+    });
   });
 
   testWidgets('sem vínculo ativo, mostra o empty state', (tester) async {

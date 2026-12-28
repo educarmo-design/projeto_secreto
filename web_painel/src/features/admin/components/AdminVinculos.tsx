@@ -21,7 +21,7 @@ interface Vinculo {
 type EstadoTela = 'carregando' | 'sucesso' | 'erro';
 
 const ROTULO_STATUS: Record<StatusVinculo, string> = {
-  pendente: 'Pendente',
+  pendente: 'Aguardando aceite',
   ativo: 'Ativo',
   em_carencia: 'Em carência',
   encerrado: 'Encerrado',
@@ -40,14 +40,15 @@ const COR_STATUS: Record<StatusVinculo, string> = {
  * (`20260811230000_n06_escrita_admin_alimentos_e_vinculos.sql`) — nome dos
  * dois lados decifrado server-side, nenhuma chave PGP chega aqui.
  *
- * "Aprovar"/"Encerrar" chamam RPCs dedicadas
- * (`admin_aprovar_vinculo`/`admin_encerrar_vinculo`), não um `.update()`
- * direto: `vinculos_profissional_paciente` não tem NENHUMA policy de UPDATE
- * para `authenticated` (os dois lados do vínculo encerram/aceitam via Edge
- * Function `manage-professional-link`, que roda com `service_role`) — as
- * RPCs replicam a mesma regra de negócio (fim_carencia de 30 dias ao
- * encerrar, data_inicio = hoje ao aprovar) e são a ÚNICA porta de escrita
- * em SQL direto nesta tabela, restrita a admin.
+ * "Encerrar" chama a RPC `admin_encerrar_vinculo`, não um `.update()` direto:
+ * `vinculos_profissional_paciente` não tem NENHUMA policy de UPDATE para
+ * `authenticated` (os dois lados encerram via Edge Function
+ * `manage-professional-link`). A RPC replica a mesma regra (fim_carencia de
+ * 30 dias) e é restrita a admin.
+ *
+ * NÃO há "Aprovar": o aceite de um vínculo pendente é exclusivo do paciente,
+ * pelo app (Documento Mestre v9.2.1, 7.4 — R39). `admin_aprovar_vinculo`
+ * foi desativada no banco.
  */
 export function AdminVinculos() {
   const [estado, setEstado] = useState<EstadoTela>('carregando');
@@ -87,24 +88,6 @@ export function AdminVinculos() {
       })),
     );
     setEstado('sucesso');
-  }
-
-  async function aprovar(vinculo: Vinculo) {
-    setIdsEmAcao((atual) => new Set(atual).add(vinculo.id));
-    const { error } = await supabase.rpc('admin_aprovar_vinculo', { p_vinculo_id: vinculo.id });
-    setIdsEmAcao((atual) => {
-      const proximo = new Set(atual);
-      proximo.delete(vinculo.id);
-      return proximo;
-    });
-
-    if (error) {
-      setToast({ variant: 'error', text: `Não foi possível aprovar: ${error.message}` });
-      return;
-    }
-
-    setToast({ variant: 'success', text: 'Vínculo aprovado.' });
-    void carregar();
   }
 
   async function encerrar(vinculo: Vinculo) {
@@ -194,16 +177,6 @@ export function AdminVinculos() {
                       </td>
                       <td className="px-4 py-3 text-right">
                         <div className="flex justify-end gap-2">
-                          {vinculo.status === 'pendente' && (
-                            <button
-                              type="button"
-                              disabled={emAcao}
-                              onClick={() => void aprovar(vinculo)}
-                              className="rounded-lg bg-clinical-primary px-3 py-1.5 text-xs font-medium text-white transition hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
-                            >
-                              Aprovar
-                            </button>
-                          )}
                           {vinculo.status !== 'encerrado' && (
                             <button
                               type="button"

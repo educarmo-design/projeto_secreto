@@ -60,13 +60,10 @@ void main() {
     expect(find.text('dra_ana deseja acompanhar você'), findsOneWidget);
     expect(find.text('Nutricionista'), findsOneWidget);
     expect(find.text('Sem envio de treino ao Garmin'), findsOneWidget);
-    expect(
-      find.text(
-        'Ao aceitar, este profissional terá acesso aos seus exames e métricas diárias. '
-        'Você pode revogar esse acesso quando quiser.',
-      ),
-      findsOneWidget,
-    );
+    // R39: o aviso precisa dizer leitura, escrita e que é tudo ou nada.
+    for (final trecho in ['medicamentos', 'alergias', 'Registrar e alterar', 'tudo ou nada', 'Meu Perfil']) {
+      expect(find.textContaining(trecho), findsOneWidget);
+    }
     expect(find.text('Aceitar'), findsOneWidget);
     expect(find.text('Recusar'), findsOneWidget);
   });
