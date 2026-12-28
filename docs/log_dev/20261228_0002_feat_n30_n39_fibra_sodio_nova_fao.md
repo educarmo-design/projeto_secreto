@@ -47,3 +47,6 @@ Seis itens sem caloria na fonte estão gravados com **0 kcal e 0 macros**: Leite
 1. Recompilar o app da branch (`--dart-define-from-file=config_local.json`).
 2. Registrar um prato (ex.: arroz, feijão, frango): o resumo aparece no fim da lista.
 3. Confirmar e abrir o dashboard: o card "consumo × meta" mostra o total do dia.
+
+## Mesclagem (decisao 96)
+PR #35 mesclado em `main` por autorizacao do fundador (28/12/2026), sem force push. A classificacao NOVA/FAO segue sem amostragem humana e o teste no aparelho segue pendente.
