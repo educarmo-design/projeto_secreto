@@ -78,6 +78,13 @@ function fakeSupabaseAdmin(options: {
             async eq(_column: string, _value: string) {
               return { data: [], error: null };
             },
+            // deno-lint-ignore require-await
+            async in(_column: string, ids: string[]) {
+              return {
+                data: ids.map((id) => ({ id, categoria_consumo: 'liquido_frio', unidade_medida_padrao: 'ml' })),
+                error: null,
+              };
+            },
           };
         },
         // deno-lint-ignore require-await
@@ -205,9 +212,11 @@ Deno.test('caminho feliz: devolve os resultados da RPC com status 200', async ()
   const corpo = await resposta.json();
 
   assertEquals(resposta.status, 200);
-  assertEquals(corpo.results, [ARROZ]);
+  assertEquals(corpo.results, [{ ...ARROZ, categoria_consumo: 'liquido_frio', unidade_medida_padrao: 'ml' }]);
   assertEquals(chamadasRpc.length, 1);
   assertEquals(chamadasRpc[0].fn, 'match_alimentos');
+  // A unidade vem do catálogo, mesmo na busca semântica.
+  assertEquals(corpo.results[0].unidade_medida_padrao, 'ml');
 });
 
 Deno.test('chama match_alimentos com o embedding serializado como string (literal do pgvector)', async () => {

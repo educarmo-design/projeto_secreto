@@ -5,6 +5,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../data/models/favorita_model.dart';
 import '../../data/models/prato_refeicao_extracao_model.dart';
 import '../../data/repositories/favoritas_repository.dart';
+import '../../data/models/unidade_medida.dart';
 import '../controllers/confirmacao_prato_controller.dart';
 import '../widgets/perfil_nutricional_resumo.dart';
 import '../widgets/dialogo_nome_tipo_favorita.dart';
@@ -21,13 +22,8 @@ import '../widgets/dialogo_nome_tipo_favorita.dart';
 /// quanto [_ItemNaoReconhecidoTile] (item pendente,
 /// [ItemPratoNaoReconhecidoModel]) precisam da MESMA decisão — os dois
 /// tipos carregam os mesmos 2 campos, só não compartilham uma classe-base.
-String _unidadeParaCategoria({String? unidadeMedidaPadrao, String? categoriaConsumo}) {
-  if (unidadeMedidaPadrao == 'ml') return 'ml';
-  if (categoriaConsumo == 'liquido_frio' || categoriaConsumo == 'liquido_quente') {
-    return 'ml';
-  }
-  return 'g';
-}
+String _unidadeParaCategoria({String? unidadeMedidaPadrao, String? categoriaConsumo}) =>
+    unidadeDeMedida(unidadeMedidaPadrao: unidadeMedidaPadrao, categoriaConsumo: categoriaConsumo);
 
 /// Identifica que esta tela está editando o CONTEÚDO de uma favorita já
 /// salva (RELATÓRIO 20260823 — 2º gap encontrado pelo fundador testando:
@@ -908,7 +904,8 @@ class _ItemNaoReconhecidoTile extends StatelessWidget {
   final ItemPratoNaoReconhecidoModel item;
   final ConfirmacaoPratoController controller;
 
-  bool get _podeResolverManualmente => item.alimentoCasado != null;
+  // Sem macros não há o que resolver: o item só informa "sem dado".
+  bool get _podeResolverManualmente => item.alimentoCasado != null && item.caloriasKcal100g != null;
 
   Future<void> _mostrarDialogoResolver(BuildContext context) async {
     final medidas = item.medidasDisponiveis ?? const [];

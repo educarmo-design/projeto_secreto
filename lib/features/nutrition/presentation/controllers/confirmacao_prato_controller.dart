@@ -5,6 +5,7 @@ import '../../../../core/i18n/i18n_manager.dart';
 import '../../data/models/favorita_model.dart' show TipoRefeicao;
 import '../../data/models/perfil_nutricional.dart';
 import '../../data/models/prato_refeicao_extracao_model.dart';
+import '../../data/models/unidade_medida.dart';
 import '../../data/repositories/coleta_diaria_repository.dart';
 
 /// Só liga a exposição do erro real na própria tela — mesmo helper (e mesma
@@ -318,9 +319,10 @@ class ConfirmacaoPratoController extends ValueNotifier<ConfirmacaoPratoState> {
   /// só por isso (mesmo padrão já registrado em `_podeExibirDetalheTecnico`
   /// no topo deste arquivo).
   String _unidadeParaItemNaoReconhecido(ItemPratoNaoReconhecidoModel item) {
-    if (item.unidadeMedidaPadrao == 'ml') return 'ml';
-    if (item.categoriaConsumo == 'liquido_frio' || item.categoriaConsumo == 'liquido_quente') return 'ml';
-    return 'g';
+    return unidadeDeMedida(
+      unidadeMedidaPadrao: item.unidadeMedidaPadrao,
+      categoriaConsumo: item.categoriaConsumo,
+    );
   }
 
   void _promoverItemResolvido(
@@ -328,10 +330,17 @@ class ConfirmacaoPratoController extends ValueNotifier<ConfirmacaoPratoState> {
     required double gramas,
     required String medidaTexto,
   }) {
-    final caloriasKcal100g = item.caloriasKcal100g ?? 0;
-    final proteinasG100g = item.proteinasG100g ?? 0;
-    final carboidratosG100g = item.carboidratosG100g ?? 0;
-    final gordurasG100g = item.gordurasG100g ?? 0;
+    final caloriasKcal100g = item.caloriasKcal100g;
+    final proteinasG100g = item.proteinasG100g;
+    final carboidratosG100g = item.carboidratosG100g;
+    final gordurasG100g = item.gordurasG100g;
+    // Sem dado não se resolve: calcular daria 0 kcal (regra 23).
+    if (caloriasKcal100g == null ||
+        proteinasG100g == null ||
+        carboidratosG100g == null ||
+        gordurasG100g == null) {
+      return;
+    }
 
     final modelo = ItemPratoExtraidoModel(
       nomeCasado: item.alimentoCasado ?? item.nome,
@@ -402,6 +411,11 @@ class ConfirmacaoPratoController extends ValueNotifier<ConfirmacaoPratoState> {
                 if (item.sodioMg != null) 'sodio_mg': item.sodioMg,
                 if (item.original.grupoNova != null) 'grupo_nova': item.original.grupoNova,
                 if (item.original.grupoFao != null) 'grupo_fao': item.original.grupoFao,
+                // Sem isto, favorita/refeição reaberta voltaria em g.
+                if (item.original.categoriaConsumo != null)
+                  'categoria_consumo': item.original.categoriaConsumo,
+                if (item.original.unidadeMedidaPadrao != null)
+                  'unidade_medida_padrao': item.original.unidadeMedidaPadrao,
                 'confianca': item.original.confianca,
               })
           .toList(),
