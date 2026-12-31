@@ -1090,6 +1090,12 @@
     "meta_label": "Sua meta: manter a sequência e completar seus registros diários"
   },
 
+  "descoberta": {
+    "rotulo": "Sua descoberta mais recente · {{data}}",
+    "erro": "Não foi possível carregar sua descoberta.",
+    "tentar_novamente": "Tentar de novo"
+  },
+
   "errors": {
     "network_error": "Erro de conexão",
     "server_error": "Erro do servidor",

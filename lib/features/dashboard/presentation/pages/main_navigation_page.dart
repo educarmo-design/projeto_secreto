@@ -6,6 +6,7 @@ import '../../../../core/i18n/i18n_manager.dart';
 import '../../../../core/router/ui_profile_switcher.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/senior_theme.dart';
+import '../../../descobertas/presentation/widgets/descoberta_card.dart';
 import '../../../gamification/models/gamification_models.dart';
 import '../../../gamification/repositories/gamification_repository.dart';
 import '../../../intelligence/data/repositories/recommendations_repository.dart';
@@ -482,23 +483,30 @@ class _DynamicDashboardHome extends StatelessWidget {
 
     final visiveis = layoutAtual.visiveisEmOrdem;
     if (visiveis.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Text(
-            i18n.tr('dashboard.customize_panel_empty_state'),
-            textAlign: TextAlign.center,
-            style: Theme.of(context)
-                .textTheme
-                .bodyMedium
-                ?.copyWith(color: AppColors.mutedText),
+      return ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          const DescobertaCard(),
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: Text(
+              i18n.tr('dashboard.customize_panel_empty_state'),
+              textAlign: TextAlign.center,
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyMedium
+                  ?.copyWith(color: AppColors.mutedText),
+            ),
           ),
-        ),
+        ],
       );
     }
 
     return ReorderableListView.builder(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+      // Motor de Descobertas: fixo no topo, fora do catálogo arrastável; sem
+      // descoberta, o cartão não ocupa espaço.
+      header: const DescobertaCard(),
       itemCount: visiveis.length,
       onReorderItem: onReorder,
       itemBuilder: (context, index) {
