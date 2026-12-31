@@ -43,3 +43,6 @@ Deno: extract-metric-photo 147, search-food 23. Simulação com o catálogo de p
 
 ## Como testar
 Não precisa recompilar. Registrar "arroz", "feijao", "chá" e conferir nome, unidade e calorias.
+
+## Mesclagem (decisao 96)
+PR #38 mesclado em `main` por autorizacao do fundador (31/12/2026), sem force push. O teste no aparelho segue pendente.
