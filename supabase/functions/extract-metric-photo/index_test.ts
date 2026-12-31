@@ -15,7 +15,7 @@
 //       rede (fetch), GEMINI_API_KEY e banco nunca são tocados.
 
 import { assertEquals, assertAlmostEquals, assertNotEquals, assertStringIncludes } from '@std/assert';
-import { macrosDaLinha,
+import { pareceLiquido, macrosDaLinha,
   avaliarLeitura,
   avaliarLeituraBalanca,
   avaliarLeituraPressao,
@@ -2558,4 +2558,39 @@ Deno.test('calcularPrato: líquidos saem em ml; sem dado também informa a unida
     [{ ...leite, semDadoNutricional: true }],
   );
   assertEquals(itensNaoReconhecidos[0].unidadeMedidaPadrao, 'ml');
+});
+
+Deno.test('líquido é palavra inteira: chá sim; charque, chantilly, chamuça e chapa não', () => {
+  for (const sim of ['chá', 'cha', 'xícara de chá', 'Chá, mate', 'chazinho', 'sucos', 'água de coco']) {
+    assertEquals(pareceLiquido(sim), true, sim);
+  }
+  for (const nao of ['charque', 'chantilly', 'chamuça', 'chapa', 'bolacha', 'pão na chapa']) {
+    assertEquals(pareceLiquido(nao), false, nao);
+  }
+});
+
+Deno.test('arroz, arroz cru, feijao e feijoada casam com a linha certa (apelidos pós-migration)', () => {
+  const linha = (nomeTaco: string, aliases: string[]): AlimentoCatalogo => ({
+    ...CATALOGO_TESTE[0],
+    id: nomeTaco,
+    nomeTaco,
+    aliases,
+  });
+  const catalogo = [
+    linha('Arroz, tipo 1, cozido', ['arroz', 'arroz branco', 'arroz cozido']),
+    linha('Arroz, tipo 1, cru', ['arroz cru']),
+    linha('Arroz, tipo 2, cozido', ['arroz tipo 2']),
+    linha('Feijão, carioca, cozido', ['feijao', 'feijao cozido']),
+    linha('Feijão, preto, cozido', ['feijao preto']),
+    linha('Feijoada', ['feijoada']),
+  ];
+  for (const [termo, nome] of [
+    ['arroz', 'Arroz, tipo 1, cozido'],
+    ['arroz cru', 'Arroz, tipo 1, cru'],
+    ['feijao', 'Feijão, carioca, cozido'],
+    ['feijão', 'Feijão, carioca, cozido'],
+    ['feijoada', 'Feijoada'],
+  ]) {
+    assertEquals(encontrarAlimento(catalogo, termo)?.nomeTaco, nome, termo);
+  }
 });
