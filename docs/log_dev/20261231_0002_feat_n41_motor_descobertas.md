@@ -56,3 +56,5 @@ App: `lib/features/descobertas/`, `main_navigation_page.dart`, i18n `descoberta.
 1. Recompilar o app da branch (`--dart-define-from-file=config_local.json`).
 2. Entrar como atleta1000: o cartão aparece no topo do painel.
 3. Fechar e reabrir: o mesmo cartão, sem segunda publicação no dia.
+
+Mesclagem (decisao 96): PR #40 mesclado em `main` em 2027-01-01 por autorizacao do fundador. Teste no aparelho continua pendente.
