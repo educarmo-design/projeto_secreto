@@ -44,3 +44,5 @@ Não passam: SON-401, SON-202, SON-201, SON-301, PAS-201 (abaixo do limiar); PAS
 
 ## Como testar
 Abrir o app (build com o PR #40) como atleta1000: o cartão deve mostrar "Suas noites variam bastante". No máximo uma descoberta nova por dia (UTC).
+
+Mesclagem (decisao 96): PR #41 mesclado em `main` em 2027-01-01 por autorizacao do fundador.
