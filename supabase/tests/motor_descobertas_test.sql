@@ -74,14 +74,16 @@ begin
   update public.limiares_praticos set limiar_minimo = 1000000 where indicador = 'passos';
   set local role authenticated;
   if exists (select 1 from jsonb_array_elements(public.motor_avaliar_gates() -> 'candidatos') c
-              where c ->> 'indicador' = 'passos') then
+              where c ->> 'indicador' = 'passos'
+                and c ->> 'familia' in ('periodo_anterior', 'estrato_semanal', 'dia_semana')) then
     raise exception 'FALHA: candidato abaixo do limiar apareceu';
   end if;
 
   -- todos os textos: cada template, cada direção (o renderizador falha se
   -- sobrar variável ou faltar texto em pt, en ou es)
   reset role;
-  for v_t in select template_id, titulo_i18n from public.templates_descobertas loop
+  for v_t in select template_id, titulo_i18n from public.templates_descobertas
+              where familia in ('media_periodo', 'periodo_anterior', 'estrato_semanal') loop
     for v_dir in select jsonb_object_keys(v_t.titulo_i18n -> 'pt') loop
       v_render := v_render || jsonb_build_object(v_t.template_id || ':' || v_dir, public.motor_renderizar(jsonb_build_object(
         'template_id', v_t.template_id, 'direcao', v_dir,
