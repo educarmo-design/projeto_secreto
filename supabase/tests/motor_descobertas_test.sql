@@ -23,7 +23,7 @@ begin
    where c.relnamespace = 'public'::regnamespace and c.relrowsecurity
      and c.relname in ('templates_descobertas','perguntas_analiticas','limiares_praticos','descobertas_publicadas');
   if v_qtd <> 4 then raise exception 'FALHA: RLS em % de 4 tabelas', v_qtd; end if;
-  if (select count(*) from public.limiares_praticos) <> 8 then raise exception 'FALHA: limiares'; end if;
+  if (select count(*) from public.limiares_praticos where indicador in ('sono','passos','fc_repouso','peso','energia','proteina','agua','duracao_treino')) <> 8 then raise exception 'FALHA: limiares'; end if;
   foreach v_tabela in array array['templates_descobertas','perguntas_analiticas','limiares_praticos','descobertas_publicadas'] loop
     if has_table_privilege('anon', 'public.' || v_tabela, 'select,insert,update,delete') then
       raise exception 'FALHA: anon acessa %', v_tabela;

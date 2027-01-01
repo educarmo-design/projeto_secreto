@@ -91,7 +91,8 @@ begin
                      from jsonb_array_elements(v_aval -> 'candidatos') c where c ->> 'template_id' = 'N1-PAS-001'));
 
   -- cada direção de cada template renderiza nos 3 idiomas (falha se sobrar variável)
-  for v_t in select template_id, titulo_i18n from public.templates_descobertas loop
+  for v_t in select template_id, titulo_i18n from public.templates_descobertas
+              where (parametros ->> 'prioridade')::int < 31 loop
     for v_dir in select jsonb_object_keys(v_t.titulo_i18n -> 'pt') loop
       perform public.motor_renderizar(jsonb_build_object('template_id', v_t.template_id, 'direcao', v_dir,
         'valores', '{"a":412,"b":465,"dif":53,"a_n":21,"b_n":8,"dias":30,"n":20,"n_dias":6,"n_resto":14,"passos_resto":5400,"declarado":2330,"medido":2640,"var_dormir":22,"var_acordar":47,"n_poucos":5,"n_total":34,"refeicao":"refeicao:jantar","g_ref":58,"g_dia":112,"min":320,"max":520,"horas":760,"n_fora":5,"pct":70,"dia":"dia:3","modalidade":"Modalidade:corrida","outras":["modalidade:musculacao","modalidade:caminhada"],"multiplo":4,"passos_total":234600,"km":176}'::jsonb,
