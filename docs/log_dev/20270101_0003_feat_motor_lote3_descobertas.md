@@ -48,3 +48,5 @@ Avaliador: ~220 a 240 ms (antes ~144 ms).
 
 ## Como testar
 Abrir o app como atleta1000 em dias seguidos. Para ver uma frase específica antes da vez dela, usar o dry-run.
+
+Mesclagem (decisao 96): PR #43 mesclado em `main` em 2027-01-01 por autorizacao do fundador.
