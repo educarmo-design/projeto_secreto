@@ -45,3 +45,5 @@ Avaliador: ~144 ms (3 medições).
 
 ## Como testar
 Abrir o app como atleta1000 em um novo dia. O cartão segue a ordem: primeiro o indicador há mais tempo sem publicação.
+
+Mesclagem (decisao 96): PR #42 mesclado em `main` em 2027-01-01 por autorizacao do fundador.
