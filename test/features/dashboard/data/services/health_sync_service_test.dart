@@ -2451,11 +2451,57 @@ void main() {
       expect(linhaGravada['tipo_atividade_codigo'], 'RUNNING');
       expect(linhaGravada['energia_queimada_kcal'], 450);
       expect(linhaGravada['distancia_metros'], 8000);
-      expect(linhaGravada['passos_totais'], 9500);
+      // sem ponto granular de passos, o total do plugin (9500) é ignorado
+      expect(linhaGravada, containsPair('passos_totais', null));
       expect(linhaGravada['fc_media'], 160);
       expect(linhaGravada['fc_maxima'], 170);
       expect(linhaGravada['fc_minima'], 150);
     });
+
+    test(
+      'passos do treino vêm de UMA fonte (relógio), nunca de workout.totalSteps nem da soma com o celular',
+      () async {
+        final inicioTreino = DateTime(2026, 7, 8, 7, 0);
+        final fimTreino = DateTime(2026, 7, 8, 8, 0);
+        HealthDataPoint passos(int valor, DateTime de, String fonte) => _ponto(
+              type: HealthDataType.STEPS,
+              value: valor.toDouble(),
+              dateFrom: de,
+              sourceName: fonte,
+            );
+        when(
+          () => health.getHealthDataFromTypes(
+            types: any(named: 'types'),
+            startTime: any(named: 'startTime'),
+            endTime: any(named: 'endTime'),
+          ),
+        ).thenAnswer(
+          (_) async => [
+            _pontoTreino(
+              tipo: HealthWorkoutActivityType.RUNNING,
+              dateFrom: inicioTreino,
+              dateTo: fimTreino,
+              totalSteps: 17000,
+            ),
+            passos(4000, inicioTreino, 'Garmin Connect'),
+            passos(4500, inicioTreino.add(const Duration(minutes: 30)), 'Garmin Connect'),
+            passos(8600, inicioTreino, 'com.google.android.apps.fitness'),
+            // fora da janela do treino
+            passos(3000, fimTreino.add(const Duration(hours: 2)), 'Garmin Connect'),
+          ],
+        );
+
+        await service.sincronizarDeltaDiario();
+
+        final linha = verify(
+          () => treinosBuilder.upsert(
+            captureAny(),
+            onConflict: 'usuario_id,inicio_atividade',
+          ),
+        ).captured.single as Map<String, dynamic>;
+        expect(linha['passos_totais'], 8500);
+      },
+    );
 
     test(
       'RCA 20261012_0001/correção 20261012_0002 — distância do treino vem da Hierarquia de Fontes '

@@ -1515,7 +1515,7 @@ class HealthSyncService {
   /// pro `workout.totalDistance` como estava antes, best-effort, pra não
   /// perder o dado só porque a fonte granular não existe pra essa
   /// modalidade.
-  static double? _distanciaTreinoPorHierarquiaDeFontes(
+  static double? _somaNoTreinoPorHierarquiaDeFontes(
     List<HealthMetricPoint> pontosDistancia,
     HealthMetricPoint treino,
     bool Function(HealthMetricPoint, HealthMetricPoint) dentroDoIntervalo,
@@ -1940,12 +1940,18 @@ class HealthSyncService {
     // RELATÓRIO 20261012_0002 (correção do RCA 20261012_0001) — distância
     // granular do mesmo lote, pra recalcular a distância do treino nós
     // mesmos em vez de confiar em `workout.totalDistance` (ver doc de
-    // [_distanciaTreinoPorHierarquiaDeFontes] abaixo pro porquê).
+    // [_somaNoTreinoPorHierarquiaDeFontes] abaixo pro porquê).
     final pontosDistancia = points
         .where((p) =>
             p.type == HealthDataType.DISTANCE_DELTA ||
             p.type == HealthDataType.DISTANCE_WALKING_RUNNING)
         .toList();
+
+    // Passos granulares do mesmo lote: `workout.totalSteps` soma TODAS as
+    // fontes (relógio + celular) e todo registro que encosta na janela, o
+    // que dava treino com mais passos que o dia inteiro.
+    final pontosPassos =
+        points.where((p) => p.type == HealthDataType.STEPS).toList();
 
     bool dentroDoIntervalo(HealthMetricPoint ponto, HealthMetricPoint treino) =>
         !ponto.dateFrom.isBefore(treino.dateFrom) &&
@@ -1970,16 +1976,28 @@ class HealthSyncService {
             .map((p) => p.value)
             .toList();
         // RELATÓRIO 20261012_0002 — NUNCA usar `workout.totalDistance` cru
-        // (ver [_distanciaTreinoPorHierarquiaDeFontes]); fallback pro valor
+        // (ver [_somaNoTreinoPorHierarquiaDeFontes]); fallback pro valor
         // do plugin só quando a janela do treino não tem ponto granular
         // nenhum (ex. esteira, sem amostras de GPS).
-        final distanciaTreino = _distanciaTreinoPorHierarquiaDeFontes(
+        final distanciaTreino = _somaNoTreinoPorHierarquiaDeFontes(
               pontosDistancia,
               treino,
               dentroDoIntervalo,
             ) ??
             workout.totalDistance;
 
+        // Mesma Hierarquia de Fontes da distância, mas SEM cair no valor do
+        // plugin: sem ponto granular, o passo do treino é desconhecido.
+        final passosDoTreino = _somaNoTreinoPorHierarquiaDeFontes(
+          pontosPassos,
+          treino,
+          dentroDoIntervalo,
+        )?.round();
+
+        // ATENÇÃO (horário): inicio/fim vão em hora LOCAL sem fuso, e o
+        // histórico exibe sem converter, então a tela mostra a hora certa.
+        // O Motor de Descobertas (`motor_treinos`) conta com isso. Não mude
+        // um lado sozinho: ver pendência de migração para UTC no INDICE.md.
         final linhaTreino = <String, dynamic>{
           'usuario_id': usuarioId,
           'tipo_atividade_codigo': workout.workoutActivityType.name,
@@ -1991,7 +2009,8 @@ class HealthSyncService {
           if (workout.totalEnergyBurned != null)
             'energia_queimada_kcal': workout.totalEnergyBurned,
           if (distanciaTreino != null) 'distancia_metros': distanciaTreino,
-          if (workout.totalSteps != null) 'passos_totais': workout.totalSteps,
+          // Vai mesmo quando nulo: apaga o valor inflado de sync anterior.
+          'passos_totais': passosDoTreino,
           if (fcDoTreino.isNotEmpty) ...{
             'fc_media':
                 (fcDoTreino.reduce((a, b) => a + b) / fcDoTreino.length).round(),
