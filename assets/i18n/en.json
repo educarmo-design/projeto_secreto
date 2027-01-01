@@ -1082,6 +1082,12 @@
     "meta_label": "Your goal: keep your streak going and complete your daily logs"
   },
 
+  "descoberta": {
+    "rotulo": "Your latest discovery · {{data}}",
+    "erro": "Could not load your discovery.",
+    "tentar_novamente": "Try again"
+  },
+
   "errors": {
     "network_error": "Connection error",
     "server_error": "Server error",

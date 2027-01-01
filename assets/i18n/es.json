@@ -1082,6 +1082,12 @@
     "meta_label": "Tu meta: mantener tu racha y completar tus registros diarios"
   },
 
+  "descoberta": {
+    "rotulo": "Tu descubrimiento más reciente · {{data}}",
+    "erro": "No fue posible cargar tu descubrimiento.",
+    "tentar_novamente": "Intentar de nuevo"
+  },
+
   "errors": {
     "network_error": "Error de conexión",
     "server_error": "Error del servidor",
